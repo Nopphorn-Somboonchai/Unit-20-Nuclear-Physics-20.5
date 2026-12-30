@@ -409,7 +409,7 @@ await run('index.html — structure, handlers and accessibility', {
   },
   'data tables have captions and scoped header cells'() {
     const tables = [...html.matchAll(/<table\b[\s\S]*?<\/table>/g)].map((m) => m[0]);
-    assert.equal(tables.length, 9);
+    assert.equal(tables.length, 10);
     for (const table of tables) {
       assert.match(table, /<caption\b/);
       assert.match(table, /<th scope="col"/);
@@ -500,6 +500,42 @@ await run('index.html — learning content (PART A–E)', {
     assert.match(html, /หนังสือเรียน/);
     assert.match(html, /คู่มือครู/);
     assert.deepEqual(readdirSync(ROOT).filter((name) => /^PhysicsBook/i.test(name)), []);
+  },
+  'every photograph is local, described, credited and linked to its original and its licence'() {
+    const photos = [...html.matchAll(/<figure\b[^>]*data-photo="([^"]+)"[^>]*>([^]*?)<\/figure>/g)];
+    const licences = {
+      'lhc-map.webp': ['Andrzej Barabasz', 'by-sa/4.0'], 'lhc-tunnel.webp': ['ESO', 'licenses/by/4.0'],
+      'accelerator-complex-2022.webp': ['Fabienne Landua', 'licenses/by/4.0'], 'cms-detector.webp': ['Tighef', 'by-sa/3.0'], 'antimatter-factory.webp': ['Mramoeba', 'publicdomain/zero/1.0']
+    };
+    assert.deepEqual(photos.map((m) => m[1]), Object.keys(licences));
+    assert.equal((html.match(/<img\b/g) ?? []).length, photos.length, 'no image without a credit');
+    for (const [, file, markup] of photos) {
+      const [author, licence] = licences[file];
+      assert.ok(markup.includes(`<img src="assets/images/cern/${file}"`), file);
+      assert.match(markup, /alt="[^"]{30,}"/, file);
+      assert.match(markup, /width="\d+" height="\d+" loading="lazy"/, file);
+      const credit = markup.slice(markup.indexOf('ภาพ: '));
+      assert.ok(credit.startsWith(`ภาพ: ${author}`), `${file}: author`);
+      assert.match(credit, /https:\/\/commons\.wikimedia\.org\/wiki\/File:/, file);
+      assert.ok(credit.includes(`https://creativecommons.org/${licence.startsWith('by') ? `licenses/${licence}` : licence}/`), `${file}: licence`);
+      assert.match(credit, /ย่อขนาด|แปลงเป็น WebP/, `${file}: says what was changed`);
+    }
+  },
+  'every label of the accelerator diagram is explained in the lesson'() {
+    const terms = [...panelMarkup('learn-tab-part-b').matchAll(/<dt\b[^>]*>([^<]+)/g)].flatMap((m) => m[1].split(',')).map((term) => term.trim());
+    const labels = ['CMS', 'ATLAS', 'ALICE', 'LHCb', 'LHC', 'SPS', 'PS', 'BOOSTER', 'LINAC 3', 'LINAC 4', 'LEIR', 'AD', 'ELENA', 'ISOLDE', 'REX/HIE-ISOLDE', 'MEDICIS', 'n_TOF',
+      'AWAKE', 'HiRadMat', 'CLEAR', 'North Area', 'East Area', 'Neutrino Platform', 'RIBs', 'Ions', 'H⁻', 'p', '\\(\\bar{\\text{p}}\\)', 'n', 'e⁻', 'μ', 'TT2', 'TT10', 'TT20', 'TT40', 'TT41', 'TT42', 'TT60', 'TT66', 'TI2', 'TI8'];
+    assert.deepEqual([...terms].sort(), [...labels].sort());
+  },
+  'the image files are all used and light enough for a phone, and the originals stay out of the site'() {
+    const folder = join(ROOT, 'assets', 'images', 'cern');
+    const files = readdirSync(folder);
+    assert.deepEqual(files.sort(), [...html.matchAll(/data-photo="([^"]+)"/g)].map((m) => m[1]).sort());
+    const sizes = files.map((name) => statSync(join(folder, name)).size);
+    assert.ok(Math.max(...sizes) <= 250 * 1024, 'at most 250 KB each');
+    assert.ok(sizes.reduce((sum, size) => sum + size, 0) <= 1024 * 1024, 'at most 1 MB together');
+    assert.doesNotMatch(html, /["'(/]pic\//);
+    assert.match(read(join(ROOT, '.gitignore')), /^\/pic\/$/m);
   }
 });
 

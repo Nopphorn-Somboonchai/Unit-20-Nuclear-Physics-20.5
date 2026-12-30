@@ -8,3 +8,6 @@ _site/
 
 # Source books (IPST textbook and teacher manual) are copyrighted: never commit them
 PhysicsBook*
+
+# Full-size originals of the images in assets/images/cern
+/pic/

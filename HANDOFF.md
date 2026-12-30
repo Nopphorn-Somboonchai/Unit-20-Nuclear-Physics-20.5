@@ -40,3 +40,4 @@ npm run serve
 - แก้โจทย์ใน `assessment-bank.js` ต้องแก้ตัวคำนวณคำตอบแยกใน `tests/assessment.test.js` ด้วย
 - เพิ่มหรือแก้เนื้อหาต้องเพิ่มแถวใน [CONTENT_TRACEABILITY.md](CONTENT_TRACEABILITY.md)
 - ห้ามนำไฟล์หนังสือเรียนหรือคู่มือครูเข้า repo
+- ภาพจากภายนอกต้องมีสัญญาอนุญาตเปิด เก็บเป็น WebP ใน `assets/images/` ไม่เกิน 250 KB ต่อภาพ และแสดงผู้สร้าง ต้นฉบับ และสัญญาใต้ภาพ (integration test ตรวจ)

@@ -54,7 +54,7 @@
 | **D · อธิบายธรรมชาติด้วยควาร์ก** | องค์ประกอบของนิวคลีออน แรงนิวเคลียร์ และการสลายให้บีตา |
 | **E · ประโยชน์จากการวิจัย** | การแพทย์ อุตสาหกรรม ความปลอดภัย และเทคโนโลยีสารสนเทศ |
 
-ภาพประกอบทุกภาพวาดใหม่เป็น SVG จุดที่เว็บต่างจากหนังสือเรียนมีหมายเหตุกำกับไว้ที่เนื้อหานั้น
+ภาพประกอบวาดใหม่เป็น SVG ยกเว้นภาพถ่าย แผนที่ และผังของเซิร์น 5 ภาพซึ่งมาจาก Wikimedia Commons จุดที่เว็บต่างจากหนังสือเรียนมีหมายเหตุกำกับไว้ที่เนื้อหานั้น
 
 ---
 
@@ -106,6 +106,7 @@
 | [`src/physics/`](src/physics/) | สมการ หน่วย และข้อมูลทางฟิสิกส์ |
 | [`src/application/`](src/application/) | ตรรกะของแบบจำลอง โจทย์ และแบบสอบ |
 | [`src/adapters/`](src/adapters/) | ส่วนติดต่อผู้ใช้ กราฟ สูตร และ Local Storage |
+| [`assets/images/cern/`](assets/images/cern/) | ภาพของเซิร์นที่ย่อขนาดแล้ว |
 | [`assets/styles/`](assets/styles/) และ [`dist/`](dist/) | สไตล์และไฟล์ที่ได้จากการ build |
 | [`tests/`](tests/) | ชุดทดสอบ Node.js และเบราว์เซอร์ |
 
@@ -159,4 +160,14 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .agents/skills/physics-learn
 
 - สสวท. *หนังสือเรียนและคู่มือครูรายวิชาเพิ่มเติม ฟิสิกส์ ม.6 เล่ม 6* บทที่ 20 หัวข้อ 20.5 ดูที่มาของเนื้อหาแต่ละส่วนใน [CONTENT_TRACEABILITY.md](CONTENT_TRACEABILITY.md)
 - ดูข้อตัดสินใจและรายการตรวจรับใน [PROJECT_STATE.md](PROJECT_STATE.md) และ [HANDOFF.md](HANDOFF.md)
-- โค้ดตั้งต้นมาจาก Unit 20.3 โดยผู้พัฒนาคนเดียวกัน โครงการนี้เผยแพร่ภายใต้ [MIT License](LICENSE)
+- โค้ดตั้งต้นมาจาก Unit 20.3 โดยผู้พัฒนาคนเดียวกัน โครงการนี้เผยแพร่ภายใต้ [MIT License](LICENSE) ยกเว้นภาพในตารางข้างล่าง
+
+ภาพใน `assets/images/cern/` **ไม่ได้อยู่ใต้ MIT License** แต่ใช้สัญญาอนุญาตของแต่ละภาพ พบจากบทความ [CERN](https://en.wikipedia.org/wiki/CERN) ใน Wikipedia
+
+| ไฟล์ | ผู้สร้างและต้นฉบับ | สัญญาอนุญาต | สิ่งที่แก้ไข |
+| --- | --- | --- | --- |
+| `lhc-map.webp` | [Andrzej Barabasz (Chepry)](https://commons.wikimedia.org/wiki/File:CERN_LHC_map_en_AB.svg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | แปลงจาก SVG เป็น WebP |
+| `lhc-tunnel.webp` | [ESO](https://commons.wikimedia.org/wiki/File:ESO_and_CERN_sign_cooperation_agreement.jpg) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | ตัดมาเฉพาะส่วนอุโมงค์และย่อขนาด |
+| `accelerator-complex-2022.webp` | [Fabienne Landua / CERN](https://commons.wikimedia.org/wiki/File:CERN_accelerator_complex_2022.png) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | ย่อขนาด |
+| `cms-detector.webp` | [Tighef](https://commons.wikimedia.org/wiki/File:View_inside_detector_at_the_CMS_cavern_LHC_CERN.jpg) | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) | ย่อขนาด |
+| `antimatter-factory.webp` | [Mramoeba](https://commons.wikimedia.org/wiki/File:Interior_of_Antimatter_Factory,_CERN.jpg) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | ย่อขนาด |
