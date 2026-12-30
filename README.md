@@ -7,7 +7,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 > [!IMPORTANT]
-> **สถานะโครงการ `R4 COMPLETE — NOT PUBLISHED`** บทเรียน แบบจำลอง โจทย์ฝึก และข้อสอบใช้งานได้ครบแล้ว ยังไม่ได้เผยแพร่ ดู [PROJECT_STATE.md](PROJECT_STATE.md)
+> **สถานะโครงการ `R4 COMPLETE — NOT PUBLISHED`** บทเรียน แบบจำลอง โจทย์ฝึก และข้อสอบใช้งานได้ครบแล้ว ยังไม่ได้เปิดเว็บด้วย GitHub Pages ดู [PROJECT_STATE.md](PROJECT_STATE.md)
 
 ---
 

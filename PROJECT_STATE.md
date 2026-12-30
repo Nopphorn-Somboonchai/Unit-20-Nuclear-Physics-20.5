@@ -1,6 +1,6 @@
 # PROJECT_STATE — Unit 20.5 ฟิสิกส์อนุภาค
 
-**สถานะ:** `R4 COMPLETE — NOT PUBLISHED` · **วันที่:** 2026-12-30 · commit ในเครื่องแล้ว ยังไม่ push
+**สถานะ:** `R4 COMPLETE — NOT PUBLISHED` · **วันที่:** 2026-12-30 · อยู่บน GitHub แล้ว ยังไม่เปิดเว็บด้วย GitHub Pages
 
 ## 1. ขอบเขตของ R4
 
@@ -21,7 +21,7 @@ R4 สร้างเว็บของหัวข้อ 20.5 โดยใช�
 | รายการ | ค่า |
 | :-- | :-- |
 | ต้นแบบ | Unit 20.3 ที่ commit `e1029df` |
-| Git | branch `main` ในเครื่อง · เจ้าของโครงการสั่ง commit แล้ว · ยังไม่มี remote |
+| Git | branch `main` · remote `origin` คือ <https://github.com/Nopphorn-Somboonchai/Unit-20-Nuclear-Physics-20.5> |
 | Dependency | เหมือน 20.3 ไม่เพิ่มตัวใหม่ |
 
 ## 3. Decision Register

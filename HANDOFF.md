@@ -2,7 +2,7 @@
 
 ## 1. สถานะ
 
-`R4 COMPLETE — NOT PUBLISHED` (2026-12-30) ใช้งานได้ครบทุกส่วน commit ในเครื่องแล้ว แต่ยังไม่ push และยังไม่เผยแพร่ ผลทดสอบอยู่ใน [PROJECT_STATE.md](PROJECT_STATE.md#6-ผลการตรวจสอบ)
+`R4 COMPLETE — NOT PUBLISHED` (2026-12-30) ใช้งานได้ครบทุกส่วน โค้ดอยู่บน GitHub แล้ว แต่ยังไม่เปิดเว็บด้วย GitHub Pages ผลทดสอบอยู่ใน [PROJECT_STATE.md](PROJECT_STATE.md#6-ผลการตรวจสอบ)
 
 ## 2. เปิดดูเว็บ
 
@@ -28,7 +28,7 @@ npm run serve
 
 1. รัน `npm run build` หลังแก้ไฟล์ครั้งสุดท้ายและก่อน commit เพราะ `dist/bundle.js` และ `assets/styles/style.css` เป็นไฟล์ build ที่เว็บโหลดโดยตรง ข้อความใน test และเอกสารก็มีผลต่อ `style.css`
 2. รัน `npm test` และ `npm run test:e2e` ให้ผ่าน แล้วตรวจว่าไม่มีไฟล์ `PhysicsBook*` ติดไปกับ commit
-3. commit, ตั้ง remote และ push เมื่อเจ้าของโครงการอนุมัติเท่านั้น
+3. commit, push และเปิด GitHub Pages เมื่อเจ้าของโครงการอนุมัติเท่านั้น
 
 ## 5. กติกาสำหรับผู้พัฒนาคนถัดไป
 
