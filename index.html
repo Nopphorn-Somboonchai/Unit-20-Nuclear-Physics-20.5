@@ -1,0 +1,2378 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="สื่อการเรียนรู้ฟิสิกส์ ม.6 หัวข้อ 20.5 ฟิสิกส์อนุภาค อนุภาคมูลฐาน แบบจำลองมาตรฐาน และประโยชน์จากการวิจัยฟิสิกส์อนุภาค โรงเรียนห้องสอนศึกษา ในพระอุปถัมภ์ฯ" />
+  <meta name="author" content="Nopphorn Somboonchai" />
+  <title>ฟิสิกส์ ม.6: หัวข้อ 20.5 ฟิสิกส์อนุภาค ⚛️</title>
+
+  <!-- Preconnect for Typography & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" />
+
+  <!-- Google Fonts: Prompt, Sarabun, Lora, Fira Code -->
+  <link rel="preload" as="style"
+    href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Sarabun:wght@300;400;500;600;700&family=Lora:ital,wght@0,400..700;1,400..700&family=Fira+Code:wght@400;500;700&display=swap" />
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Sarabun:wght@300;400;500;600;700&family=Lora:ital,wght@0,400..700;1,400..700&family=Fira+Code:wght@400;500;700&display=swap" />
+
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+  <!-- Local Offline KaTeX (No CDN) -->
+  <link rel="stylesheet" href="./vendor/katex/katex.min.css" />
+  <script defer src="./vendor/katex/katex.min.js"></script>
+  <script defer src="./vendor/katex/contrib/auto-render.min.js"></script>
+
+  <!-- Compiled Application Styles & Animations -->
+  <link rel="stylesheet" href="./assets/styles/style.css" />
+  <link rel="stylesheet" href="./assets/styles/animations.css" />
+</head>
+
+<body class="text-slate-800 min-h-screen flex flex-col">
+
+  <a href="#main-content" class="skip-link">ข้ามไปยังเนื้อหาหลัก</a>
+
+  <!-- ==========================================================================
+       STICKY HEADER BANNER (PHYSICS LEARNING STANDARD v1.13.0)
+       ========================================================================== -->
+  <header class="text-white sticky top-0 z-40">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex flex-col md:flex-row justify-between items-center gap-3">
+      <div class="flex items-center gap-3">
+        <div
+          class="bg-indigo-500/20 text-cyan-300 p-3 rounded-xl border border-indigo-400/30 shadow-inner text-2xl flex items-center justify-center">
+          <i class="fa-solid fa-atom" aria-hidden="true"></i>
+        </div>
+        <div>
+          <p class="text-xl md:text-2xl font-bold tracking-wide text-white drop-shadow-md">
+            ฟิสิกส์ ม.6 บทที่ 20 ฟิสิกส์นิวเคลียร์และฟิสิกส์อนุภาค
+          </p>
+          <p class="text-xs md:text-sm text-cyan-200">
+            หัวข้อ 20.5 ฟิสิกส์อนุภาค | โรงเรียนห้องสอนศึกษา ในพระอุปถัมภ์ฯ
+          </p>
+        </div>
+      </div>
+
+      <div class="hidden md:flex items-center gap-2">
+        <span class="bg-black/40 text-cyan-300 px-3 py-1.5 rounded-full text-xs font-semibold border border-white/10">
+          <i class="fa-solid fa-graduation-cap mr-1" aria-hidden="true"></i> มัธยมศึกษาปีที่ 6
+        </span>
+        <button type="button" id="btn-header-home" data-nav-target="home" onclick="showSection('home')"
+          class="bg-white/10 hover:bg-white/20 px-3 py-1.5 rounded-lg text-xs font-medium border border-white/10 transition flex items-center gap-1 cursor-pointer">
+          <i class="fa-solid fa-house" aria-hidden="true"></i> หน้าแรก
+        </button>
+      </div>
+
+      <div class="w-full md:hidden flex items-center justify-between">
+        <span
+          class="bg-black/40 text-cyan-200 px-3 py-1.5 rounded-full text-[11px] font-semibold border border-white/10">
+          มัธยมศึกษาปีที่ 6
+        </span>
+        <button type="button" id="btn-mobile-menu" onclick="toggleMobileMenu()" aria-expanded="false"
+          aria-controls="mobile-menu"
+          class="bg-white/10 hover:bg-white/20 px-3 py-2 rounded-lg text-sm transition cursor-pointer"
+          aria-label="เปิด/ปิดเมนู">
+          <i class="fa-solid fa-bars" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+
+    <nav id="mobile-menu" aria-label="เมนูหลัก"
+      class="hidden md:hidden border-t border-white/10 bg-slate-950/95 backdrop-blur-md">
+      <div class="max-w-6xl mx-auto px-4 py-3 grid grid-cols-2 gap-2 text-sm font-medium text-white">
+        <button type="button" id="btn-mobile-home" data-nav-target="home" onclick="showSection('home')"
+          class="bg-white/10 hover:bg-white/20 rounded-lg py-2 transition cursor-pointer">หน้าหลัก</button>
+        <button type="button" data-nav-target="learn" onclick="showSection('learn')"
+          class="bg-white/10 hover:bg-white/20 rounded-lg py-2 transition cursor-pointer">บทเรียน PART A–E</button>
+        <button type="button" data-nav-target="simulations" onclick="showSection('simulations')"
+          class="bg-white/10 hover:bg-white/20 rounded-lg py-2 transition cursor-pointer">Simulations</button>
+        <button type="button" data-nav-target="practice" onclick="showSection('practice')"
+          class="bg-white/10 hover:bg-white/20 rounded-lg py-2 transition cursor-pointer">ฝึกทำโจทย์</button>
+        <button type="button" data-nav-target="exam" onclick="showSection('exam')"
+          class="bg-white/10 hover:bg-white/20 rounded-lg py-2 transition cursor-pointer">สอบเก็บคะแนน</button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ==========================================================================
+       MAIN CONTENT CONTAINER
+       ========================================================================== -->
+  <main id="main-content" class="flex-grow max-w-6xl w-full mx-auto px-4 py-6">
+
+    <!-- ========================================================================
+         SECTION 1: HOME / LANDING PORTAL (sec-home)
+         ======================================================================== -->
+    <section id="sec-home" class="space-y-8 animate-[fadeIn_0.5s_ease-out]">
+      <!-- Hero Welcome Card -->
+      <div
+        class="bg-gradient-to-br from-indigo-950/90 via-slate-900/95 to-slate-950 text-white rounded-3xl p-6 md:p-8 shadow-xl border border-indigo-500/30 flex flex-col md:flex-row items-center justify-between gap-6 relative overflow-hidden">
+        <div class="space-y-4 max-w-2xl relative z-10">
+          <div
+            class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/20 text-cyan-300 border border-indigo-400/30 text-xs font-semibold">
+            <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
+            ว33206 ฟิสิกส์ 6 | ภาคเรียนที่ 2 | 6 ชั่วโมง
+          </div>
+          <h2 tabindex="-1"
+            class="text-2xl md:text-3xl font-extrabold tracking-tight text-white leading-tight focus:outline-none">
+            20.5 ฟิสิกส์อนุภาค <br class="hidden sm:inline" />
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-indigo-300 to-purple-300">
+              จากอนุภาคมูลฐานถึงแบบจำลองมาตรฐาน
+            </span>
+          </h2>
+          <p class="text-slate-300 text-sm md:text-base leading-relaxed">
+            สสารประกอบขึ้นจากอะไร และอนุภาคที่เล็กที่สุดเหล่านั้นส่งแรงถึงกันอย่างไร
+            เรียนรู้อนุภาคมูลฐาน ปฏิอนุภาค ควาร์ก และแบบจำลองมาตรฐาน
+            แล้วดูว่างานวิจัยด้านฟิสิกส์อนุภาคนำไปใช้ประโยชน์อะไรได้บ้าง
+          </p>
+          <div
+            class="flex items-center gap-3 bg-white/10 backdrop-blur-md px-4 py-2.5 rounded-xl border border-white/10 w-fit">
+            <div class="flex items-center gap-2 text-xs md:text-sm text-slate-200">
+              <i class="fa-solid fa-book-open-reader text-cyan-400 text-lg" aria-hidden="true"></i>
+              <span>เนื้อหา 5 ส่วน: <strong class="text-white">PART A–E</strong></span>
+            </div>
+            <button type="button" onclick="showSection('learn')"
+              class="text-cyan-300 hover:text-cyan-100 font-semibold text-xs flex items-center gap-1 transition ml-2 cursor-pointer">
+              <i class="fa-solid fa-arrow-right" aria-hidden="true"></i> เริ่มเรียน
+            </button>
+          </div>
+        </div>
+
+        <!-- Hero Graphic: Inline SVG — the quarks of a proton (uud) and a neutron (udd); a diagram, not to scale -->
+        <div class="w-full md:w-72 flex justify-center relative z-10">
+          <svg class="w-64 h-56 drop-shadow-xl" viewBox="0 0 250 195" fill="none" xmlns="http://www.w3.org/2000/svg"
+  role="img" aria-label="แผนภาพโปรตอนประกอบด้วยควาร์กอัพสองตัวกับควาร์กดาวน์หนึ่งตัว และนิวตรอนประกอบด้วยควาร์กอัพหนึ่งตัวกับควาร์กดาวน์สองตัว ภาพไม่ตรงสเกล">
+  <circle cx="65" cy="72" r="50" fill="#1e293b" stroke="#64748b" stroke-width="2" />
+  <circle cx="65" cy="48" r="14" fill="#38bdf8" />
+  <text x="65" y="52" fill="#0f172a" font-size="13" font-weight="bold" font-family="Fira Code" text-anchor="middle">u</text>
+  <circle cx="44" cy="84" r="14" fill="#38bdf8" />
+  <text x="44" y="88" fill="#0f172a" font-size="13" font-weight="bold" font-family="Fira Code" text-anchor="middle">u</text>
+  <circle cx="86" cy="84" r="14" fill="#f59e0b" />
+  <text x="86" y="88" fill="#0f172a" font-size="13" font-weight="bold" font-family="Fira Code" text-anchor="middle">d</text>
+  <text x="65" y="140" fill="#e2e8f0" font-size="12" font-weight="bold" font-family="Prompt" text-anchor="middle">โปรตอน</text>
+  <text x="65" y="156" fill="#7dd3fc" font-size="11" font-weight="bold" font-family="Fira Code" text-anchor="middle">uud</text>
+  <circle cx="185" cy="72" r="50" fill="#1e293b" stroke="#64748b" stroke-width="2" />
+  <circle cx="185" cy="48" r="14" fill="#38bdf8" />
+  <text x="185" y="52" fill="#0f172a" font-size="13" font-weight="bold" font-family="Fira Code" text-anchor="middle">u</text>
+  <circle cx="164" cy="84" r="14" fill="#f59e0b" />
+  <text x="164" y="88" fill="#0f172a" font-size="13" font-weight="bold" font-family="Fira Code" text-anchor="middle">d</text>
+  <circle cx="206" cy="84" r="14" fill="#f59e0b" />
+  <text x="206" y="88" fill="#0f172a" font-size="13" font-weight="bold" font-family="Fira Code" text-anchor="middle">d</text>
+  <text x="185" y="140" fill="#e2e8f0" font-size="12" font-weight="bold" font-family="Prompt" text-anchor="middle">นิวตรอน</text>
+  <text x="185" y="156" fill="#7dd3fc" font-size="11" font-weight="bold" font-family="Fira Code" text-anchor="middle">udd</text>
+  <text x="125" y="184" fill="#94a3b8" font-size="10" font-family="Prompt" text-anchor="middle">แผนภาพ ไม่ตรงสเกล</text>
+</svg>
+        </div>
+      </div>
+
+      <!-- ======================================================================
+           4 MAIN ACTION NAVIGATION CARDS (availability follows APP_CONFIG.features)
+           ====================================================================== -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+        <!-- 1. Learn -->
+        <button type="button" onclick="showSection('learn')" data-nav-card="learn" data-availability="available"
+          class="group text-left bg-white rounded-2xl p-6 shadow-sm border border-slate-200 hover:border-blue-300 hover:shadow-md transition-all duration-300 relative overflow-hidden cursor-pointer">
+          <div
+            class="absolute top-0 right-0 w-24 h-24 bg-blue-50 rounded-bl-full -mr-4 -mt-4 transition-transform group-hover:scale-110">
+          </div>
+          <div
+            class="w-12 h-12 bg-blue-100 text-blue-600 rounded-xl flex items-center justify-center text-xl mb-4 relative z-10">
+            <i class="fa-solid fa-book-open" aria-hidden="true"></i>
+          </div>
+          <h3 class="text-lg font-bold text-slate-800 mb-2 flex items-center gap-2 relative z-10">
+            1. บทเรียน PART A–E <i
+              class="fa-solid fa-arrow-right text-sm text-blue-500 opacity-0 group-hover:opacity-100 transform -translate-x-2 group-hover:translate-x-0 transition-all"
+              aria-hidden="true"></i>
+          </h3>
+          <p class="text-sm text-slate-600 leading-relaxed relative z-10">
+            อนุภาคมูลฐาน ปฏิอนุภาค ควาร์ก แบบจำลองมาตรฐาน และประโยชน์จากการวิจัย
+          </p>
+        </button>
+
+        <!-- 2. Simulations (SIM01, SIM02, SIM03, INFO01) -->
+        <button type="button" onclick="showSection('simulations')" data-nav-card="simulations"
+          data-availability="available"
+          class="group text-left bg-white rounded-2xl p-6 shadow-sm border border-slate-200 hover:border-cyan-300 hover:shadow-md transition-all duration-300 relative overflow-hidden cursor-pointer">
+          <div
+            class="absolute top-0 right-0 w-24 h-24 bg-cyan-50 rounded-bl-full -mr-4 -mt-4 transition-transform group-hover:scale-110">
+          </div>
+          <div
+            class="w-12 h-12 bg-cyan-100 text-cyan-700 rounded-xl flex items-center justify-center text-xl mb-4 relative z-10">
+            <i class="fa-solid fa-flask" aria-hidden="true"></i>
+          </div>
+          <h3 class="text-lg font-bold text-slate-800 mb-2 flex items-center gap-2 relative z-10">
+            2. Simulations <i
+              class="fa-solid fa-arrow-right text-sm text-cyan-600 opacity-0 group-hover:opacity-100 transform -translate-x-2 group-hover:translate-x-0 transition-all"
+              aria-hidden="true"></i>
+          </h3>
+          <p class="text-sm text-slate-600 leading-relaxed relative z-10">
+            SIM01 ประกอบอนุภาคจากควาร์ก ·
+            SIM02 การสลายให้บีตาระดับควาร์ก ·
+            SIM03 หลักการของเครื่อง PET ·
+            INFO01 แผนภาพแบบจำลองมาตรฐาน
+          </p>
+        </button>
+
+        <!-- 3. Practice (PRA01) -->
+        <button type="button" onclick="showSection('practice')" data-nav-card="practice"
+          data-availability="available"
+          class="group text-left bg-white rounded-2xl p-6 shadow-sm border border-slate-200 hover:border-emerald-300 hover:shadow-md transition-all duration-300 relative overflow-hidden cursor-pointer">
+          <div
+            class="absolute top-0 right-0 w-24 h-24 bg-emerald-50 rounded-bl-full -mr-4 -mt-4 transition-transform group-hover:scale-110">
+          </div>
+          <div
+            class="w-12 h-12 bg-emerald-100 text-emerald-700 rounded-xl flex items-center justify-center text-xl mb-4 relative z-10">
+            <i class="fa-solid fa-pencil" aria-hidden="true"></i>
+          </div>
+          <h3 class="text-lg font-bold text-slate-800 mb-2 flex items-center gap-2 relative z-10">
+            3. ฝึกทำโจทย์ <i
+              class="fa-solid fa-arrow-right text-sm text-emerald-600 opacity-0 group-hover:opacity-100 transform -translate-x-2 group-hover:translate-x-0 transition-all"
+              aria-hidden="true"></i>
+          </h3>
+          <p class="text-sm text-slate-600 leading-relaxed relative z-10">
+            โจทย์ 20 ข้อ ครอบคลุม PART A–E ตรวจคำตอบทันที พร้อมคำอธิบายและวิธีคิด มีโหมดมาตรฐานและโหมดสุ่มตัวเลข
+          </p>
+        </button>
+
+        <!-- 4. Exam (EXAM01) -->
+        <button type="button" onclick="showSection('exam')" data-nav-card="exam" data-availability="available"
+          class="group text-left bg-white rounded-2xl p-6 shadow-sm border border-slate-200 hover:border-indigo-300 hover:shadow-md transition-all duration-300 relative overflow-hidden cursor-pointer">
+          <div
+            class="absolute top-0 right-0 w-24 h-24 bg-indigo-50 rounded-bl-full -mr-4 -mt-4 transition-transform group-hover:scale-110">
+          </div>
+          <div
+            class="w-12 h-12 bg-indigo-100 text-indigo-700 rounded-xl flex items-center justify-center text-xl mb-4 relative z-10">
+            <i class="fa-solid fa-stopwatch" aria-hidden="true"></i>
+          </div>
+          <h3 class="text-lg font-bold text-slate-800 mb-2 flex items-center gap-2 relative z-10">
+            4. สอบเก็บคะแนน <i
+              class="fa-solid fa-arrow-right text-sm text-indigo-600 opacity-0 group-hover:opacity-100 transform -translate-x-2 group-hover:translate-x-0 transition-all"
+              aria-hidden="true"></i>
+          </h3>
+          <p class="text-sm text-slate-600 leading-relaxed relative z-10">
+            ข้อสอบจับเวลา 5 ข้อ 10 คะแนน เวลา 15 นาที เกณฑ์ผ่าน 60% ตรวจและให้คะแนนอัตโนมัติ
+          </p>
+        </button>
+      </div>
+
+      <!-- Learning objectives -->
+      <div class="bg-white rounded-2xl p-5 md:p-6 shadow-sm border border-slate-200 space-y-3">
+        <h3 class="text-lg font-bold text-slate-800 flex items-center gap-2">
+          <i class="fa-solid fa-bullseye text-cyan-600" aria-hidden="true"></i> จุดประสงค์การเรียนรู้ (สสวท.)
+        </h3>
+        <p class="text-sm text-slate-600">เมื่อเรียนจบหัวข้อ 20.5 (ใช้เวลาเรียนประมาณ 6 ชั่วโมง) ผู้เรียนสามารถ:</p>
+        <ol class="list-decimal pl-5 space-y-1.5 text-sm text-slate-800">
+          <li>ยกตัวอย่างการค้นคว้าวิจัยที่ค้นพบอนุภาคมูลฐาน (PART A และ PART B)</li>
+          <li>ระบุชนิดและสมบัติของอนุภาคมูลฐาน (PART A, PART B และ PART C)</li>
+          <li>อธิบายพฤติกรรมและอันตรกิริยาของอนุภาคมูลฐานโดยอาศัยแบบจำลองมาตรฐาน (PART C และ PART D)</li>
+          <li>ยกตัวอย่างประโยชน์ที่ได้จากการค้นคว้าวิจัยด้านฟิสิกส์อนุภาค (PART E)</li>
+        </ol>
+      </div>
+
+      <!-- ======================================================================
+           5 PART CARDS (DARK SLATE BOX — สสวท. 20.5)
+           ====================================================================== -->
+      <div
+        class="bg-gradient-to-r from-slate-900 to-slate-950 p-6 rounded-2xl border border-slate-800 text-white shadow-lg space-y-4">
+        <div class="border-b border-slate-800 pb-3 flex items-center justify-between flex-wrap gap-2">
+          <h3 class="text-base font-bold text-slate-200 flex items-center gap-2">
+            <i class="fa-solid fa-atom text-cyan-400" aria-hidden="true"></i> เนื้อหา 5 ส่วนของหัวข้อ 20.5 (สสวท.)
+          </h3>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div
+  class="bg-black/30 p-4 rounded-xl border border-white/10 hover:border-cyan-500/50 transition flex flex-col justify-between gap-3">
+  <div>
+    <div class="text-cyan-400 font-bold text-xs mb-1 uppercase tracking-wider flex items-center gap-1.5">
+      <i class="fa-solid fa-atom" aria-hidden="true"></i> PART A · 20.5.1
+    </div>
+    <h4 class="font-bold text-sm mb-2 text-slate-100">อนุภาคมูลฐานและปฏิอนุภาค</h4>
+    <ul class="space-y-1 text-[11px] text-slate-300 list-disc pl-4 leading-normal">
+      <li>อนุภาคมูลฐานไม่ได้ประกอบขึ้นจากอนุภาคอื่น และไม่มีโครงสร้างภายใน</li>
+      <li>ปฏิอนุภาคมีสมบัติเหมือนอนุภาคแต่ประจุตรงข้าม เช่น โพซิตรอน</li>
+      <li>การประลัย: อนุภาคพบปฏิอนุภาค มวลเปลี่ยนเป็นพลังงาน</li>
+    </ul>
+  </div>
+  <button type="button" onclick="openLearnPart('part-a')"
+    class="self-start text-cyan-300 hover:text-cyan-100 font-semibold text-xs flex items-center gap-1 cursor-pointer">
+    ไปที่ PART A <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+  </button>
+</div>
+<div
+  class="bg-black/30 p-4 rounded-xl border border-white/10 hover:border-blue-500/50 transition flex flex-col justify-between gap-3">
+  <div>
+    <div class="text-blue-400 font-bold text-xs mb-1 uppercase tracking-wider flex items-center gap-1.5">
+      <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> PART B · 20.5.1
+    </div>
+    <h4 class="font-bold text-sm mb-2 text-slate-100">จากมีซอนถึงควาร์ก</h4>
+    <ul class="space-y-1 text-[11px] text-slate-300 list-disc pl-4 leading-normal">
+      <li>มิวออนเป็นอนุภาคมูลฐาน ส่วนไพออนเป็นมีซอนที่ยุกะวะทำนาย</li>
+      <li>นิวทริโนถูกทำนายจากพลังงานที่หายไปในการสลายให้บีตา</li>
+      <li>การยิงอิเล็กตรอนพลังงานสูงแสดงว่าโปรตอนมีองค์ประกอบ 3 ตัว</li>
+    </ul>
+  </div>
+  <button type="button" onclick="openLearnPart('part-b')"
+    class="self-start text-cyan-300 hover:text-cyan-100 font-semibold text-xs flex items-center gap-1 cursor-pointer">
+    ไปที่ PART B <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+  </button>
+</div>
+<div
+  class="bg-black/30 p-4 rounded-xl border border-white/10 hover:border-purple-500/50 transition flex flex-col justify-between gap-3">
+  <div>
+    <div class="text-purple-400 font-bold text-xs mb-1 uppercase tracking-wider flex items-center gap-1.5">
+      <i class="fa-solid fa-table-cells" aria-hidden="true"></i> PART C · 20.5.2
+    </div>
+    <h4 class="font-bold text-sm mb-2 text-slate-100">แบบจำลองมาตรฐาน</h4>
+    <ul class="space-y-1 text-[11px] text-slate-300 list-disc pl-4 leading-normal">
+      <li>อนุภาคสสาร 12 ชนิด: ควาร์ก 6 และเลปตอน 6</li>
+      <li>อนุภาคสื่อแรง: กลูออน โฟตอน ดับเบิลยูโบซอน และซีโบซอน</li>
+      <li>แรงเข้มแรงที่สุด แรงโน้มถ่วงอ่อนที่สุด และไม่อยู่ในแบบจำลอง</li>
+    </ul>
+  </div>
+  <button type="button" onclick="openLearnPart('part-c')"
+    class="self-start text-cyan-300 hover:text-cyan-100 font-semibold text-xs flex items-center gap-1 cursor-pointer">
+    ไปที่ PART C <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+  </button>
+</div>
+<div
+  class="bg-black/30 p-4 rounded-xl border border-white/10 hover:border-cyan-500/50 transition flex flex-col justify-between gap-3">
+  <div>
+    <div class="text-amber-400 font-bold text-xs mb-1 uppercase tracking-wider flex items-center gap-1.5">
+      <i class="fa-solid fa-shapes" aria-hidden="true"></i> PART D · 20.5.2
+    </div>
+    <h4 class="font-bold text-sm mb-2 text-slate-100">อธิบายธรรมชาติด้วยควาร์ก</h4>
+    <ul class="space-y-1 text-[11px] text-slate-300 list-disc pl-4 leading-normal">
+      <li>โปรตอนคือ uud นิวตรอนคือ udd</li>
+      <li>แรงนิวเคลียร์เป็นผลข้างเคียงของแรงเข้ม</li>
+      <li>บีตาลบ: ควาร์กดาวน์เปลี่ยนเป็นควาร์กอัพ และปล่อยดับเบิลยูโบซอนลบ</li>
+    </ul>
+  </div>
+  <button type="button" onclick="openLearnPart('part-d')"
+    class="self-start text-cyan-300 hover:text-cyan-100 font-semibold text-xs flex items-center gap-1 cursor-pointer">
+    ไปที่ PART D <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+  </button>
+</div>
+<div
+  class="bg-black/30 p-4 rounded-xl border border-white/10 hover:border-emerald-500/50 transition flex flex-col justify-between gap-3">
+  <div>
+    <div class="text-emerald-400 font-bold text-xs mb-1 uppercase tracking-wider flex items-center gap-1.5">
+      <i class="fa-solid fa-hand-holding-medical" aria-hidden="true"></i> PART E · 20.5.3
+    </div>
+    <h4 class="font-bold text-sm mb-2 text-slate-100">ประโยชน์จากการวิจัยฟิสิกส์อนุภาค</h4>
+    <ul class="space-y-1 text-[11px] text-slate-300 list-disc pl-4 leading-normal">
+      <li>การแพทย์: เครื่องเพทและการบำบัดด้วยโปรตอน</li>
+      <li>อุตสาหกรรมและความปลอดภัย: ชิป แสงซินโครตรอน เครื่องสแกนกระเป๋า</li>
+      <li>สารสนเทศ: เวิลด์ไวด์เว็บและจอสัมผัส</li>
+    </ul>
+  </div>
+  <button type="button" onclick="openLearnPart('part-e')"
+    class="self-start text-cyan-300 hover:text-cyan-100 font-semibold text-xs flex items-center gap-1 cursor-pointer">
+    ไปที่ PART E <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+  </button>
+</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         SECTION 2: LEARN (sec-learn — 5 Sub-Tabs: PART A–E)
+         ======================================================================== -->
+    <section id="sec-learn" class="hidden space-y-6 animate-[fadeIn_0.3s_ease-out]">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 pb-4">
+        <div>
+          <h2 tabindex="-1" class="text-2xl font-bold text-slate-800 focus:outline-none">
+            📖 บทเรียน: ฟิสิกส์อนุภาค
+          </h2>
+          <p class="text-sm text-slate-600">
+            PART A อนุภาคมูลฐานและปฏิอนุภาค · PART B จากมีซอนถึงควาร์ก · PART C แบบจำลองมาตรฐาน · PART D อธิบายธรรมชาติด้วยควาร์ก · PART E ประโยชน์
+          </p>
+        </div>
+        <button type="button" onclick="showSection('home')"
+          class="self-start sm:self-auto px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-sm font-semibold border border-slate-200 transition flex items-center gap-1.5 cursor-pointer">
+          <i class="fa-solid fa-chevron-left" aria-hidden="true"></i> กลับหน้าแรก
+        </button>
+      </div>
+
+      <!-- 5 Sub-Tab Navigation Pills -->
+      <div role="tablist" aria-label="ส่วนของบทเรียน"
+        class="flex items-center gap-2 bg-slate-100 p-1.5 rounded-xl border border-slate-200 overflow-x-auto">
+        <button type="button" role="tab" id="btn-tab-part-a" aria-controls="learn-tab-part-a" aria-selected="true"
+          onclick="switchLearnTab('part-a')"
+          class="flex-1 min-w-[160px] text-center py-2.5 text-xs md:text-sm font-bold rounded-lg transition-all duration-200 bg-white text-blue-600 shadow-sm cursor-pointer">
+          PART A · 20.5.1 อนุภาคมูลฐาน
+        </button>
+        <button type="button" role="tab" id="btn-tab-part-b" aria-controls="learn-tab-part-b" aria-selected="false"
+          onclick="switchLearnTab('part-b')"
+          class="flex-1 min-w-[160px] text-center py-2.5 text-xs md:text-sm font-bold rounded-lg transition-all duration-200 text-slate-500 hover:text-slate-800 hover:bg-slate-200/50 cursor-pointer">
+          PART B · มีซอนถึงควาร์ก
+        </button>
+        <button type="button" role="tab" id="btn-tab-part-c" aria-controls="learn-tab-part-c" aria-selected="false"
+          onclick="switchLearnTab('part-c')"
+          class="flex-1 min-w-[160px] text-center py-2.5 text-xs md:text-sm font-bold rounded-lg transition-all duration-200 text-slate-500 hover:text-slate-800 hover:bg-slate-200/50 cursor-pointer">
+          PART C · 20.5.2 แบบจำลองมาตรฐาน
+        </button>
+        <button type="button" role="tab" id="btn-tab-part-d" aria-controls="learn-tab-part-d" aria-selected="false"
+          onclick="switchLearnTab('part-d')"
+          class="flex-1 min-w-[160px] text-center py-2.5 text-xs md:text-sm font-bold rounded-lg transition-all duration-200 text-slate-500 hover:text-slate-800 hover:bg-slate-200/50 cursor-pointer">
+          PART D · อธิบายด้วยควาร์ก
+        </button>
+        <button type="button" role="tab" id="btn-tab-part-e" aria-controls="learn-tab-part-e" aria-selected="false"
+          onclick="switchLearnTab('part-e')"
+          class="flex-1 min-w-[160px] text-center py-2.5 text-xs md:text-sm font-bold rounded-lg transition-all duration-200 text-slate-500 hover:text-slate-800 hover:bg-slate-200/50 cursor-pointer">
+          PART E · 20.5.3 ประโยชน์
+        </button>
+      </div>
+
+      <!-- PART A -->
+<div id="learn-tab-part-a" role="tabpanel" aria-labelledby="btn-tab-part-a" tabindex="0" class="space-y-6">
+
+<div class="bg-white rounded-2xl p-5 md:p-6 shadow-sm border border-slate-200 space-y-3">
+<h3 class="text-lg font-bold text-cyan-700 flex items-center gap-2">
+  <i class="fa-solid fa-atom" aria-hidden="true"></i> PART A · 20.5.1 อนุภาคมูลฐานและปฏิอนุภาค
+</h3>
+<p class="text-sm text-slate-700 leading-relaxed">นักฟิสิกส์ค้นพบอนุภาคจำนวนมากนอกเหนือจากอิเล็กตรอน โปรตอน นิวตรอน และโฟตอน โดยใช้เครื่องมือสำคัญสองอย่าง คือ <strong>เครื่องเร่งอนุภาค</strong> (particle accelerator) และ <strong>เครื่องตรวจวัดอนุภาค</strong> (particle detector)</p>
+<ul class="list-disc pl-5 space-y-1.5 text-sm text-slate-700 leading-relaxed">
+  <li>องค์กรวิจัยนิวเคลียร์แห่งยุโรป หรือเซิร์น (CERN) ใช้เครื่องเร่งอนุภาคแอลเอชซี (LHC) ซึ่งอยู่ในอุโมงค์ใต้ดินรูปวงกลม เส้นรอบวงประมาณ 27 กิโลเมตร ระหว่างพรมแดนสวิตเซอร์แลนด์กับฝรั่งเศส</li>
+  <li>เครื่องตรวจวัดอนุภาค เช่น แอตลาส (ATLAS) บันทึกอนุภาคที่เกิดจากการชน</li>
+</ul>
+<div class="rounded-xl bg-amber-50 border border-amber-300 p-3 text-sm text-amber-900 flex items-start gap-2">
+  <i class="fa-solid fa-triangle-exclamation text-amber-600 mt-0.5" aria-hidden="true"></i>
+  <p class="leading-relaxed">หนังสือเรียนระบุว่าอุโมงค์ของแอลเอชซีลึกประมาณ 175 เมตร ข้อมูลของเซิร์นระบุว่าอยู่ใต้ดินประมาณ 100 เมตร</p>
+</div>
+</div>
+
+<div class="bg-white rounded-2xl p-5 md:p-6 shadow-sm border border-slate-200 space-y-3">
+<h3 class="text-base font-bold text-slate-800 flex items-center gap-2">
+  <i class="fa-solid fa-circle-dot text-cyan-600" aria-hidden="true"></i> อนุภาคมูลฐานคืออะไร
+</h3>
+<p class="text-sm text-slate-700 leading-relaxed"><strong>อนุภาคมูลฐาน</strong> (elementary particle) คืออนุภาคที่ไม่ได้ประกอบขึ้นจากอนุภาคชนิดอื่น และไม่มีโครงสร้างหรือองค์ประกอบภายใน</p>
+<p class="text-sm text-slate-700 leading-relaxed">เดิมนักฟิสิกส์เข้าใจว่าโปรตอนและนิวตรอนเป็นอนุภาคมูลฐาน ต่อมาเมื่อเครื่องมือดีขึ้น จึงพบหลักฐานว่าทั้งสองมีองค์ประกอบภายใน</p>
+<h4 class="text-sm font-bold text-slate-800">ลำดับการทำนายและการค้นพบ</h4>
+<div class="overflow-x-auto rounded-xl border border-slate-200">
+  <table class="w-full text-sm text-left border-collapse" data-table="timeline">
+    <caption class="sr-only">ลำดับการทำนายและการค้นพบอนุภาค</caption>
+    <thead>
+      <tr class="bg-slate-900 text-white">
+        <th scope="col" class="p-3 font-bold">พ.ศ.</th>
+        <th scope="col" class="p-3 font-bold">เหตุการณ์</th>
+        <th scope="col" class="p-3 font-bold">ผู้เกี่ยวข้อง</th>
+      </tr>
+    </thead>
+    <tbody class="divide-y divide-slate-200 bg-white">
+      <tr><th scope="row" class="p-3 font-semibold text-slate-900">2473</th><td class="p-3">เสนอว่ามีอนุภาคที่ไม่มีประจุนำพลังงานออกไปในการสลายให้บีตา (นิวทริโน)</td><td class="p-3">เพาลี</td></tr>
+      <tr><th scope="row" class="p-3 font-semibold text-slate-900">2474</th><td class="p-3">ทำนายอนุภาคที่เหมือนอิเล็กตรอนแต่มีประจุบวก</td><td class="p-3">ดิแรก</td></tr>
+      <tr><th scope="row" class="p-3 font-semibold text-slate-900">2475</th><td class="p-3">พบโพซิตรอนในห้องหมอก</td><td class="p-3">แอนเดอร์สัน</td></tr>
+      <tr><th scope="row" class="p-3 font-semibold text-slate-900">2478</th><td class="p-3">ทำนายมีซอน อนุภาคสื่อแรงของแรงนิวเคลียร์</td><td class="p-3">ยุกะวะ</td></tr>
+      <tr><th scope="row" class="p-3 font-semibold text-slate-900">2480</th><td class="p-3">พบมิวออนในรังสีคอสมิก</td><td class="p-3">แอนเดอร์สันและคณะ</td></tr>
+      <tr><th scope="row" class="p-3 font-semibold text-slate-900">2490</th><td class="p-3">พบไพออนในรังสีคอสมิก</td><td class="p-3">คณะนักฟิสิกส์ชาวอังกฤษ</td></tr>
+      <tr><th scope="row" class="p-3 font-semibold text-slate-900">2499</th><td class="p-3">ตรวจวัดนิวทริโนได้เป็นครั้งแรก</td><td class="p-3">คณะนักฟิสิกส์ชาวสหรัฐอเมริกา</td></tr>
+      <tr><th scope="row" class="p-3 font-semibold text-slate-900">2507</th><td class="p-3">เสนอว่าโปรตอนและนิวตรอนมีควาร์กเป็นองค์ประกอบ</td><td class="p-3">เกลล์-มานน์</td></tr>
+      <tr><th scope="row" class="p-3 font-semibold text-slate-900">2512</th><td class="p-3">ยิงอิเล็กตรอนพลังงานสูงพบองค์ประกอบภายในโปรตอนและนิวตรอน</td><td class="p-3">คณะนักฟิสิกส์ชาวสหรัฐอเมริกา</td></tr>
+      <tr><th scope="row" class="p-3 font-semibold text-slate-900">2555</th><td class="p-3">พบฮิกส์โบซอน</td><td class="p-3">นักวิจัยที่เซิร์น</td></tr>
+    </tbody>
+  </table>
+</div>
+</div>
+
+<div class="bg-white rounded-2xl p-5 md:p-6 shadow-sm border border-slate-200 space-y-3">
+<h3 class="text-base font-bold text-slate-800 flex items-center gap-2">
+  <i class="fa-solid fa-magnet text-pink-600" aria-hidden="true"></i> การค้นพบโพซิตรอน
+</h3>
+<ul class="list-disc pl-5 space-y-1.5 text-sm text-slate-700 leading-relaxed">
+  <li>พ.ศ. 2471 พอล ดิแรก (Paul Dirac) ใช้กลศาสตร์ควอนตัมอธิบายอิเล็กตรอนที่เคลื่อนที่ด้วยความเร็วใกล้ความเร็วแสง ต่อมาเขาทำนายว่า มีอนุภาคที่มีสมบัติเหมือนอิเล็กตรอนแต่มีประจุตรงข้าม</li>
+  <li>พ.ศ. 2475 คาร์ล แอนเดอร์สัน (Carl Anderson) วิเคราะห์ภาพรอยทางในเครื่องตรวจวัดแบบ<strong>ห้องหมอก</strong> (cloud chamber) ที่มีแผ่นตะกั่วและสนามแม่เหล็ก แล้วยืนยันว่าพบอนุภาคตามที่ดิแรกทำนาย</li>
+  <li>หลักฐานคือรอยทางที่เป็น<strong>แนวโค้ง</strong>ในสนามแม่เหล็ก โค้งไปในทิศของประจุบวก</li>
+</ul>
+<p class="text-sm text-slate-700 leading-relaxed">อนุภาคนี้ชื่อว่า <strong>โพซิตรอน</strong> (positron) หมายถึงอิเล็กตรอนที่มีประจุบวก เขียนแทนด้วย \(\text{e}^+\) หรือ \({}^{0}_{+1}\text{e}\)</p>
+<div class="rounded-xl bg-amber-50 border border-amber-300 p-3 text-sm text-amber-900 flex items-start gap-2">
+  <i class="fa-solid fa-triangle-exclamation text-amber-600 mt-0.5" aria-hidden="true"></i>
+  <p class="leading-relaxed">หนังสือเรียนระบุว่าดิแรกทำนายอนุภาคนี้ใน พ.ศ. 2473 บทความของดิแรกที่เสนออนุภาคชนิดใหม่ตีพิมพ์ใน พ.ศ. 2474 (Proc. R. Soc. A 133, 60)</p>
+</div>
+</div>
+
+<div class="bg-white rounded-2xl p-5 md:p-6 shadow-sm border border-slate-200 space-y-3">
+<h3 class="text-base font-bold text-slate-800 flex items-center gap-2">
+  <i class="fa-solid fa-yin-yang text-purple-600" aria-hidden="true"></i> ปฏิอนุภาคและการเขียนสัญลักษณ์
+</h3>
+<p class="text-sm text-slate-700 leading-relaxed">การค้นพบโพซิตรอนนำไปสู่แนวคิดว่า อนุภาคทุกชนิดมีคู่ที่มีสมบัติเหมือนกันแต่มีประจุตรงข้าม เรียกว่า <strong>ปฏิอนุภาค</strong> (antiparticle คู่มือครูใช้คำว่า ปฏิยานุภาค) ต่อมาพบแอนติโปรตอนและแอนตินิวตรอน</p>
+<div class="overflow-x-auto rounded-xl border border-slate-200">
+  <table class="w-full text-sm text-left border-collapse" data-table="antiparticles">
+    <caption class="sr-only">วิธีเขียนสัญลักษณ์ของปฏิอนุภาค</caption>
+    <thead>
+      <tr class="bg-slate-900 text-white">
+        <th scope="col" class="p-3 font-bold">กรณี</th>
+        <th scope="col" class="p-3 font-bold">วิธีเขียน</th>
+        <th scope="col" class="p-3 font-bold">ตัวอย่าง</th>
+      </tr>
+    </thead>
+    <tbody class="divide-y divide-slate-200 bg-white">
+      <tr><th scope="row" class="p-3 font-semibold text-slate-900">อนุภาคที่มีประจุ</th><td class="p-3">ใช้เครื่องหมาย + หรือ − ตรงข้ามกับอนุภาค</td><td class="p-3">\(\text{e}^-\) กับ \(\text{e}^+\)</td></tr>
+      <tr><th scope="row" class="p-3 font-semibold text-slate-900">โปรตอน (ข้อยกเว้น)</th><td class="p-3">ใช้ขีดบนสัญลักษณ์ อ่านว่า บาร์</td><td class="p-3">\(\text{p}\) กับ \(\bar{\text{p}}\)</td></tr>
+      <tr><th scope="row" class="p-3 font-semibold text-slate-900">อนุภาคที่ไม่มีประจุ</th><td class="p-3">ใช้ขีดบนสัญลักษณ์</td><td class="p-3">\(\text{n}\) กับ \(\bar{\text{n}}\)</td></tr>
+      <tr><th scope="row" class="p-3 font-semibold text-slate-900">ควาร์ก (ประจุเป็นเศษส่วนของ <i>e</i>)</th><td class="p-3">ใช้ขีดบนสัญลักษณ์</td><td class="p-3">\(\text{u}\) กับ \(\bar{\text{u}}\)</td></tr>
+    </tbody>
+  </table>
+</div>
+</div>
+
+<div class="bg-white rounded-2xl p-5 md:p-6 shadow-sm border border-slate-200 space-y-3">
+<h3 class="text-base font-bold text-slate-800 flex items-center gap-2">
+  <i class="fa-solid fa-burst text-rose-600" aria-hidden="true"></i> การประลัย
+</h3>
+<p class="text-sm text-slate-700 leading-relaxed">เมื่ออนุภาคพบกับปฏิอนุภาคของมัน มวลจะเปลี่ยนเป็นพลังงาน เรียกว่า <strong>การประลัย</strong> (annihilation) เช่น อิเล็กตรอนกับโพซิตรอนประลัยแล้วได้โฟตอนของรังสีแกมมาที่เคลื่อนที่ในทิศตรงข้ามกัน</p>
+<figure class="rounded-xl bg-slate-950 border border-slate-800 p-3 md:p-4 space-y-2">
+<svg class="w-full max-w-xl mx-auto block" viewBox="0 0 340 190" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="อิเล็กตรอนและโพซิตรอนเคลื่อนที่เข้าหากัน แล้วเกิดการประลัย ได้โฟตอนของรังสีแกมมาสองตัวเคลื่อนที่ในทิศตรงข้ามกัน">
+  <text x="75" y="20" fill="#7dd3fc" font-size="12" font-weight="bold" font-family="Prompt" text-anchor="middle">ก่อนการประลัย</text>
+  <text x="250" y="20" fill="#7dd3fc" font-size="12" font-weight="bold" font-family="Prompt" text-anchor="middle">หลังการประลัย</text>
+  <circle cx="34" cy="95" r="14" fill="#38bdf8" />
+  <text x="34" y="100" fill="#0f172a" font-size="12" font-weight="bold" font-family="Fira Code" text-anchor="middle">e⁻</text>
+  <line x1="52" y1="95" x2="68.0" y2="95.0" stroke="#38bdf8" stroke-width="2" /><polygon points="74,95 65.9,91.1 65.9,98.9" fill="#38bdf8" />
+  <circle cx="126" cy="95" r="14" fill="#f472b6" />
+  <text x="126" y="100" fill="#0f172a" font-size="12" font-weight="bold" font-family="Fira Code" text-anchor="middle">e⁺</text>
+  <line x1="108" y1="95" x2="92.0" y2="95.0" stroke="#f472b6" stroke-width="2" /><polygon points="86,95 94.1,98.9 94.1,91.1" fill="#f472b6" />
+  <text x="36" y="128" fill="#e2e8f0" font-size="11" font-family="Prompt" text-anchor="middle">อิเล็กตรอน</text>
+  <text x="122" y="128" fill="#e2e8f0" font-size="11" font-family="Prompt" text-anchor="middle">โพซิตรอน</text>
+  <line x1="165" y1="35" x2="165" y2="150" stroke="#334155" stroke-width="1.5" stroke-dasharray="4 4" />
+  <circle cx="250" cy="95" r="5" fill="#fbbf24" />
+  <polyline points="258.0,88.0 261.2,90.0 263.2,90.3 263.4,88.3 262.3,84.7 261.3,81.0 261.5,79.0 263.4,79.4 266.7,81.3 269.9,83.3 271.9,83.7 272.1,81.7 271.0,78.0 269.9,74.4 270.1,72.4 272.1,72.7 275.4,74.7 278.6,76.7 280.6,77.0 280.8,75.0 279.7,71.4 278.6,67.7 278.8,65.7 280.8,66.1 284.0,68.0 287.3,70.0 289.2,70.3 289.4,68.4 288.4,64.7 287.3,61.1 287.5,59.1 289.5,59.4 292.7,61.4 295.9,63.4 297.9,63.7 298.1,61.7 297.0,58.1 296.0,54.4 296.2,52.4 298.2,52.8 301.4,54.7 304.6,56.7 306.6,57.0 306.8,55.0 305.7,51.4 304.7,47.8 304.9,45.8 306.8,46.1 310.1,48.1" stroke="#a3e635" stroke-width="2" /><polygon points="318,42 312.3,52.7 306.2,44.7" fill="#a3e635" />
+  <polyline points="242.0,102.0 238.8,100.0 236.8,99.7 236.6,101.7 237.7,105.3 238.7,109.0 238.5,111.0 236.6,110.6 233.3,108.7 230.1,106.7 228.1,106.3 227.9,108.3 229.0,112.0 230.1,115.6 229.9,117.6 227.9,117.3 224.6,115.3 221.4,113.3 219.4,113.0 219.2,115.0 220.3,118.6 221.4,122.3 221.2,124.3 219.2,123.9 216.0,122.0 212.7,120.0 210.8,119.7 210.6,121.6 211.6,125.3 212.7,128.9 212.5,130.9 210.5,130.6 207.3,128.6 204.1,126.6 202.1,126.3 201.9,128.3 203.0,131.9 204.0,135.6 203.8,137.6 201.8,137.2 198.6,135.3 195.4,133.3 193.4,133.0 193.2,135.0 194.3,138.6 195.3,142.2 195.1,144.2 193.2,143.9 189.9,141.9" stroke="#a3e635" stroke-width="2" /><polygon points="182,148 187.7,137.3 193.8,145.3" fill="#a3e635" />
+  <text x="322" y="66" fill="#a3e635" font-size="15" font-weight="bold" font-family="Prompt" text-anchor="middle">γ</text>
+  <text x="192" y="122" fill="#a3e635" font-size="15" font-weight="bold" font-family="Prompt" text-anchor="middle">γ</text>
+  <text x="170" y="178" fill="#cbd5e1" font-size="11" font-family="Prompt" text-anchor="middle">โฟตอนสองตัวไปในทิศตรงข้ามกัน</text>
+</svg>
+<figcaption class="text-xs text-slate-300 text-center leading-relaxed">วาดใหม่ตามรูป 20.45 ของหนังสือเรียน ไม่ตรงสเกล</figcaption>
+</figure>
+<div class="sim-formula-box rounded-2xl p-4 md:p-5 space-y-3">
+  <div class="sim-formula-title">พลังงานจากการประลัย เมื่อไม่คิดพลังงานจลน์เริ่มต้น</div>
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
+    <div class="sim-formula-item">
+      <div class="sim-formula-label">อนุภาคกับปฏิอนุภาคมวล \(m\) เท่ากัน</div>
+      <div class="sim-formula-math-accent">\( E = 2mc^2 \)</div>
+    </div>
+    <div class="sim-formula-item">
+      <div class="sim-formula-label">อิเล็กตรอนกับโพซิตรอน</div>
+      <div class="sim-formula-math">\( \text{e}^- + \text{e}^+ \rightarrow \gamma + \gamma \)</div>
+    </div>
+  </div>
+</div>
+<div class="rounded-xl bg-amber-50 border border-amber-300 p-3 text-sm text-amber-900 flex items-start gap-2">
+  <i class="fa-solid fa-triangle-exclamation text-amber-600 mt-0.5" aria-hidden="true"></i>
+  <p class="leading-relaxed">หนังสือเรียนอธิบายว่ามวลทั้งหมดเปลี่ยนเป็นคลื่นแม่เหล็กไฟฟ้า ซึ่งตรงกับอิเล็กตรอนและโพซิตรอนพลังงานต่ำ แต่โปรตอนกับแอนติโปรตอนมักให้ไพออนหลายอนุภาคด้วย ค่า \(2mc^2\) จึงเป็นพลังงานรวมของทุกอย่างที่เกิดขึ้น</p>
+</div>
+</div>
+
+<div class="bg-white rounded-2xl p-5 md:p-6 shadow-sm border border-slate-200 space-y-3">
+<h3 class="text-base font-bold text-slate-800 flex items-center gap-2">
+  <i class="fa-solid fa-calculator text-blue-600" aria-hidden="true"></i> ตัวอย่างคำนวณ
+</h3>
+<p class="text-sm text-slate-700 leading-relaxed">ปัญหาท้ายบทที่ 20 ข้อ 38 จงหาพลังงานจากการประลัยของคู่อนุภาคกับปฏิอนุภาค โดยไม่พิจารณาพลังงานจลน์เริ่มต้น</p>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+  <div data-worked-example="annihilation-electron" data-example-label="ข้อ 38 ก"
+    class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-3 min-w-0"></div>
+  <div data-worked-example="annihilation-proton" data-example-label="ข้อ 38 ข"
+    class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-3 min-w-0"></div>
+</div>
+
+<div class="bg-white rounded-2xl p-5 md:p-6 shadow-sm border border-slate-200 space-y-3">
+<h3 class="text-base font-bold text-slate-800 flex items-center gap-2">
+  <i class="fa-solid fa-cloud text-sky-600" aria-hidden="true"></i> ห้องหมอกทำให้เห็นรอยทางได้อย่างไร <span class="text-xs font-semibold text-indigo-800 bg-white border border-indigo-200 px-2 py-0.5 rounded-full">เสริม</span>
+</h3>
+<p class="text-sm text-slate-700 leading-relaxed">ด้านบนของห้องหมอกมีวัสดุซับแอลกอฮอล์ ด้านล่างเย็นมาก ไอแอลกอฮอล์ที่ลงมาจึงพร้อมควบแน่น เมื่ออนุภาคที่มีประจุวิ่งผ่าน จะชนโมเลกุลของอากาศจนเกิดไอออน ไอแอลกอฮอล์ควบแน่นรอบไอออนเหล่านี้เป็นละอองตามรอยทาง</p>
+<figure class="rounded-xl bg-slate-950 border border-slate-800 p-3 md:p-4 space-y-2">
+<svg class="w-full max-w-xl mx-auto block" viewBox="0 0 340 190" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="รอยทางสามแบบในห้องหมอก รอยตรง สั้น และหนา รอยคดเคี้ยว และรอยตรงยาวและบาง">
+  <line x1="28" y1="105" x2="82" y2="70" stroke="#f8fafc" stroke-width="9" />
+  <text x="56" y="150" fill="#e2e8f0" font-size="12" font-weight="bold" font-family="Prompt" text-anchor="middle">ตรง สั้น หนา</text>
+  <text x="56" y="168" fill="#fbbf24" font-size="11" font-family="Prompt" text-anchor="middle">แอลฟา</text>
+  <path d="M128 110 q10 -28 20 -10 t14 -18 t-6 -20 t22 -8 t10 -20" stroke="#f8fafc" stroke-width="2.5" />
+  <text x="168" y="150" fill="#e2e8f0" font-size="12" font-weight="bold" font-family="Prompt" text-anchor="middle">คดเคี้ยว</text>
+  <text x="168" y="168" fill="#fbbf24" font-size="11" font-family="Prompt" text-anchor="middle">e⁻ หรือ e⁺ ที่ช้า</text>
+  <line x1="228" y1="122" x2="326" y2="24" stroke="#f8fafc" stroke-width="2.5" />
+  <text x="278" y="150" fill="#e2e8f0" font-size="12" font-weight="bold" font-family="Prompt" text-anchor="middle">ตรง ยาว</text>
+  <text x="278" y="168" fill="#fbbf24" font-size="11" font-family="Prompt" text-anchor="middle">e⁻ e⁺ หรือมิวออนที่เร็ว</text>
+</svg>
+<figcaption class="text-xs text-slate-300 text-center leading-relaxed">ภาพร่างรอยทางตามคำอธิบายในคู่มือครู ไม่ใช่ภาพถ่าย</figcaption>
+</figure>
+<ul class="list-disc pl-5 space-y-1.5 text-sm text-slate-700 leading-relaxed">
+  <li>รอยทางตรง สั้น และหนา เกิดจากอนุภาคแอลฟา</li>
+  <li>รอยทางคดเคี้ยว เกิดจากอิเล็กตรอนหรือโพซิตรอนความเร็วต่ำ ซึ่งมีมวลน้อยจึงเปลี่ยนทิศง่ายเมื่อชน</li>
+  <li>รอยทางตรงและยาว เกิดจากอิเล็กตรอน โพซิตรอน หรือมิวออนความเร็วสูง</li>
+</ul>
+</div>
+
+<div class="bg-white rounded-2xl p-5 md:p-6 shadow-sm border border-slate-200 space-y-4">
+<h3 class="text-base font-bold text-slate-800 flex items-center gap-2">
+  <i class="fa-solid fa-lightbulb text-amber-500" aria-hidden="true"></i> ความรู้เพิ่มเติม
+</h3>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+<div class="rounded-xl border border-indigo-200 bg-indigo-50 p-4 space-y-1 min-w-0">
+  <div class="text-sm font-bold text-indigo-900 flex flex-wrap items-center gap-2">
+    พอล ดิแรก (พ.ศ. 2445–2527)
+    <span class="text-xs font-semibold text-indigo-800 bg-white border border-indigo-200 px-2 py-0.5 rounded-full">เสริม</span>
+  </div>
+  <p class="text-sm text-slate-700 leading-relaxed">นักฟิสิกส์ชาวอังกฤษ ร่วมวางรากฐานกลศาสตร์ควอนตัมและทฤษฎีเกี่ยวกับปฏิอนุภาค ได้รับรางวัลโนเบลสาขาฟิสิกส์ พ.ศ. 2476</p>
+</div>
+<div class="rounded-xl border border-indigo-200 bg-indigo-50 p-4 space-y-1 min-w-0">
+  <div class="text-sm font-bold text-indigo-900 flex flex-wrap items-center gap-2">
+    คาร์ล แอนเดอร์สัน (พ.ศ. 2448–2534)
+    <span class="text-xs font-semibold text-indigo-800 bg-white border border-indigo-200 px-2 py-0.5 rounded-full">เสริม</span>
+  </div>
+  <p class="text-sm text-slate-700 leading-relaxed">นักฟิสิกส์ชาวสหรัฐอเมริกา ได้รับรางวัลโนเบลสาขาฟิสิกส์ พ.ศ. 2479 จากการค้นพบโพซิตรอน และร่วมคณะที่ค้นพบมิวออน</p>
+</div>
+</div>
+</div>
+
+<div class="bg-white rounded-2xl p-5 md:p-6 shadow-sm border border-slate-200 space-y-3">
+<h3 class="text-base font-bold text-slate-800 flex items-center gap-2">
+  <i class="fa-solid fa-circle-question text-rose-600" aria-hidden="true"></i> ความเข้าใจคลาดเคลื่อนที่พบบ่อย (PART A)
+</h3>
+<div class="space-y-3">
+  <div class="grid grid-cols-1 md:grid-cols-2 rounded-xl border border-slate-200 overflow-hidden">
+    <div class="bg-rose-50 p-4 text-sm text-rose-950 space-y-1">
+      <div class="font-bold text-rose-700 flex items-center gap-1.5"><i class="fa-solid fa-circle-xmark" aria-hidden="true"></i> ความเข้าใจคลาดเคลื่อน</div>
+      <p>"ปฏิอนุภาคของอนุภาคที่เป็นกลางทางไฟฟ้ามีสมบัติเหมือนคู่อนุภาคทุกประการ"</p>
+    </div>
+    <div class="bg-emerald-50 p-4 text-sm text-emerald-950 space-y-1">
+      <div class="font-bold text-emerald-700 flex items-center gap-1.5"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> แนวคิดที่ถูกต้อง</div>
+      <p>ปฏิอนุภาคของอนุภาคที่เป็นกลางทางไฟฟ้ายังคงเป็นกลางทางไฟฟ้า แต่มีสมบัติทางควอนตัมบางอย่างตรงข้ามกับอนุภาคนั้น</p>
+    </div>
+  </div>
+</div>
+</div>
+
+<div class="rounded-2xl p-5 md:p-6 border border-indigo-300 bg-indigo-50 space-y-3">
+  <h3 class="text-base font-bold text-indigo-900 flex items-center gap-2">
+    <i class="fa-solid fa-link" aria-hidden="true"></i> จากปฏิอนุภาคสู่อนุภาคชนิดใหม่
+  </h3>
+  <p class="text-sm text-indigo-950 leading-relaxed">รังสีคอสมิกและเครื่องเร่งอนุภาคทำให้พบอนุภาคอีกมาก <strong>คำถามต่อไป:</strong> อนุภาคใดเป็นอนุภาคมูลฐาน และภายในโปรตอนมีอะไร</p>
+  <button type="button" onclick="openLearnPart('part-b')"
+    class="px-4 py-2 bg-indigo-700 hover:bg-indigo-800 text-white text-sm font-bold rounded-lg transition cursor-pointer inline-flex items-center gap-2">
+    ไปที่ PART B: จากมีซอนถึงควาร์ก <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+  </button>
+</div>
+</div>
+
+      <!-- PART B -->
+<div id="learn-tab-part-b" role="tabpanel" aria-labelledby="btn-tab-part-b" tabindex="0" class="hidden space-y-6">
+
+<div class="bg-white rounded-2xl p-5 md:p-6 shadow-sm border border-slate-200 space-y-3">
+<h3 class="text-lg font-bold text-cyan-700 flex items-center gap-2">
+  <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> PART B · 20.5.1 จากมีซอนถึงควาร์ก
+</h3>
+<p class="text-sm text-slate-700 leading-relaxed">พ.ศ. 2478 ฮิเดกิ ยุกะวะ (Hideki Yukawa) เสนอว่า แรงนิวเคลียร์เกิดจากการแลกเปลี่ยน<strong>อนุภาคสื่อแรง</strong> (force carrier) ระหว่างนิวคลีออน จึงยึดนิวคลีออนไว้ด้วยกันได้แม้มีแรงผลักทางไฟฟ้า</p>
+<p class="text-sm text-slate-700 leading-relaxed">ยุกะวะทำนายว่าอนุภาคนี้มีมวลประมาณ 200 เท่าของอิเล็กตรอน เรียกว่า <strong>มีซอน</strong> (meson) จากคำกรีกที่แปลว่า ระดับปานกลาง เพราะมวลอยู่ระหว่างอิเล็กตรอนกับโปรตอน</p>
+</div>
+
+<div class="bg-white rounded-2xl p-5 md:p-6 shadow-sm border border-slate-200 space-y-3">
+<h3 class="text-base font-bold text-slate-800 flex items-center gap-2">
+  <i class="fa-solid fa-cloud-bolt text-indigo-600" aria-hidden="true"></i> มิวออนและไพออนจากรังสีคอสมิก
+</h3>
+<div class="overflow-x-auto rounded-xl border border-slate-200">
+  <table class="w-full text-sm text-left border-collapse" data-table="muon-pion">
+    <caption class="sr-only">เปรียบเทียบมิวออนกับไพออน</caption>
+    <thead>
+      <tr class="bg-slate-900 text-white">
+        <th scope="col" class="p-3 font-bold">หัวข้อ</th>
+        <th scope="col" class="p-3 font-bold">มิวออน</th>
+        <th scope="col" class="p-3 font-bold">ไพออน</th>
+      </tr>
+    </thead>
+    <tbody class="divide-y divide-slate-200 bg-white">
+      <tr><th scope="row" class="p-3 font-semibold text-slate-900">ปีที่พบ</th><td class="p-3">พ.ศ. 2480</td><td class="p-3">พ.ศ. 2490</td></tr>
+      <tr><th scope="row" class="p-3 font-semibold text-slate-900">มวลเทียบกับอิเล็กตรอน</th><td class="p-3">ประมาณ 207 เท่า</td><td class="p-3">ประมาณ 273 เท่า (ชนิดที่มีประจุ)</td></tr>
+      <tr><th scope="row" class="p-3 font-semibold text-slate-900">เป็นอนุภาคมูลฐานหรือไม่</th><td class="p-3">เป็น เช่นเดียวกับอิเล็กตรอน</td><td class="p-3">ไม่เป็น มีองค์ประกอบภายใน</td></tr>
+      <tr><th scope="row" class="p-3 font-semibold text-slate-900">เป็นมีซอนของยุกะวะหรือไม่</th><td class="p-3">ไม่ใช่ สมบัติอื่นไม่ตรงกับทฤษฎี</td><td class="p-3">ใช่ เป็นสื่อของแรงนิวเคลียร์</td></tr>
+    </tbody>
+  </table>
+</div>
+<p class="text-sm text-slate-700 leading-relaxed"><strong>รังสีคอสมิก</strong>เป็นอนุภาคพลังงานสูงจากอวกาศ เมื่อชนโมเลกุลของแก๊สในบรรยากาศจะเกิดอนุภาคอีกหลายชนิด ไพออนมี 3 ชนิด คือ \(\pi^+\), \(\pi^-\) และ \(\pi^0\)</p>
+<p class="text-sm text-slate-700 leading-relaxed">หลัง พ.ศ. 2490 พบมีซอนชนิดอื่นและอนุภาคที่มีมวลมากกว่านิวตรอนอีกหลายชนิด กลุ่มที่เกิดและสลายต่างจากอนุภาคอื่นเรียกว่า <strong>อนุภาคประหลาด</strong> (strange particle)</p>
+</div>
+
+<div class="bg-white rounded-2xl p-5 md:p-6 shadow-sm border border-slate-200 space-y-3">
+<h3 class="text-base font-bold text-slate-800 flex items-center gap-2">
+  <i class="fa-solid fa-ghost text-emerald-600" aria-hidden="true"></i> นิวทริโน: ทำนายจากพลังงานที่หายไป
+</h3>
+<ul class="list-disc pl-5 space-y-1.5 text-sm text-slate-700 leading-relaxed">
+  <li><strong>ปัญหา:</strong> พลังงานก่อนและหลังการสลายให้บีตาไม่เท่ากัน เหมือนมีพลังงานส่วนหนึ่งหายไป</li>
+  <li><strong>ข้อเสนอ:</strong> พ.ศ. 2473 โวลฟ์กัง เพาลี (Wolfgang Pauli) เสนอว่ามีอนุภาคชนิดใหม่ที่ไม่มีประจุนำพลังงานส่วนนั้นออกไป แฟร์มีสนับสนุนและเรียกว่า <strong>นิวทริโน</strong> (neutrino) แปลว่า ตัวเล็กที่เป็นกลางทางไฟฟ้า</li>
+  <li><strong>การยืนยัน:</strong> นิวทริโนมีอันตรกิริยากับสารน้อยมาก จึงใช้เวลาถึง พ.ศ. 2499 จึงตรวจวัดได้ โดยใช้ถังน้ำผสมแคดเมียมคลอไรด์ใกล้เครื่องปฏิกรณ์นิวเคลียร์</li>
+</ul>
+<p class="text-sm text-slate-700 leading-relaxed">นิวทริโนเป็นอนุภาคมูลฐาน มี 3 ชนิด คือ อิเล็กตรอนนิวทริโน \(\nu_{\text{e}}\) มิวออนนิวทริโน \(\nu_{\mu}\) และทาวนิวทริโน \(\nu_{\tau}\) แต่ละชนิดมีปฏิอนุภาค ตัวที่ตรวจพบครั้งแรกคืออิเล็กตรอนแอนตินิวทริโน \(\bar{\nu}_{\text{e}}\)</p>
+</div>
+
+<div class="bg-white rounded-2xl p-5 md:p-6 shadow-sm border border-slate-200 space-y-3">
+<h3 class="text-base font-bold text-slate-800 flex items-center gap-2">
+  <i class="fa-solid fa-cubes text-blue-600" aria-hidden="true"></i> แบบจำลองควาร์ก
+</h3>
+<p class="text-sm text-slate-700 leading-relaxed">เมื่อพบอนุภาคจำนวนมาก มัวร์เรย์ เกลล์-มานน์ (Murray Gell-Mann) จัดหมวดหมู่อนุภาคอย่างเป็นระบบใน พ.ศ. 2504 เรียกว่า <strong>แปดหนทาง</strong> (Eightfold Way) คล้ายการจัดธาตุในตารางธาตุ ระบบนี้ทำนายอนุภาคใหม่ได้ และนำไปสู่ข้อเสนอใน พ.ศ. 2507 ว่าภายในโปรตอนและนิวตรอนมีอนุภาคมูลฐานที่เรียกว่า <strong>ควาร์ก</strong> (quark)</p>
+<div class="overflow-x-auto rounded-xl border border-slate-200">
+  <table class="w-full text-sm text-left border-collapse" data-table="quarks">
+    <caption class="sr-only">ควาร์กหกชนิดและประจุ</caption>
+    <thead>
+      <tr class="bg-slate-900 text-white">
+        <th scope="col" class="p-3 font-bold">ประจุ</th>
+        <th scope="col" class="p-3 font-bold">ควาร์กที่เสนอไว้เดิม</th>
+        <th scope="col" class="p-3 font-bold">ควาร์กที่เสนอเพิ่ม</th>
+      </tr>
+    </thead>
+    <tbody class="divide-y divide-slate-200 bg-white">
+      <tr><th scope="row" class="p-3 font-semibold text-slate-900">+2/3 <i>e</i></th><td class="p-3">อัพ (u)</td><td class="p-3">ชาร์ม (c), ทอป (t)</td></tr>
+      <tr><th scope="row" class="p-3 font-semibold text-slate-900">−1/3 <i>e</i></th><td class="p-3">ดาวน์ (d), สเตรนจ์ (s)</td><td class="p-3">บอททอม (b)</td></tr>
+    </tbody>
+  </table>
+</div>
+<p class="text-sm text-slate-700 leading-relaxed">บางแหล่งเรียกควาร์กบอททอมว่า ควาร์กบิวตี้ (beauty) และเรียกควาร์กทอปว่า ควาร์กทรูท (truth)</p>
+<div class="rounded-xl bg-amber-50 border border-amber-300 p-3 text-sm text-amber-900 flex items-start gap-2">
+  <i class="fa-solid fa-triangle-exclamation text-amber-600 mt-0.5" aria-hidden="true"></i>
+  <p class="leading-relaxed">หนังสือเรียนระบุว่าแปดหนทางเสนอใน พ.ศ. 2503 แต่แหล่งข้อมูลของสถาบันเทคโนโลยีแคลิฟอร์เนียซึ่งเกลล์-มานน์ทำงานอยู่ระบุ พ.ศ. 2504 โดยยูวัล เนเอมาน เสนอแนวคิดเดียวกันอย่างอิสระ ส่วนจอร์จ ซไวก์ ก็เสนอแนวคิดเรื่องควาร์กใน พ.ศ. 2507 เช่นกัน</p>
+</div>
+</div>
+
+<div class="bg-white rounded-2xl p-5 md:p-6 shadow-sm border border-slate-200 space-y-3">
+<h3 class="text-base font-bold text-slate-800 flex items-center gap-2">
+  <i class="fa-solid fa-crosshairs text-amber-600" aria-hidden="true"></i> หลักฐานว่าโปรตอนมีองค์ประกอบภายใน
+</h3>
+<p class="text-sm text-slate-700 leading-relaxed">พ.ศ. 2512 คณะนักฟิสิกส์ชาวสหรัฐอเมริกาใช้เครื่องเร่งเชิงเส้นที่สแตนฟอร์ด ยาวกว่า 3.2 กิโลเมตร เร่งอิเล็กตรอนให้มีพลังงานสูงไปชนโปรตอนและนิวตรอน พบว่าอิเล็กตรอนบางตัวเบนออกจากแนวเดิม คล้ายกับอนุภาคแอลฟาในการทดลองของรัทเทอร์ฟอร์ด</p>
+<figure class="rounded-xl bg-slate-950 border border-slate-800 p-3 md:p-4 space-y-2">
+<svg class="w-full max-w-xl mx-auto block" viewBox="0 0 340 180" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="อิเล็กตรอนพลังงานสูงหลายตัวพุ่งเข้าหาโปรตอน ส่วนใหญ่เบนเล็กน้อย บางตัวเบนมากเมื่อเข้าใกล้ควาร์กภายใน">
+  <circle cx="180" cy="90" r="52" fill="#1e293b" stroke="#64748b" stroke-width="2" />
+  <line x1="14" y1="76" x2="163" y2="76" stroke="#fbbf24" stroke-width="2" />
+  <line x1="163" y1="76" x2="119.4" y2="12.9" stroke="#fbbf24" stroke-width="2" /><polygon points="116,8 117.4,16.9 123.8,12.4" fill="#fbbf24" />
+  <circle cx="180" cy="62" r="15" fill="#38bdf8" /><text x="180" y="67" fill="#0f172a" font-size="14" font-weight="bold" font-family="Fira Code" text-anchor="middle">u</text>
+  <circle cx="158" cy="110" r="15" fill="#38bdf8" /><text x="158" y="115" fill="#0f172a" font-size="14" font-weight="bold" font-family="Fira Code" text-anchor="middle">u</text>
+  <circle cx="203" cy="104" r="15" fill="#f59e0b" /><text x="203" y="109" fill="#0f172a" font-size="14" font-weight="bold" font-family="Fira Code" text-anchor="middle">d</text>
+  <line x1="14" y1="30" x2="310.0" y2="24.1" stroke="#7dd3fc" stroke-width="2" /><polygon points="316,24 307.8,20.2 308.0,28.1" fill="#7dd3fc" />
+  <line x1="14" y1="150" x2="310.0" y2="157.8" stroke="#7dd3fc" stroke-width="2" /><polygon points="316,158 308.0,153.9 307.8,161.7" fill="#7dd3fc" />
+  <text x="12" y="66" fill="#7dd3fc" font-size="13" font-weight="bold" font-family="Fira Code" text-anchor="start">e⁻</text>
+  <text x="104" y="18" fill="#fbbf24" font-size="11" font-family="Prompt" text-anchor="end">บางตัวเบนมาก</text>
+  <text x="250" y="98" fill="#e2e8f0" font-size="12" font-weight="bold" font-family="Prompt" text-anchor="start">โปรตอน</text>
+</svg>
+<figcaption class="text-xs text-slate-300 text-center leading-relaxed">ภาพร่างแนวคิดของการทดลอง พ.ศ. 2512 ไม่ตรงสเกล</figcaption>
+</figure>
+<p class="text-sm text-slate-700 leading-relaxed">รูปแบบการเบนทำให้สรุปได้ว่า โปรตอนและนิวตรอนประกอบด้วยอนุภาคที่เล็กกว่า 3 อนุภาค สอดคล้องกับที่เกลล์-มานน์ทำนายไว้</p>
+</div>
+
+<div class="bg-white rounded-2xl p-5 md:p-6 shadow-sm border border-slate-200 space-y-3">
+<h3 class="text-base font-bold text-slate-800 flex items-center gap-2">
+  <i class="fa-solid fa-wave-square text-purple-600" aria-hidden="true"></i> เหตุใดต้องเร่งอนุภาคให้มีพลังงานสูง
+</h3>
+<p class="text-sm text-slate-700 leading-relaxed">ตามแนวคิดของเดอบรอยล์ อนุภาคที่มีโมเมนตัมสูงมีความยาวคลื่นสั้น จึงใช้ศึกษาสิ่งที่เล็กลงได้ (คำถามท้ายบทที่ 20 ข้อ 26)</p>
+<div class="sim-formula-box rounded-2xl p-4 md:p-5 space-y-3">
+  <div class="sim-formula-title">ความยาวคลื่นเดอบรอยล์</div>
+  <div class="grid grid-cols-1 gap-3">
+    <div class="sim-formula-item">
+      <div class="sim-formula-label">เมื่ออนุภาคมีโมเมนตัม \(p\)</div>
+      <div class="sim-formula-math-accent">\( \lambda = \dfrac{h}{p},\quad h = 6.626 \times 10^{-34}\ \text{J}\cdot\text{s} \)</div>
+    </div>
+  </div>
+</div>
+</div>
+
+<div class="bg-white rounded-2xl p-5 md:p-6 shadow-sm border border-slate-200 space-y-3">
+<h3 class="text-base font-bold text-slate-800 flex items-center gap-2">
+  <i class="fa-solid fa-calculator text-blue-600" aria-hidden="true"></i> ตัวอย่างคำนวณ
+</h3>
+<p class="text-sm text-slate-700 leading-relaxed">ตัวอย่างนี้ผู้พัฒนาเว็บแต่งขึ้นเพื่อเชื่อมกับคำถามท้ายบทข้อ 26</p>
+</div>
+<div class="grid grid-cols-1 gap-4">
+  <div data-worked-example="de-broglie" data-example-label="ตัวอย่างเสริม"
+    class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-3 min-w-0"></div>
+</div>
+
+<div class="bg-white rounded-2xl p-5 md:p-6 shadow-sm border border-slate-200 space-y-3">
+<h3 class="text-base font-bold text-slate-800 flex items-center gap-2">
+  <i class="fa-solid fa-circle-nodes text-cyan-600" aria-hidden="true"></i> เครื่องเร่งอนุภาคสองชนิด <span class="text-xs font-semibold text-indigo-800 bg-white border border-indigo-200 px-2 py-0.5 rounded-full">เสริม</span>
+</h3>
+<p class="text-sm text-slate-700 leading-relaxed">เครื่องเร่งเชิงเส้น (linac) และเครื่องเร่งวงกลมใช้หลักการเดียวกัน คือ ใช้<strong>สนามไฟฟ้า</strong>เพิ่มพลังงานจลน์ให้อนุภาคที่มีประจุ และใช้<strong>สนามแม่เหล็ก</strong>ควบคุมทิศการเคลื่อนที่</p>
+<figure class="rounded-xl bg-slate-950 border border-slate-800 p-3 md:p-4 space-y-2">
+<svg class="w-full max-w-xl mx-auto block" viewBox="0 0 340 200" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="เครื่องเร่งเชิงเส้นเร่งอนุภาคตามแนวตรงผ่านสนามไฟฟ้าที่กลับทิศ และเครื่องเร่งวงกลมใช้แม่เหล็กบังคับให้อนุภาคเคลื่อนที่เป็นวงกลม">
+  <text x="170" y="18" fill="#7dd3fc" font-size="12" font-weight="bold" font-family="Prompt" text-anchor="middle">เครื่องเร่งเชิงเส้น</text>
+  <circle cx="20" cy="48" r="6" fill="#f472b6" />
+  <line x1="30" y1="48" x2="320.0" y2="48.0" stroke="#f472b6" stroke-width="1.5" /><polygon points="326,48 317.9,44.1 317.9,51.9" fill="#f472b6" />
+  <rect x="48" y="36" width="34" height="24" rx="5" fill="#334155" fill-opacity="0.85" stroke="#fbbf24" stroke-width="2" />
+  <rect x="100" y="36" width="44" height="24" rx="5" fill="#334155" fill-opacity="0.85" stroke="#fbbf24" stroke-width="2" />
+  <rect x="160" y="36" width="54" height="24" rx="5" fill="#334155" fill-opacity="0.85" stroke="#fbbf24" stroke-width="2" />
+  <rect x="228" y="36" width="64" height="24" rx="5" fill="#334155" fill-opacity="0.85" stroke="#fbbf24" stroke-width="2" />
+  <text x="170" y="80" fill="#e2e8f0" font-size="11" font-family="Prompt" text-anchor="middle">สนามไฟฟ้ากลับทิศเพื่อเร่งอนุภาค</text>
+  <text x="84" y="110" fill="#7dd3fc" font-size="12" font-weight="bold" font-family="Prompt" text-anchor="middle">เครื่องเร่งวงกลม</text>
+  <ellipse cx="230" cy="146" rx="84" ry="40" stroke="#f472b6" stroke-width="2" />
+  <rect x="144" y="116" width="22" height="16" rx="3" fill="#38bdf8" />
+  <rect x="294" y="116" width="22" height="16" rx="3" fill="#38bdf8" />
+  <rect x="144" y="160" width="22" height="16" rx="3" fill="#38bdf8" />
+  <rect x="294" y="160" width="22" height="16" rx="3" fill="#38bdf8" />
+  <rect x="216" y="98" width="28" height="16" rx="3" fill="#fbbf24" />
+  <rect x="14" y="126" width="12" height="12" rx="2" fill="#fbbf24" />
+  <text x="32" y="136" fill="#e2e8f0" font-size="11" font-family="Prompt" text-anchor="start">สนามไฟฟ้าเพิ่ม</text>
+  <text x="32" y="151" fill="#e2e8f0" font-size="11" font-family="Prompt" text-anchor="start">พลังงานจลน์</text>
+  <rect x="14" y="164" width="12" height="12" rx="2" fill="#38bdf8" />
+  <text x="32" y="174" fill="#e2e8f0" font-size="11" font-family="Prompt" text-anchor="start">แม่เหล็กบังคับ</text>
+  <text x="32" y="189" fill="#e2e8f0" font-size="11" font-family="Prompt" text-anchor="start">ทิศการเคลื่อนที่</text>
+</svg>
+<figcaption class="text-xs text-slate-300 text-center leading-relaxed">วาดใหม่ตามกรอบความรู้เพิ่มเติม หน้า 193 ไม่ตรงสเกล</figcaption>
+</figure>
+</div>
+
+<div class="bg-white rounded-2xl p-5 md:p-6 shadow-sm border border-slate-200 space-y-4">
+<h3 class="text-base font-bold text-slate-800 flex items-center gap-2">
+  <i class="fa-solid fa-lightbulb text-amber-500" aria-hidden="true"></i> ความรู้เพิ่มเติม
+</h3>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+<div class="rounded-xl border border-indigo-200 bg-indigo-50 p-4 space-y-1 min-w-0">
+  <div class="text-sm font-bold text-indigo-900 flex flex-wrap items-center gap-2">
+    มัวร์เรย์ เกลล์-มานน์ (พ.ศ. 2472–2562)
+    <span class="text-xs font-semibold text-indigo-800 bg-white border border-indigo-200 px-2 py-0.5 rounded-full">เสริม</span>
+  </div>
+  <p class="text-sm text-slate-700 leading-relaxed">นักฟิสิกส์ชาวสหรัฐอเมริกา ได้รับรางวัลโนเบลสาขาฟิสิกส์ พ.ศ. 2512 จากการจัดหมวดหมู่อนุภาค เขานำชื่อควาร์กมาจากประโยค "Three quarks for Muster Mark!" ในหนังสือ <em>Finnegans Wake</em> ของเจมส์ จอยซ์</p>
+</div>
+<div class="rounded-xl border border-indigo-200 bg-indigo-50 p-4 space-y-1 min-w-0">
+  <div class="text-sm font-bold text-indigo-900 flex flex-wrap items-center gap-2">
+    โวลฟ์กัง เพาลี (พ.ศ. 2443–2501)
+    <span class="text-xs font-semibold text-indigo-800 bg-white border border-indigo-200 px-2 py-0.5 rounded-full">เสริม</span>
+  </div>
+  <p class="text-sm text-slate-700 leading-relaxed">นักฟิสิกส์ชาวออสเตรีย หนึ่งในผู้วางรากฐานกลศาสตร์ควอนตัม ได้รับรางวัลโนเบลสาขาฟิสิกส์ พ.ศ. 2488</p>
+</div>
+</div>
+</div>
+
+<div class="bg-white rounded-2xl p-5 md:p-6 shadow-sm border border-slate-200 space-y-3">
+<h3 class="text-base font-bold text-slate-800 flex items-center gap-2">
+  <i class="fa-solid fa-lightbulb text-amber-500" aria-hidden="true"></i> ชวนคิด
+</h3>
+<p class="text-sm text-slate-700 leading-relaxed">มิวออนมีมวลใกล้เคียงกับที่ยุกะวะทำนายไว้ เหตุใดจึงไม่ใช่มีซอนที่เขาตามหา</p>
+<details class="rounded-xl border border-slate-200 bg-slate-50 p-3 text-sm text-slate-800">
+  <summary class="cursor-pointer font-semibold text-blue-700">ดูแนวคำตอบ</summary>
+  <p class="mt-2 leading-relaxed">เพราะสมบัติอื่นของมิวออนไม่ตรงกับทฤษฎี มิวออนเป็นอนุภาคมูลฐานเช่นเดียวกับอิเล็กตรอน และไม่ได้เป็นสื่อของแรงนิวเคลียร์ อนุภาคที่ตรงกับทฤษฎีคือไพออน</p>
+</details>
+</div>
+
+<div class="rounded-2xl p-5 md:p-6 border border-indigo-300 bg-indigo-50 space-y-3">
+  <h3 class="text-base font-bold text-indigo-900 flex items-center gap-2">
+    <i class="fa-solid fa-link" aria-hidden="true"></i> จากควาร์กสู่แบบจำลองเดียว
+  </h3>
+  <p class="text-sm text-indigo-950 leading-relaxed">อนุภาคหลายร้อยชนิดประกอบขึ้นจากอนุภาคมูลฐานเพียงไม่กี่ชนิด <strong>คำถามต่อไป:</strong> อนุภาคมูลฐานมีอะไรบ้าง และส่งแรงถึงกันอย่างไร</p>
+  <button type="button" onclick="openLearnPart('part-c')"
+    class="px-4 py-2 bg-indigo-700 hover:bg-indigo-800 text-white text-sm font-bold rounded-lg transition cursor-pointer inline-flex items-center gap-2">
+    ไปที่ PART C: แบบจำลองมาตรฐาน <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+  </button>
+</div>
+</div>
+
+      <!-- PART C -->
+<div id="learn-tab-part-c" role="tabpanel" aria-labelledby="btn-tab-part-c" tabindex="0" class="hidden space-y-6">
+
+<div class="bg-white rounded-2xl p-5 md:p-6 shadow-sm border border-slate-200 space-y-3">
+<h3 class="text-lg font-bold text-cyan-700 flex items-center gap-2">
+  <i class="fa-solid fa-table-cells" aria-hidden="true"></i> PART C · 20.5.2 แบบจำลองมาตรฐาน
+</h3>
+<p class="text-sm text-slate-700 leading-relaxed">อนุภาคหลายร้อยชนิดที่ค้นพบประกอบขึ้นจากอนุภาคมูลฐานไม่เกิน 20 ชนิด <strong>แบบจำลองมาตรฐาน</strong> (the Standard Model) รวมแนวคิดและทฤษฎีที่อธิบายพฤติกรรมและอันตรกิริยาของอนุภาคมูลฐานเหล่านี้ และแบ่งอนุภาคมูลฐานเป็น 3 กลุ่ม</p>
+<ul class="list-disc pl-5 space-y-1.5 text-sm text-slate-700 leading-relaxed">
+  <li><strong>อนุภาคสสาร</strong> (matter particle): ควาร์ก 6 ชนิด และเลปตอน 6 ชนิด</li>
+  <li><strong>อนุภาคสื่อแรง</strong> (force carrier): กลูออน โฟตอน ดับเบิลยูโบซอน และซีโบซอน</li>
+  <li><strong>ฮิกส์โบซอน</strong> (Higgs boson)</li>
+</ul>
+<figure class="rounded-xl bg-slate-950 border border-slate-800 p-3 md:p-4 space-y-2">
+<svg class="w-full max-w-xl mx-auto block" viewBox="0 0 340 308" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="แผนภาพอนุภาคมูลฐาน 17 ชนิด ควาร์ก u c t d s b เลปตอน e มิวออน ทาว และนิวทริโนสามชนิด อนุภาคสื่อแรง กลูออน โฟตอน Z W และฮิกส์โบซอน">
+  <text x="105" y="18" fill="#e2e8f0" font-size="12" font-weight="bold" font-family="Prompt" text-anchor="middle">อนุภาคสสาร</text>
+  <text x="236" y="18" fill="#e2e8f0" font-size="12" font-weight="bold" font-family="Prompt" text-anchor="middle">สื่อแรง</text>
+  <text x="302" y="18" fill="#e2e8f0" font-size="12" font-weight="bold" font-family="Prompt" text-anchor="middle">ฮิกส์</text>
+  <rect x="8" y="30" width="60" height="56" rx="8" fill="#38bdf8" /><text x="38" y="54" fill="#0f172a" font-size="18" font-weight="bold" font-family="Fira Code" text-anchor="middle">u</text><text x="38" y="76" fill="#0f172a" font-size="11" font-weight="bold" font-family="Fira Code" text-anchor="middle">+2/3 e</text>
+  <rect x="74" y="30" width="60" height="56" rx="8" fill="#38bdf8" /><text x="104" y="54" fill="#0f172a" font-size="18" font-weight="bold" font-family="Fira Code" text-anchor="middle">c</text><text x="104" y="76" fill="#0f172a" font-size="11" font-weight="bold" font-family="Fira Code" text-anchor="middle">+2/3 e</text>
+  <rect x="140" y="30" width="60" height="56" rx="8" fill="#38bdf8" /><text x="170" y="54" fill="#0f172a" font-size="18" font-weight="bold" font-family="Fira Code" text-anchor="middle">t</text><text x="170" y="76" fill="#0f172a" font-size="11" font-weight="bold" font-family="Fira Code" text-anchor="middle">+2/3 e</text>
+  <rect x="8" y="92" width="60" height="56" rx="8" fill="#38bdf8" /><text x="38" y="116" fill="#0f172a" font-size="18" font-weight="bold" font-family="Fira Code" text-anchor="middle">d</text><text x="38" y="138" fill="#0f172a" font-size="11" font-weight="bold" font-family="Fira Code" text-anchor="middle">−1/3 e</text>
+  <rect x="74" y="92" width="60" height="56" rx="8" fill="#38bdf8" /><text x="104" y="116" fill="#0f172a" font-size="18" font-weight="bold" font-family="Fira Code" text-anchor="middle">s</text><text x="104" y="138" fill="#0f172a" font-size="11" font-weight="bold" font-family="Fira Code" text-anchor="middle">−1/3 e</text>
+  <rect x="140" y="92" width="60" height="56" rx="8" fill="#38bdf8" /><text x="170" y="116" fill="#0f172a" font-size="18" font-weight="bold" font-family="Fira Code" text-anchor="middle">b</text><text x="170" y="138" fill="#0f172a" font-size="11" font-weight="bold" font-family="Fira Code" text-anchor="middle">−1/3 e</text>
+  <rect x="8" y="154" width="60" height="56" rx="8" fill="#a3e635" /><text x="38" y="178" fill="#0f172a" font-size="18" font-weight="bold" font-family="Fira Code" text-anchor="middle">e⁻</text><text x="38" y="200" fill="#0f172a" font-size="11" font-weight="bold" font-family="Fira Code" text-anchor="middle">−e</text>
+  <rect x="74" y="154" width="60" height="56" rx="8" fill="#a3e635" /><text x="104" y="178" fill="#0f172a" font-size="18" font-weight="bold" font-family="Fira Code" text-anchor="middle">μ⁻</text><text x="104" y="200" fill="#0f172a" font-size="11" font-weight="bold" font-family="Fira Code" text-anchor="middle">−e</text>
+  <rect x="140" y="154" width="60" height="56" rx="8" fill="#a3e635" /><text x="170" y="178" fill="#0f172a" font-size="18" font-weight="bold" font-family="Fira Code" text-anchor="middle">τ⁻</text><text x="170" y="200" fill="#0f172a" font-size="11" font-weight="bold" font-family="Fira Code" text-anchor="middle">−e</text>
+  <rect x="8" y="216" width="60" height="56" rx="8" fill="#a3e635" /><text x="38" y="240" fill="#0f172a" font-size="18" font-weight="bold" font-family="Fira Code" text-anchor="middle">ν<tspan font-size="11" dy="4">e</tspan></text><text x="38" y="262" fill="#0f172a" font-size="11" font-weight="bold" font-family="Fira Code" text-anchor="middle">0</text>
+  <rect x="74" y="216" width="60" height="56" rx="8" fill="#a3e635" /><text x="104" y="240" fill="#0f172a" font-size="18" font-weight="bold" font-family="Fira Code" text-anchor="middle">ν<tspan font-size="11" dy="4">μ</tspan></text><text x="104" y="262" fill="#0f172a" font-size="11" font-weight="bold" font-family="Fira Code" text-anchor="middle">0</text>
+  <rect x="140" y="216" width="60" height="56" rx="8" fill="#a3e635" /><text x="170" y="240" fill="#0f172a" font-size="18" font-weight="bold" font-family="Fira Code" text-anchor="middle">ν<tspan font-size="11" dy="4">τ</tspan></text><text x="170" y="262" fill="#0f172a" font-size="11" font-weight="bold" font-family="Fira Code" text-anchor="middle">0</text>
+  <rect x="206" y="30" width="60" height="56" rx="8" fill="#f472b6" /><text x="236" y="54" fill="#0f172a" font-size="18" font-weight="bold" font-family="Fira Code" text-anchor="middle">g</text><text x="236" y="76" fill="#0f172a" font-size="11" font-weight="bold" font-family="Fira Code" text-anchor="middle">0</text>
+  <rect x="206" y="92" width="60" height="56" rx="8" fill="#f472b6" /><text x="236" y="116" fill="#0f172a" font-size="18" font-weight="bold" font-family="Fira Code" text-anchor="middle">γ</text><text x="236" y="138" fill="#0f172a" font-size="11" font-weight="bold" font-family="Fira Code" text-anchor="middle">0</text>
+  <rect x="206" y="154" width="60" height="56" rx="8" fill="#f472b6" /><text x="236" y="178" fill="#0f172a" font-size="18" font-weight="bold" font-family="Fira Code" text-anchor="middle">Z⁰</text><text x="236" y="200" fill="#0f172a" font-size="11" font-weight="bold" font-family="Fira Code" text-anchor="middle">0</text>
+  <rect x="206" y="216" width="60" height="56" rx="8" fill="#f472b6" /><text x="236" y="240" fill="#0f172a" font-size="18" font-weight="bold" font-family="Fira Code" text-anchor="middle">W±</text><text x="236" y="262" fill="#0f172a" font-size="11" font-weight="bold" font-family="Fira Code" text-anchor="middle">±e</text>
+  <rect x="272" y="30" width="60" height="56" rx="8" fill="#fbbf24" /><text x="302" y="54" fill="#0f172a" font-size="18" font-weight="bold" font-family="Fira Code" text-anchor="middle">H</text><text x="302" y="76" fill="#0f172a" font-size="11" font-weight="bold" font-family="Fira Code" text-anchor="middle">0</text>
+  <rect x="10" y="288" width="12" height="12" rx="2" fill="#38bdf8" />
+  <text x="28" y="298" fill="#e2e8f0" font-size="11" font-family="Prompt" text-anchor="start">ควาร์ก</text>
+  <rect x="80" y="288" width="12" height="12" rx="2" fill="#a3e635" />
+  <text x="98" y="298" fill="#e2e8f0" font-size="11" font-family="Prompt" text-anchor="start">เลปตอน</text>
+  <text x="162" y="298" fill="#cbd5e1" font-size="11" font-family="Prompt" text-anchor="start">ตัวเลขใต้สัญลักษณ์คือประจุไฟฟ้า</text>
+</svg>
+<figcaption class="text-xs text-slate-300 text-center leading-relaxed">จัดกลุ่มตามรูป 20.48 ของหนังสือเรียน</figcaption>
+</figure>
+</div>
+
+<div class="rounded-xl border border-cyan-200 bg-cyan-50 p-3 text-sm text-slate-700 flex items-center justify-between gap-3 flex-wrap"
+  data-availability="available" data-link="info01">
+  <span class="flex items-center gap-2">
+    <i class="fa-solid fa-table-cells text-cyan-700" aria-hidden="true"></i>
+    <span>INFO01 แผนภาพแบบจำลองมาตรฐาน: เลือกอนุภาคแต่ละชนิดเพื่อดูกลุ่ม ประจุ มวล และแรงที่เกี่ยวข้อง</span>
+  </span>
+  <button type="button" onclick="openSimulation('info01')"
+    class="min-h-[44px] px-4 py-2 bg-cyan-600 hover:bg-cyan-700 text-white text-sm font-bold rounded-lg transition cursor-pointer flex items-center gap-1.5">
+    <i class="fa-solid fa-flask" aria-hidden="true"></i> เปิดหน้า Simulations
+  </button>
+</div>
+
+<div class="bg-white rounded-2xl p-5 md:p-6 shadow-sm border border-slate-200 space-y-3">
+<h3 class="text-base font-bold text-slate-800 flex items-center gap-2">
+  <i class="fa-solid fa-shapes text-sky-600" aria-hidden="true"></i> อนุภาคสสาร: ควาร์กและเลปตอน
+</h3>
+<p class="text-sm text-slate-700 leading-relaxed">อนุภาคสสารเป็นองค์ประกอบของสสารในเอกภพ คำว่าเลปตอนมาจากภาษากรีกแปลว่า เบา</p>
+<div class="overflow-x-auto rounded-xl border border-slate-200">
+  <table class="w-full text-sm text-left border-collapse" data-table="matter">
+    <caption class="sr-only">อนุภาคสสาร 12 ชนิด ประจุ มวล และแรงที่รับรู้</caption>
+    <thead>
+      <tr class="bg-slate-900 text-white">
+        <th scope="col" class="p-3 font-bold">อนุภาค</th>
+        <th scope="col" class="p-3 font-bold">ประจุ</th>
+        <th scope="col" class="p-3 font-bold">มวล</th>
+        <th scope="col" class="p-3 font-bold">แรงที่รับรู้</th>
+      </tr>
+    </thead>
+    <tbody class="divide-y divide-slate-200 bg-white">
+      <tr><th scope="row" class="p-3 font-semibold text-slate-900">ควาร์กอัพ \(\text{u}\)</th><td class="p-3">+2/3 <i>e</i></td><td class="p-3">2.16 MeV/<i>c</i>²</td><td class="p-3">แรงเข้ม · แม่เหล็กไฟฟ้า · แรงอ่อน</td></tr>
+      <tr><th scope="row" class="p-3 font-semibold text-slate-900">ควาร์กดาวน์ \(\text{d}\)</th><td class="p-3">−1/3 <i>e</i></td><td class="p-3">4.70 MeV/<i>c</i>²</td><td class="p-3">แรงเข้ม · แม่เหล็กไฟฟ้า · แรงอ่อน</td></tr>
+      <tr><th scope="row" class="p-3 font-semibold text-slate-900">ควาร์กชาร์ม \(\text{c}\)</th><td class="p-3">+2/3 <i>e</i></td><td class="p-3">1.2729 GeV/<i>c</i>²</td><td class="p-3">แรงเข้ม · แม่เหล็กไฟฟ้า · แรงอ่อน</td></tr>
+      <tr><th scope="row" class="p-3 font-semibold text-slate-900">ควาร์กสเตรนจ์ \(\text{s}\)</th><td class="p-3">−1/3 <i>e</i></td><td class="p-3">92.9 MeV/<i>c</i>²</td><td class="p-3">แรงเข้ม · แม่เหล็กไฟฟ้า · แรงอ่อน</td></tr>
+      <tr><th scope="row" class="p-3 font-semibold text-slate-900">ควาร์กทอป \(\text{t}\)</th><td class="p-3">+2/3 <i>e</i></td><td class="p-3">172.60 GeV/<i>c</i>²</td><td class="p-3">แรงเข้ม · แม่เหล็กไฟฟ้า · แรงอ่อน</td></tr>
+      <tr><th scope="row" class="p-3 font-semibold text-slate-900">ควาร์กบอททอม \(\text{b}\)</th><td class="p-3">−1/3 <i>e</i></td><td class="p-3">4.186 GeV/<i>c</i>²</td><td class="p-3">แรงเข้ม · แม่เหล็กไฟฟ้า · แรงอ่อน</td></tr>
+      <tr><th scope="row" class="p-3 font-semibold text-slate-900">อิเล็กตรอน \(\text{e}^-\)</th><td class="p-3">−<i>e</i></td><td class="p-3">0.510999 MeV/<i>c</i>²</td><td class="p-3">แม่เหล็กไฟฟ้า · แรงอ่อน</td></tr>
+      <tr><th scope="row" class="p-3 font-semibold text-slate-900">มิวออน \(\mu^-\)</th><td class="p-3">−<i>e</i></td><td class="p-3">105.658 MeV/<i>c</i>²</td><td class="p-3">แม่เหล็กไฟฟ้า · แรงอ่อน</td></tr>
+      <tr><th scope="row" class="p-3 font-semibold text-slate-900">ทาว \(\tau^-\)</th><td class="p-3">−<i>e</i></td><td class="p-3">1776.93 MeV/<i>c</i>²</td><td class="p-3">แม่เหล็กไฟฟ้า · แรงอ่อน</td></tr>
+      <tr><th scope="row" class="p-3 font-semibold text-slate-900">อิเล็กตรอนนิวทริโน \(\nu_{\text{e}}\)</th><td class="p-3">0</td><td class="p-3">น้อยกว่า 0.45 eV/<i>c</i>²</td><td class="p-3">แรงอ่อน</td></tr>
+      <tr><th scope="row" class="p-3 font-semibold text-slate-900">มิวออนนิวทริโน \(\nu_{\mu}\)</th><td class="p-3">0</td><td class="p-3">น้อยกว่า 0.45 eV/<i>c</i>²</td><td class="p-3">แรงอ่อน</td></tr>
+      <tr><th scope="row" class="p-3 font-semibold text-slate-900">ทาวนิวทริโน \(\nu_{\tau}\)</th><td class="p-3">0</td><td class="p-3">น้อยกว่า 0.45 eV/<i>c</i>²</td><td class="p-3">แรงอ่อน</td></tr>
+    </tbody>
+  </table>
+</div>
+<p class="text-sm text-slate-700 leading-relaxed">มวลมาจาก Particle Data Group ฉบับ พ.ศ. 2569 (ค.ศ. 2026) มวลของนิวทริโนยังวัดไม่ได้ ทราบเพียงขีดจำกัดบน</p>
+</div>
+
+<div class="bg-white rounded-2xl p-5 md:p-6 shadow-sm border border-slate-200 space-y-3">
+<h3 class="text-base font-bold text-slate-800 flex items-center gap-2">
+  <i class="fa-solid fa-weight-scale text-blue-600" aria-hidden="true"></i> หน่วยของมวล
+</h3>
+<p class="text-sm text-slate-700 leading-relaxed">มวลของอนุภาคมูลฐานนิยมบอกในหน่วย \(\text{MeV}/c^2\) หรือ \(\text{GeV}/c^2\) ซึ่งมาจากความสัมพันธ์ระหว่างมวลกับพลังงาน</p>
+<div class="sim-formula-box rounded-2xl p-4 md:p-5 space-y-3">
+  <div class="sim-formula-title">เปลี่ยนหน่วยมวลเป็นกิโลกรัม</div>
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
+    <div class="sim-formula-item">
+      <div class="sim-formula-label">ความสัมพันธ์ระหว่างมวลกับพลังงาน</div>
+      <div class="sim-formula-math-accent">\( E = mc^2 \;\Rightarrow\; m = \dfrac{E}{c^2} \)</div>
+    </div>
+    <div class="sim-formula-item">
+      <div class="sim-formula-label">แปลงพลังงานเป็นจูล</div>
+      <div class="sim-formula-math">\( 1\ \text{MeV} = 1.602 \times 10^{-13}\ \text{J} \)</div>
+    </div>
+  </div>
+</div>
+</div>
+
+<div class="bg-white rounded-2xl p-5 md:p-6 shadow-sm border border-slate-200 space-y-3">
+<h3 class="text-base font-bold text-slate-800 flex items-center gap-2">
+  <i class="fa-solid fa-calculator text-blue-600" aria-hidden="true"></i> ตัวอย่างคำนวณ
+</h3>
+<p class="text-sm text-slate-700 leading-relaxed">ตัวอย่างนี้ผู้พัฒนาเว็บแต่งขึ้นจากข้อสังเกตเรื่องหน่วยมวลในหนังสือเรียน หน้า 194</p>
+</div>
+<div class="grid grid-cols-1 gap-4">
+  <div data-worked-example="muon-mass" data-example-label="ตัวอย่างเสริม"
+    class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-3 min-w-0"></div>
+</div>
+
+<div class="bg-white rounded-2xl p-5 md:p-6 shadow-sm border border-slate-200 space-y-3">
+<h3 class="text-base font-bold text-slate-800 flex items-center gap-2">
+  <i class="fa-solid fa-arrows-left-right text-pink-600" aria-hidden="true"></i> อนุภาคสื่อแรงและฮิกส์โบซอน
+</h3>
+<p class="text-sm text-slate-700 leading-relaxed">ในแบบจำลองมาตรฐาน อันตรกิริยาระหว่างอนุภาคมูลฐานเกิดจากการแลกเปลี่ยนอนุภาคสื่อแรง</p>
+<div class="overflow-x-auto rounded-xl border border-slate-200">
+  <table class="w-full text-sm text-left border-collapse" data-table="bosons">
+    <caption class="sr-only">อนุภาคสื่อแรง 4 ชนิดและฮิกส์โบซอน ประจุ มวล และหน้าที่</caption>
+    <thead>
+      <tr class="bg-slate-900 text-white">
+        <th scope="col" class="p-3 font-bold">อนุภาค</th>
+        <th scope="col" class="p-3 font-bold">ประจุ</th>
+        <th scope="col" class="p-3 font-bold">มวล</th>
+        <th scope="col" class="p-3 font-bold">หน้าที่</th>
+      </tr>
+    </thead>
+    <tbody class="divide-y divide-slate-200 bg-white">
+      <tr><th scope="row" class="p-3 font-semibold text-slate-900">กลูออน \(\text{g}\)</th><td class="p-3">0</td><td class="p-3">0</td><td class="p-3">สื่อของแรงเข้ม</td></tr>
+      <tr><th scope="row" class="p-3 font-semibold text-slate-900">โฟตอน \(\gamma\)</th><td class="p-3">0</td><td class="p-3">0</td><td class="p-3">สื่อของแรงแม่เหล็กไฟฟ้า</td></tr>
+      <tr><th scope="row" class="p-3 font-semibold text-slate-900">ดับเบิลยูโบซอน \(\text{W}^{\pm}\)</th><td class="p-3">+<i>e</i> หรือ −<i>e</i></td><td class="p-3">80.3625 GeV/<i>c</i>²</td><td class="p-3">สื่อของแรงอ่อน</td></tr>
+      <tr><th scope="row" class="p-3 font-semibold text-slate-900">ซีโบซอน \(\text{Z}^0\)</th><td class="p-3">0</td><td class="p-3">91.1879 GeV/<i>c</i>²</td><td class="p-3">สื่อของแรงอ่อน</td></tr>
+      <tr><th scope="row" class="p-3 font-semibold text-slate-900">ฮิกส์โบซอน \(\text{H}\)</th><td class="p-3">0</td><td class="p-3">125.13 GeV/<i>c</i>²</td><td class="p-3">เกี่ยวข้องกับการทำให้อนุภาคมูลฐานมีมวล</td></tr>
+    </tbody>
+  </table>
+</div>
+<p class="text-sm text-slate-700 leading-relaxed">ฮิกส์โบซอนเป็นอนุภาคสุดท้ายของแบบจำลองมาตรฐานที่ค้นพบ โดยเร่งโปรตอนให้มีพลังงานสูงแล้วทำให้ชนกัน เซิร์นประกาศการค้นพบใน พ.ศ. 2555 โฟตอนและกลูออนไม่มีมวล</p>
+</div>
+
+<div class="bg-white rounded-2xl p-5 md:p-6 shadow-sm border border-slate-200 space-y-3">
+<h3 class="text-base font-bold text-slate-800 flex items-center gap-2">
+  <i class="fa-solid fa-scale-balanced text-amber-600" aria-hidden="true"></i> เปรียบเทียบแรงพื้นฐาน 4 แรง
+</h3>
+<div class="overflow-x-auto rounded-xl border border-slate-200">
+  <table class="w-full text-sm text-left border-collapse" data-table="forces">
+    <caption class="sr-only">ความแรง พิสัย อนุภาคสื่อแรง และอนุภาคที่รับรู้ของแรงพื้นฐานสี่แรง</caption>
+    <thead>
+      <tr class="bg-slate-900 text-white">
+        <th scope="col" class="p-3 font-bold">แรง</th>
+        <th scope="col" class="p-3 font-bold">ความแรงเทียบแรงเข้ม</th>
+        <th scope="col" class="p-3 font-bold">พิสัย</th>
+        <th scope="col" class="p-3 font-bold">อนุภาคสื่อแรง</th>
+        <th scope="col" class="p-3 font-bold">อนุภาคที่รับรู้</th>
+      </tr>
+    </thead>
+    <tbody class="divide-y divide-slate-200 bg-white">
+      <tr><th scope="row" class="p-3 font-semibold text-slate-900">แรงเข้ม</th><td class="p-3">1</td><td class="p-3">ใกล้ ประมาณ 10⁻¹⁵ m</td><td class="p-3">กลูออน</td><td class="p-3">ควาร์ก (และกลูออน)</td></tr>
+      <tr><th scope="row" class="p-3 font-semibold text-slate-900">แรงแม่เหล็กไฟฟ้า</th><td class="p-3">ประมาณ 10⁻²</td><td class="p-3">ไกล</td><td class="p-3">โฟตอน</td><td class="p-3">อนุภาคที่มีประจุไฟฟ้า</td></tr>
+      <tr><th scope="row" class="p-3 font-semibold text-slate-900">แรงอ่อน</th><td class="p-3">ประมาณ 10⁻⁵</td><td class="p-3">ใกล้ ประมาณ 10⁻¹⁸ m</td><td class="p-3">ดับเบิลยูโบซอน และซีโบซอน</td><td class="p-3">ควาร์กและเลปตอน</td></tr>
+      <tr><th scope="row" class="p-3 font-semibold text-slate-900">แรงโน้มถ่วง</th><td class="p-3">ประมาณ 10⁻³⁹</td><td class="p-3">ไกล</td><td class="p-3">กราวิตอน (ยังไม่พบ)</td><td class="p-3">อนุภาคสสารทุกชนิด</td></tr>
+    </tbody>
+  </table>
+</div>
+<ul class="list-disc pl-5 space-y-1.5 text-sm text-slate-700 leading-relaxed">
+  <li>แรงแม่เหล็กไฟฟ้าเป็นได้ทั้งแรงดึงดูดและแรงผลัก</li>
+  <li>แรงอ่อนเกี่ยวข้องกับการสลายให้บีตา</li>
+  <li>แบบจำลองมาตรฐาน<strong>ไม่ได้รวมแรงโน้มถ่วง</strong> เพราะแรงนี้มีความแรงน้อยที่สุดและมีผลกับอนุภาคขนาดเล็กน้อยมาก</li>
+</ul>
+<p class="text-sm text-slate-700 leading-relaxed">บางแหล่งเรียกแรงเข้มว่า "แรงนิวเคลียร์อย่างเข้ม" และเรียกแรงอ่อนว่า "แรงนิวเคลียร์อย่างอ่อน" แต่แรงนิวเคลียร์ไม่ได้มี 2 ชนิด แรงเข้มและแรงอ่อนเป็นแรงระหว่างอนุภาคมูลฐาน ส่วนแรงนิวเคลียร์เป็นแรงระหว่างนิวคลีออน</p>
+<div class="rounded-xl bg-amber-50 border border-amber-300 p-3 text-sm text-amber-900 flex items-start gap-2">
+  <i class="fa-solid fa-triangle-exclamation text-amber-600 mt-0.5" aria-hidden="true"></i>
+  <p class="leading-relaxed">หนังสือเรียนระบุว่าแรงเข้มรับรู้ได้เฉพาะควาร์ก ในทฤษฎีปัจจุบันกลูออนซึ่งเป็นสื่อของแรงเข้มก็รับรู้แรงเข้มด้วย</p>
+</div>
+</div>
+
+<div class="bg-white rounded-2xl p-5 md:p-6 shadow-sm border border-slate-200 space-y-3">
+<h3 class="text-base font-bold text-slate-800 flex items-center gap-2">
+  <i class="fa-solid fa-lightbulb text-amber-500" aria-hidden="true"></i> ชวนคิด (คำถามท้ายบทที่ 20 ข้อ 29)
+</h3>
+<p class="text-sm text-slate-700 leading-relaxed">ในแบบจำลองมาตรฐาน อันตรกิริยาระหว่างอนุภาคมูลฐานเกิดขึ้นได้อย่างไร</p>
+<details class="rounded-xl border border-slate-200 bg-slate-50 p-3 text-sm text-slate-800">
+  <summary class="cursor-pointer font-semibold text-blue-700">ดูแนวคำตอบ</summary>
+  <p class="mt-2 leading-relaxed">เกิดจากการแลกเปลี่ยนอนุภาคสื่อแรง เช่น ควาร์กแลกเปลี่ยนกลูออนทำให้เกิดแรงเข้ม และอนุภาคที่มีประจุแลกเปลี่ยนโฟตอนทำให้เกิดแรงแม่เหล็กไฟฟ้า</p>
+</details>
+</div>
+
+<div class="bg-white rounded-2xl p-5 md:p-6 shadow-sm border border-slate-200 space-y-4">
+<h3 class="text-base font-bold text-slate-800 flex items-center gap-2">
+  <i class="fa-solid fa-lightbulb text-amber-500" aria-hidden="true"></i> ความรู้เพิ่มเติม
+</h3>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+<div class="rounded-xl border border-indigo-200 bg-indigo-50 p-4 space-y-1 min-w-0">
+  <div class="text-sm font-bold text-indigo-900 flex flex-wrap items-center gap-2">
+    เครื่องตรวจวัดหลายชั้น
+    <span class="text-xs font-semibold text-indigo-800 bg-white border border-indigo-200 px-2 py-0.5 rounded-full">เสริม</span>
+  </div>
+  <p class="text-sm text-slate-700 leading-relaxed">เครื่องตรวจวัดส่วนใหญ่มีโครงสร้างเป็นชั้นคล้ายหัวหอม ล้อมรอบจุดที่อนุภาคชนกัน แต่ละชั้นให้ข้อมูลต่างกัน เช่น พลังงาน โมเมนตัม ประจุ และรอยทาง จึงระบุชนิดของอนุภาคได้ การตรวจวัดอนุภาคที่มีประจุทำได้ง่ายกว่าอนุภาคที่ไม่มีประจุ</p>
+</div>
+<div class="rounded-xl border border-indigo-200 bg-indigo-50 p-4 space-y-1 min-w-0">
+  <div class="text-sm font-bold text-indigo-900 flex flex-wrap items-center gap-2">
+    เปรียบเทียบกับคนใส่รองเท้าสเกต
+    <span class="text-xs font-semibold text-indigo-800 bg-white border border-indigo-200 px-2 py-0.5 rounded-full">เสริม</span>
+  </div>
+  <p class="text-sm text-slate-700 leading-relaxed">คนสองคนบนรองเท้าสเกตโยนลูกบอลให้กันจะเคลื่อนที่ห่างออกจากกัน เปรียบเหมือนแรงผลัก ถ้าแย่งลูกบอลในมือกันจะเคลื่อนที่เข้าหากัน เปรียบเหมือนแรงดึงดูด ลูกบอลแทนอนุภาคสื่อแรง การเปรียบเทียบนี้ช่วยให้เห็นภาพ ไม่ใช่สิ่งที่เกิดขึ้นจริงกับอนุภาค</p>
+</div>
+</div>
+</div>
+
+<div class="bg-white rounded-2xl p-5 md:p-6 shadow-sm border border-slate-200 space-y-3">
+<h3 class="text-base font-bold text-slate-800 flex items-center gap-2">
+  <i class="fa-solid fa-circle-question text-rose-600" aria-hidden="true"></i> ความเข้าใจคลาดเคลื่อนที่พบบ่อย (PART C)
+</h3>
+<div class="space-y-3">
+  <div class="grid grid-cols-1 md:grid-cols-2 rounded-xl border border-slate-200 overflow-hidden">
+    <div class="bg-rose-50 p-4 text-sm text-rose-950 space-y-1">
+      <div class="font-bold text-rose-700 flex items-center gap-1.5"><i class="fa-solid fa-circle-xmark" aria-hidden="true"></i> ความเข้าใจคลาดเคลื่อน</div>
+      <p>"แรงเข้มคือแรงนิวเคลียร์"</p>
+    </div>
+    <div class="bg-emerald-50 p-4 text-sm text-emerald-950 space-y-1">
+      <div class="font-bold text-emerald-700 flex items-center gap-1.5"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> แนวคิดที่ถูกต้อง</div>
+      <p>แรงเข้มยึดเหนี่ยวควาร์กให้อยู่รวมกันในนิวคลีออน ส่วนแรงนิวเคลียร์ยึดเหนี่ยวนิวคลีออนให้อยู่รวมกันในนิวเคลียส และเป็นผลข้างเคียงของแรงเข้ม</p>
+    </div>
+  </div>
+  <div class="grid grid-cols-1 md:grid-cols-2 rounded-xl border border-slate-200 overflow-hidden">
+    <div class="bg-rose-50 p-4 text-sm text-rose-950 space-y-1">
+      <div class="font-bold text-rose-700 flex items-center gap-1.5"><i class="fa-solid fa-circle-xmark" aria-hidden="true"></i> ความเข้าใจคลาดเคลื่อน</div>
+      <p>"แรงโน้มถ่วงเป็นแรงที่มีความแรงมากที่สุดในแรงพื้นฐานทั้ง 4 แรง"</p>
+    </div>
+    <div class="bg-emerald-50 p-4 text-sm text-emerald-950 space-y-1">
+      <div class="font-bold text-emerald-700 flex items-center gap-1.5"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> แนวคิดที่ถูกต้อง</div>
+      <p>แรงเข้มมีความแรงมากที่สุด แรงโน้มถ่วงมีความแรงน้อยที่สุด</p>
+    </div>
+  </div>
+</div>
+</div>
+
+<div class="rounded-2xl p-5 md:p-6 border border-indigo-300 bg-indigo-50 space-y-3">
+  <h3 class="text-base font-bold text-indigo-900 flex items-center gap-2">
+    <i class="fa-solid fa-link" aria-hidden="true"></i> ใช้แบบจำลองอธิบายธรรมชาติ
+  </h3>
+  <p class="text-sm text-indigo-950 leading-relaxed">ตอนนี้รู้จักอนุภาคมูลฐานครบแล้ว <strong>คำถามต่อไป:</strong> ควาร์กประกอบกันเป็นโปรตอนและนิวตรอนอย่างไร และอธิบายการสลายให้บีตาได้อย่างไร</p>
+  <button type="button" onclick="openLearnPart('part-d')"
+    class="px-4 py-2 bg-indigo-700 hover:bg-indigo-800 text-white text-sm font-bold rounded-lg transition cursor-pointer inline-flex items-center gap-2">
+    ไปที่ PART D: อธิบายธรรมชาติด้วยควาร์ก <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+  </button>
+</div>
+</div>
+
+      <!-- PART D -->
+<div id="learn-tab-part-d" role="tabpanel" aria-labelledby="btn-tab-part-d" tabindex="0" class="hidden space-y-6">
+
+<div class="bg-white rounded-2xl p-5 md:p-6 shadow-sm border border-slate-200 space-y-3">
+<h3 class="text-lg font-bold text-cyan-700 flex items-center gap-2">
+  <i class="fa-solid fa-shapes" aria-hidden="true"></i> PART D · 20.5.2 อธิบายธรรมชาติด้วยควาร์ก
+</h3>
+<p class="text-sm text-slate-700 leading-relaxed">ควาร์กอยู่รวมกันในโปรตอนและนิวตรอนได้เพราะแลกเปลี่ยนกลูออนระหว่างกัน ทำให้เกิดแรงเข้มยึดเหนี่ยวไว้</p>
+<figure class="rounded-xl bg-slate-950 border border-slate-800 p-3 md:p-4 space-y-2">
+<svg class="w-full max-w-xl mx-auto block" viewBox="0 0 340 180" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="โปรตอนประกอบด้วยควาร์กอัพสองตัวและควาร์กดาวน์หนึ่งตัว นิวตรอนประกอบด้วยควาร์กอัพหนึ่งตัวและควาร์กดาวน์สองตัว ยึดกันด้วยกลูออน">
+  <circle cx="85" cy="76" r="58" fill="#1e293b" stroke="#64748b" stroke-width="2" />
+  <line x1="85" y1="48" x2="61" y2="92" stroke="#4ade80" stroke-width="2.5" stroke-dasharray="3 3" />
+  <line x1="61" y1="92" x2="109" y2="92" stroke="#4ade80" stroke-width="2.5" stroke-dasharray="3 3" />
+  <line x1="109" y1="92" x2="85" y2="48" stroke="#4ade80" stroke-width="2.5" stroke-dasharray="3 3" />
+  <circle cx="85" cy="48" r="15" fill="#38bdf8" /><text x="85" y="53" fill="#0f172a" font-size="14" font-weight="bold" font-family="Fira Code" text-anchor="middle">u</text>
+  <circle cx="61" cy="92" r="15" fill="#38bdf8" /><text x="61" y="97" fill="#0f172a" font-size="14" font-weight="bold" font-family="Fira Code" text-anchor="middle">u</text>
+  <circle cx="109" cy="92" r="15" fill="#f59e0b" /><text x="109" y="97" fill="#0f172a" font-size="14" font-weight="bold" font-family="Fira Code" text-anchor="middle">d</text>
+  <text x="85" y="154" fill="#e2e8f0" font-size="12" font-weight="bold" font-family="Prompt" text-anchor="middle">โปรตอน (uud)</text>
+  <text x="85" y="172" fill="#fbbf24" font-size="12" font-family="Prompt" text-anchor="middle">ประจุ +e</text>
+  <circle cx="255" cy="76" r="58" fill="#1e293b" stroke="#64748b" stroke-width="2" />
+  <line x1="255" y1="48" x2="231" y2="92" stroke="#4ade80" stroke-width="2.5" stroke-dasharray="3 3" />
+  <line x1="231" y1="92" x2="279" y2="92" stroke="#4ade80" stroke-width="2.5" stroke-dasharray="3 3" />
+  <line x1="279" y1="92" x2="255" y2="48" stroke="#4ade80" stroke-width="2.5" stroke-dasharray="3 3" />
+  <circle cx="255" cy="48" r="15" fill="#38bdf8" /><text x="255" y="53" fill="#0f172a" font-size="14" font-weight="bold" font-family="Fira Code" text-anchor="middle">u</text>
+  <circle cx="231" cy="92" r="15" fill="#f59e0b" /><text x="231" y="97" fill="#0f172a" font-size="14" font-weight="bold" font-family="Fira Code" text-anchor="middle">d</text>
+  <circle cx="279" cy="92" r="15" fill="#f59e0b" /><text x="279" y="97" fill="#0f172a" font-size="14" font-weight="bold" font-family="Fira Code" text-anchor="middle">d</text>
+  <text x="255" y="154" fill="#e2e8f0" font-size="12" font-weight="bold" font-family="Prompt" text-anchor="middle">นิวตรอน (udd)</text>
+  <text x="255" y="172" fill="#fbbf24" font-size="12" font-family="Prompt" text-anchor="middle">ประจุ 0</text>
+</svg>
+<figcaption class="text-xs text-slate-300 text-center leading-relaxed">วาดใหม่ตามรูป 20.50 เส้นประสีเขียวแทนการแลกเปลี่ยนกลูออน ไม่ตรงสเกล</figcaption>
+</figure>
+<div class="sim-formula-box rounded-2xl p-4 md:p-5 space-y-3">
+  <div class="sim-formula-title">ประจุของโปรตอนและนิวตรอนจากประจุของควาร์ก</div>
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
+    <div class="sim-formula-item">
+      <div class="sim-formula-label">โปรตอน</div>
+      <div class="sim-formula-math-accent">\( \text{uud}:\ +\tfrac{2}{3}e + \tfrac{2}{3}e - \tfrac{1}{3}e = +e \)</div>
+    </div>
+    <div class="sim-formula-item">
+      <div class="sim-formula-label">นิวตรอน</div>
+      <div class="sim-formula-math-accent">\( \text{udd}:\ +\tfrac{2}{3}e - \tfrac{1}{3}e - \tfrac{1}{3}e = 0 \)</div>
+    </div>
+  </div>
+</div>
+</div>
+
+<div class="rounded-xl border border-cyan-200 bg-cyan-50 p-3 text-sm text-slate-700 flex items-center justify-between gap-3 flex-wrap"
+  data-availability="available" data-link="sim01">
+  <span class="flex items-center gap-2">
+    <i class="fa-solid fa-cubes text-cyan-700" aria-hidden="true"></i>
+    <span>SIM01 ประกอบอนุภาคจากควาร์ก: เลือกควาร์กหรือแอนติควาร์ก แล้วดูผลรวมของประจุ</span>
+  </span>
+  <button type="button" onclick="openSimulation('sim01')"
+    class="min-h-[44px] px-4 py-2 bg-cyan-600 hover:bg-cyan-700 text-white text-sm font-bold rounded-lg transition cursor-pointer flex items-center gap-1.5">
+    <i class="fa-solid fa-flask" aria-hidden="true"></i> เปิดหน้า Simulations
+  </button>
+</div>
+
+<div class="bg-white rounded-2xl p-5 md:p-6 shadow-sm border border-slate-200 space-y-3">
+<h3 class="text-base font-bold text-slate-800 flex items-center gap-2">
+  <i class="fa-solid fa-link text-emerald-600" aria-hidden="true"></i> แรงนิวเคลียร์มาจากไหน
+</h3>
+<p class="text-sm text-slate-700 leading-relaxed">โปรตอนและนิวตรอนอยู่รวมกันในนิวเคลียสได้ด้วย<strong>ผลข้างเคียงของแรงเข้ม</strong>ที่ยึดเหนี่ยวควาร์กภายในนิวคลีออน ผลข้างเคียงนี้คือแรงนิวเคลียร์ที่เรียนในหัวข้อ 20.1.1</p>
+<div class="overflow-x-auto rounded-xl border border-slate-200">
+  <table class="w-full text-sm text-left border-collapse" data-table="strong-nuclear">
+    <caption class="sr-only">เปรียบเทียบแรงเข้มกับแรงนิวเคลียร์</caption>
+    <thead>
+      <tr class="bg-slate-900 text-white">
+        <th scope="col" class="p-3 font-bold">หัวข้อ</th>
+        <th scope="col" class="p-3 font-bold">แรงเข้ม</th>
+        <th scope="col" class="p-3 font-bold">แรงนิวเคลียร์</th>
+      </tr>
+    </thead>
+    <tbody class="divide-y divide-slate-200 bg-white">
+      <tr><th scope="row" class="p-3 font-semibold text-slate-900">กระทำระหว่าง</th><td class="p-3">ควาร์กกับควาร์ก</td><td class="p-3">นิวคลีออนกับนิวคลีออน</td></tr>
+      <tr><th scope="row" class="p-3 font-semibold text-slate-900">อนุภาคสื่อแรง</th><td class="p-3">กลูออน</td><td class="p-3">มีซอน เช่น ไพออน</td></tr>
+      <tr><th scope="row" class="p-3 font-semibold text-slate-900">เป็นแรงพื้นฐานหรือไม่</th><td class="p-3">เป็น</td><td class="p-3">ไม่เป็น</td></tr>
+    </tbody>
+  </table>
+</div>
+</div>
+
+<div class="bg-white rounded-2xl p-5 md:p-6 shadow-sm border border-slate-200 space-y-3">
+<h3 class="text-base font-bold text-slate-800 flex items-center gap-2">
+  <i class="fa-solid fa-circle-half-stroke text-purple-600" aria-hidden="true"></i> ไพออนในแบบจำลองควาร์ก
+</h3>
+<p class="text-sm text-slate-700 leading-relaxed">มีซอนประกอบด้วยควาร์กและ<strong>แอนติควาร์ก</strong> (antiquark) ที่แลกเปลี่ยนกลูออนกัน แอนติควาร์กมีประจุตรงข้ามกับควาร์กชนิดเดียวกัน เช่น \(\bar{\text{d}}\) มีประจุ \(+\tfrac{1}{3}e\)</p>
+<figure class="rounded-xl bg-slate-950 border border-slate-800 p-3 md:p-4 space-y-2">
+<svg class="w-full max-w-xl mx-auto block" viewBox="0 0 340 150" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ไพออนบวกประกอบด้วยควาร์กอัพกับแอนติควาร์กดาวน์ ไพออนลบประกอบด้วยควาร์กดาวน์กับแอนติควาร์กอัพ">
+  <ellipse cx="85" cy="54" rx="58" ry="40" fill="#1e293b" stroke="#64748b" stroke-width="2" />
+  <line x1="61" y1="54" x2="109" y2="54" stroke="#4ade80" stroke-width="2.5" stroke-dasharray="3 3" />
+  <circle cx="61" cy="54" r="15" fill="#38bdf8" /><text x="61" y="59" fill="#0f172a" font-size="14" font-weight="bold" font-family="Fira Code" text-anchor="middle">u</text>
+  <circle cx="109" cy="54" r="15" fill="#f59e0b" stroke="#ffffff" stroke-width="2" stroke-dasharray="4 3" /><text x="109" y="59" fill="#0f172a" font-size="14" font-weight="bold" font-family="Fira Code" text-anchor="middle">d</text><line x1="104" y1="45" x2="114" y2="45" stroke="#0f172a" stroke-width="2" />
+  <text x="85" y="118" fill="#e2e8f0" font-size="12" font-weight="bold" font-family="Prompt" text-anchor="middle">ไพออนบวก (π⁺)</text>
+  <text x="85" y="137" fill="#fbbf24" font-size="12" font-family="Prompt" text-anchor="middle">ประจุ +e</text>
+  <ellipse cx="255" cy="54" rx="58" ry="40" fill="#1e293b" stroke="#64748b" stroke-width="2" />
+  <line x1="231" y1="54" x2="279" y2="54" stroke="#4ade80" stroke-width="2.5" stroke-dasharray="3 3" />
+  <circle cx="231" cy="54" r="15" fill="#f59e0b" /><text x="231" y="59" fill="#0f172a" font-size="14" font-weight="bold" font-family="Fira Code" text-anchor="middle">d</text>
+  <circle cx="279" cy="54" r="15" fill="#38bdf8" stroke="#ffffff" stroke-width="2" stroke-dasharray="4 3" /><text x="279" y="59" fill="#0f172a" font-size="14" font-weight="bold" font-family="Fira Code" text-anchor="middle">u</text><line x1="274" y1="45" x2="284" y2="45" stroke="#0f172a" stroke-width="2" />
+  <text x="255" y="118" fill="#e2e8f0" font-size="12" font-weight="bold" font-family="Prompt" text-anchor="middle">ไพออนลบ (π⁻)</text>
+  <text x="255" y="137" fill="#fbbf24" font-size="12" font-family="Prompt" text-anchor="middle">ประจุ −e</text>
+</svg>
+<figcaption class="text-xs text-slate-300 text-center leading-relaxed">วาดใหม่ตามรูป 20.51 วงขอบประและขีดบนตัวอักษรหมายถึงแอนติควาร์ก</figcaption>
+</figure>
+<div class="sim-formula-box rounded-2xl p-4 md:p-5 space-y-3">
+  <div class="sim-formula-title">ประจุของไพออน</div>
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
+    <div class="sim-formula-item">
+      <div class="sim-formula-label">ไพออนบวก</div>
+      <div class="sim-formula-math-accent">\( \text{u}\bar{\text{d}}:\ +\tfrac{2}{3}e + \tfrac{1}{3}e = +e \)</div>
+    </div>
+    <div class="sim-formula-item">
+      <div class="sim-formula-label">ไพออนลบ</div>
+      <div class="sim-formula-math-accent">\( \text{d}\bar{\text{u}}:\ -\tfrac{1}{3}e - \tfrac{2}{3}e = -e \)</div>
+    </div>
+  </div>
+</div>
+<div class="rounded-xl bg-amber-50 border border-amber-300 p-3 text-sm text-amber-900 flex items-start gap-2">
+  <i class="fa-solid fa-triangle-exclamation text-amber-600 mt-0.5" aria-hidden="true"></i>
+  <p class="leading-relaxed">หนังสือเรียนเรียกมีซอนว่าเป็นอนุภาคสสารชนิดหนึ่ง มีซอนเป็นอนุภาคประกอบจากควาร์กกับแอนติควาร์ก จึงไม่ใช่อนุภาคมูลฐานในกลุ่มอนุภาคสสารของแบบจำลองมาตรฐาน</p>
+</div>
+</div>
+
+<div class="bg-white rounded-2xl p-5 md:p-6 shadow-sm border border-slate-200 space-y-3">
+<h3 class="text-base font-bold text-slate-800 flex items-center gap-2">
+  <i class="fa-solid fa-shuffle text-pink-600" aria-hidden="true"></i> การสลายให้บีตาในระดับควาร์ก
+</h3>
+<p class="text-sm text-slate-700 leading-relaxed">ในการสลายให้บีตาลบ นิวตรอนเปลี่ยนไปเป็นโปรตอน</p>
+<div class="sim-formula-box rounded-2xl p-4 md:p-5 space-y-3">
+  <div class="sim-formula-title">สมการของการสลายให้บีตาลบ</div>
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
+    <div class="sim-formula-item">
+      <div class="sim-formula-label">ระดับนิวคลีออน</div>
+      <div class="sim-formula-math">\( {}^{1}_{0}\text{n} \rightarrow {}^{1}_{1}\text{p} + {}^{0}_{-1}\text{e} + \bar{\nu}_{\text{e}} \)</div>
+    </div>
+    <div class="sim-formula-item">
+      <div class="sim-formula-label">ระดับนิวเคลียส เช่น คาร์บอน-14</div>
+      <div class="sim-formula-math">\( {}^{14}_{6}\text{C} \rightarrow {}^{14}_{7}\text{N} + {}^{0}_{-1}\text{e} + \bar{\nu}_{\text{e}} \)</div>
+    </div>
+    <div class="sim-formula-item">
+      <div class="sim-formula-label">ระดับควาร์ก ขั้นที่ 1</div>
+      <div class="sim-formula-math-accent">\( \text{d} \rightarrow \text{u} + \text{W}^- \)</div>
+    </div>
+    <div class="sim-formula-item">
+      <div class="sim-formula-label">ระดับควาร์ก ขั้นที่ 2</div>
+      <div class="sim-formula-math-accent">\( \text{W}^- \rightarrow \text{e}^- + \bar{\nu}_{\text{e}} \)</div>
+    </div>
+  </div>
+</div>
+<figure class="rounded-xl bg-slate-950 border border-slate-800 p-3 md:p-4 space-y-2">
+<svg class="w-full max-w-xl mx-auto block" viewBox="0 0 340 210" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ควาร์กดาวน์หนึ่งตัวในนิวตรอนเปลี่ยนเป็นควาร์กอัพและปล่อยดับเบิลยูโบซอนลบ ซึ่งสลายเป็นอิเล็กตรอนกับอิเล็กตรอนแอนตินิวทริโน">
+  <circle cx="66" cy="124" r="48" fill="#1e293b" stroke="#64748b" stroke-width="2" />
+  <circle cx="66" cy="100" r="15" fill="#f59e0b" /><text x="66" y="105" fill="#0f172a" font-size="14" font-weight="bold" font-family="Fira Code" text-anchor="middle">d</text>
+  <circle cx="46" cy="138" r="15" fill="#38bdf8" /><text x="46" y="143" fill="#0f172a" font-size="14" font-weight="bold" font-family="Fira Code" text-anchor="middle">u</text>
+  <circle cx="88" cy="138" r="15" fill="#f59e0b" /><text x="88" y="143" fill="#0f172a" font-size="14" font-weight="bold" font-family="Fira Code" text-anchor="middle">d</text>
+  <text x="66" y="194" fill="#e2e8f0" font-size="12" font-weight="bold" font-family="Prompt" text-anchor="middle">นิวตรอน (udd)</text>
+  <line x1="120" y1="130" x2="200.0" y2="130.0" stroke="#94a3b8" stroke-width="2" /><polygon points="206,130 197.9,126.1 197.9,133.9" fill="#94a3b8" />
+  <circle cx="262" cy="124" r="48" fill="#1e293b" stroke="#64748b" stroke-width="2" />
+  <circle cx="262" cy="100" r="15" fill="#38bdf8" /><text x="262" y="105" fill="#0f172a" font-size="14" font-weight="bold" font-family="Fira Code" text-anchor="middle">u</text>
+  <circle cx="242" cy="138" r="15" fill="#38bdf8" /><text x="242" y="143" fill="#0f172a" font-size="14" font-weight="bold" font-family="Fira Code" text-anchor="middle">u</text>
+  <circle cx="284" cy="138" r="15" fill="#f59e0b" /><text x="284" y="143" fill="#0f172a" font-size="14" font-weight="bold" font-family="Fira Code" text-anchor="middle">d</text>
+  <text x="262" y="194" fill="#e2e8f0" font-size="12" font-weight="bold" font-family="Prompt" text-anchor="middle">โปรตอน (uud)</text>
+  <line x1="66" y1="84" x2="150" y2="46" stroke="#f472b6" stroke-width="2.5" stroke-dasharray="6 4" />
+  <text x="98" y="52" fill="#f472b6" font-size="14" font-weight="bold" font-family="Fira Code" text-anchor="middle">W⁻</text>
+  <line x1="150" y1="46" x2="216.4" y2="20.2" stroke="#7dd3fc" stroke-width="2" /><polygon points="222,18 213.0,17.3 215.9,24.6" fill="#7dd3fc" />
+  <line x1="150" y1="46" x2="220.0" y2="53.4" stroke="#a3e635" stroke-width="2" /><polygon points="226,54 218.4,49.3 217.5,57.0" fill="#a3e635" />
+  <text x="232" y="20" fill="#7dd3fc" font-size="14" font-weight="bold" font-family="Fira Code" text-anchor="start">e⁻</text>
+  <text x="232" y="60" fill="#a3e635" font-size="14" font-weight="bold" font-family="Fira Code" text-anchor="start">ν<tspan font-size="10" dy="3">e</tspan></text>
+  <line x1="233" y1="47" x2="241" y2="47" stroke="#a3e635" stroke-width="1.5" />
+  <text x="163" y="120" fill="#e2e8f0" font-size="11" font-family="Prompt" text-anchor="middle">d เปลี่ยนเป็น u</text>
+</svg>
+<figcaption class="text-xs text-slate-300 text-center leading-relaxed">วาดใหม่ตามรูป 20.52 ไม่ตรงสเกล</figcaption>
+</figure>
+<p class="text-sm text-slate-700 leading-relaxed">ควาร์กดาวน์ตัวหนึ่งเปลี่ยนเป็นควาร์กอัพและปล่อย<strong>ดับเบิลยูโบซอนลบ</strong>ซึ่งเป็นสื่อของแรงอ่อน จากนั้นดับเบิลยูโบซอนลบสลายเป็นอิเล็กตรอนและอิเล็กตรอนแอนตินิวทริโน ประจุรวมเท่าเดิมทุกขั้น</p>
+</div>
+
+<div class="rounded-xl border border-cyan-200 bg-cyan-50 p-3 text-sm text-slate-700 flex items-center justify-between gap-3 flex-wrap"
+  data-availability="available" data-link="sim02">
+  <span class="flex items-center gap-2">
+    <i class="fa-solid fa-shuffle text-cyan-700" aria-hidden="true"></i>
+    <span>SIM02 การสลายให้บีตาระดับควาร์ก: เดินทีละขั้น และตรวจว่าประจุรวมเท่าเดิม</span>
+  </span>
+  <button type="button" onclick="openSimulation('sim02')"
+    class="min-h-[44px] px-4 py-2 bg-cyan-600 hover:bg-cyan-700 text-white text-sm font-bold rounded-lg transition cursor-pointer flex items-center gap-1.5">
+    <i class="fa-solid fa-flask" aria-hidden="true"></i> เปิดหน้า Simulations
+  </button>
+</div>
+
+<div class="bg-white rounded-2xl p-5 md:p-6 shadow-sm border border-slate-200 space-y-3">
+<h3 class="text-base font-bold text-slate-800 flex items-center gap-2">
+  <i class="fa-solid fa-user-astronaut text-indigo-600" aria-hidden="true"></i> คำถามที่ยังไม่มีคำตอบ
+</h3>
+<p class="text-sm text-slate-700 leading-relaxed">แบบจำลองมาตรฐานอธิบายได้มาก แต่ยังไม่ครอบคลุมทุกเรื่อง เช่น</p>
+<ul class="list-disc pl-5 space-y-1.5 text-sm text-slate-700 leading-relaxed">
+  <li>เหตุใดปัจจุบันจำนวนสสารและปฏิสสารจึงไม่เท่ากัน</li>
+  <li><strong>สสารมืด</strong> (dark matter) ที่มีผลต่อการเคลื่อนที่ของกาแล็กซีประกอบด้วยอะไร</li>
+</ul>
+<p class="text-sm text-slate-700 leading-relaxed">นักฟิสิกส์กำลังหาคำตอบ เช่น ที่เซิร์นใช้แอลเอชซีเร่งโปรตอนให้ชนกันที่พลังงานสูง แล้วตรวจวัดด้วยเครื่องซีเอ็มเอส (CMS)</p>
+</div>
+
+<div class="bg-white rounded-2xl p-5 md:p-6 shadow-sm border border-slate-200 space-y-3">
+<h3 class="text-base font-bold text-slate-800 flex items-center gap-2">
+  <i class="fa-solid fa-lightbulb text-amber-500" aria-hidden="true"></i> ชวนคิด (คำถามท้ายบทที่ 20 ข้อ 28)
+</h3>
+<p class="text-sm text-slate-700 leading-relaxed">แรงนิวเคลียร์เป็นแรงพื้นฐานหรือไม่ เพราะเหตุใด</p>
+<details class="rounded-xl border border-slate-200 bg-slate-50 p-3 text-sm text-slate-800">
+  <summary class="cursor-pointer font-semibold text-blue-700">ดูแนวคำตอบ</summary>
+  <p class="mt-2 leading-relaxed">ไม่เป็น เพราะแรงนิวเคลียร์เป็นแรงระหว่างนิวคลีออน ซึ่งไม่ใช่อนุภาคมูลฐาน แรงนี้เป็นผลข้างเคียงของแรงเข้มระหว่างควาร์กภายในนิวคลีออน</p>
+</details>
+</div>
+
+<div class="bg-white rounded-2xl p-5 md:p-6 shadow-sm border border-slate-200 space-y-3">
+<h3 class="text-base font-bold text-slate-800 flex items-center gap-2">
+  <i class="fa-solid fa-circle-question text-rose-600" aria-hidden="true"></i> ความเข้าใจคลาดเคลื่อนที่พบบ่อย (PART D)
+</h3>
+<div class="space-y-3">
+  <div class="grid grid-cols-1 md:grid-cols-2 rounded-xl border border-slate-200 overflow-hidden">
+    <div class="bg-rose-50 p-4 text-sm text-rose-950 space-y-1">
+      <div class="font-bold text-rose-700 flex items-center gap-1.5"><i class="fa-solid fa-circle-xmark" aria-hidden="true"></i> ความเข้าใจคลาดเคลื่อน</div>
+      <p>"โปรตอนและนิวตรอนเป็นอนุภาคมูลฐาน"</p>
+    </div>
+    <div class="bg-emerald-50 p-4 text-sm text-emerald-950 space-y-1">
+      <div class="font-bold text-emerald-700 flex items-center gap-1.5"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> แนวคิดที่ถูกต้อง</div>
+      <p>โปรตอนและนิวตรอนไม่เป็นอนุภาคมูลฐาน เพราะประกอบด้วยควาร์ก ซึ่งเป็นอนุภาคมูลฐาน</p>
+    </div>
+  </div>
+</div>
+</div>
+
+<div class="rounded-2xl p-5 md:p-6 border border-indigo-300 bg-indigo-50 space-y-3">
+  <h3 class="text-base font-bold text-indigo-900 flex items-center gap-2">
+    <i class="fa-solid fa-link" aria-hidden="true"></i> จากคำถามพื้นฐานสู่การใช้ประโยชน์
+  </h3>
+  <p class="text-sm text-indigo-950 leading-relaxed">งานวิจัยเพื่อตอบคำถามเหล่านี้สร้างเทคโนโลยีใหม่ด้วย <strong>คำถามต่อไป:</strong> ฟิสิกส์อนุภาคช่วยการแพทย์ อุตสาหกรรม และชีวิตประจำวันอย่างไร</p>
+  <button type="button" onclick="openLearnPart('part-e')"
+    class="px-4 py-2 bg-indigo-700 hover:bg-indigo-800 text-white text-sm font-bold rounded-lg transition cursor-pointer inline-flex items-center gap-2">
+    ไปที่ PART E: ประโยชน์จากการวิจัยฟิสิกส์อนุภาค <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+  </button>
+</div>
+</div>
+
+      <!-- PART E -->
+<div id="learn-tab-part-e" role="tabpanel" aria-labelledby="btn-tab-part-e" tabindex="0" class="hidden space-y-6">
+
+<div class="bg-white rounded-2xl p-5 md:p-6 shadow-sm border border-slate-200 space-y-3">
+<h3 class="text-lg font-bold text-cyan-700 flex items-center gap-2">
+  <i class="fa-solid fa-hand-holding-medical" aria-hidden="true"></i> PART E · 20.5.3 ประโยชน์จากการวิจัยฟิสิกส์อนุภาค
+</h3>
+<p class="text-sm text-slate-700 leading-relaxed">การวิจัยด้านฟิสิกส์อนุภาคตั้งต้นจากคำถามพื้นฐาน เช่น สสารประกอบขึ้นจากอะไร แต่ให้ทั้งความรู้ใหม่และเทคโนโลยีที่ใช้ได้จริง 4 ด้าน</p>
+<div class="overflow-x-auto rounded-xl border border-slate-200">
+  <table class="w-full text-sm text-left border-collapse" data-table="benefits">
+    <caption class="sr-only">ตัวอย่างประโยชน์สี่ด้าน</caption>
+    <thead>
+      <tr class="bg-slate-900 text-white">
+        <th scope="col" class="p-3 font-bold">ด้าน</th>
+        <th scope="col" class="p-3 font-bold">ตัวอย่าง</th>
+        <th scope="col" class="p-3 font-bold">หลักการที่ใช้</th>
+      </tr>
+    </thead>
+    <tbody class="divide-y divide-slate-200 bg-white">
+      <tr><th scope="row" class="p-3 font-semibold text-slate-900">การแพทย์</th><td class="p-3">เครื่องเพท (PET), การบำบัดด้วยโปรตอน</td><td class="p-3">การประลัยของโพซิตรอน, การเร่งโปรตอน</td></tr>
+      <tr><th scope="row" class="p-3 font-semibold text-slate-900">อุตสาหกรรม</th><td class="p-3">การผลิตชิป, การเชื่อมโลหะ, แสงซินโครตรอน</td><td class="p-3">การเร่งไอออนและอิเล็กตรอน</td></tr>
+      <tr><th scope="row" class="p-3 font-semibold text-slate-900">การรักษาความปลอดภัย</th><td class="p-3">เครื่องสแกนกระเป๋าและตู้สินค้า</td><td class="p-3">รังสีเอกซ์จากอิเล็กตรอนที่ถูกเร่ง</td></tr>
+      <tr><th scope="row" class="p-3 font-semibold text-slate-900">เทคโนโลยีสารสนเทศ</th><td class="p-3">เวิลด์ไวด์เว็บ, จอสัมผัสแบบตัวเก็บประจุ</td><td class="p-3">พัฒนาขึ้นเพื่อใช้งานที่เซิร์น</td></tr>
+    </tbody>
+  </table>
+</div>
+</div>
+
+<div class="bg-white rounded-2xl p-5 md:p-6 shadow-sm border border-slate-200 space-y-3">
+<h3 class="text-base font-bold text-slate-800 flex items-center gap-2">
+  <i class="fa-solid fa-circle-dot text-rose-600" aria-hidden="true"></i> เครื่องเพท (PET): ใช้โพซิตรอนหาตำแหน่งเซลล์มะเร็ง
+</h3>
+<ul class="list-disc pl-5 space-y-1.5 text-sm text-slate-700 leading-relaxed">
+  <li>ฉีดกลูโคสชนิดพิเศษที่มีไอโซโทปกัมมันตรังสีซึ่งสลายให้โพซิตรอน ใช้ปริมาณน้อยและมีครึ่งชีวิตสั้น</li>
+  <li>เซลล์มะเร็งแบ่งตัวเร็ว จึงดูดกลืนกลูโคสมากกว่าเซลล์ทั่วไป และเกิดการประลัยมากกว่าบริเวณอื่น</li>
+  <li>การประลัยแต่ละครั้งให้โฟตอนสองตัวในทิศตรงข้ามกัน ไปถึงหัววัดคู่ที่อยู่ตรงข้ามกัน</li>
+  <li>จุดตัดของแนวหัววัดหลายคู่คือตำแหน่งของเซลล์มะเร็ง</li>
+</ul>
+<figure class="rounded-xl bg-slate-950 border border-slate-800 p-3 md:p-4 space-y-2">
+<svg class="w-full max-w-xl mx-auto block" viewBox="0 0 340 212" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="วงแหวนหัววัดของเครื่องเพท มีแนวของหัววัดสามคู่ที่ได้รับโฟตอน ตัดกันที่ตำแหน่งเกิดการประลัย">
+  <rect x="-7" y="-6" width="14" height="12" rx="2" fill="#334155" stroke="#94a3b8" transform="translate(254.0 104.0) rotate(90)" />
+  <rect x="-7" y="-6" width="14" height="12" rx="2" fill="#334155" stroke="#94a3b8" transform="translate(251.1 125.7) rotate(105)" />
+  <rect x="-7" y="-6" width="14" height="12" rx="2" fill="#334155" stroke="#94a3b8" transform="translate(242.7 146.0) rotate(120)" />
+  <rect x="-7" y="-6" width="14" height="12" rx="2" fill="#334155" stroke="#94a3b8" transform="translate(229.4 163.4) rotate(135)" />
+  <rect x="-7" y="-6" width="14" height="12" rx="2" fill="#334155" stroke="#94a3b8" transform="translate(212.0 176.7) rotate(150)" />
+  <rect x="-7" y="-6" width="14" height="12" rx="2" fill="#334155" stroke="#94a3b8" transform="translate(191.7 185.1) rotate(165)" />
+  <rect x="-7" y="-6" width="14" height="12" rx="2" fill="#334155" stroke="#94a3b8" transform="translate(170.0 188.0) rotate(180)" />
+  <rect x="-7" y="-6" width="14" height="12" rx="2" fill="#334155" stroke="#94a3b8" transform="translate(148.3 185.1) rotate(195)" />
+  <rect x="-7" y="-6" width="14" height="12" rx="2" fill="#334155" stroke="#94a3b8" transform="translate(128.0 176.7) rotate(210)" />
+  <rect x="-7" y="-6" width="14" height="12" rx="2" fill="#334155" stroke="#94a3b8" transform="translate(110.6 163.4) rotate(225)" />
+  <rect x="-7" y="-6" width="14" height="12" rx="2" fill="#334155" stroke="#94a3b8" transform="translate(97.3 146.0) rotate(240)" />
+  <rect x="-7" y="-6" width="14" height="12" rx="2" fill="#334155" stroke="#94a3b8" transform="translate(88.9 125.7) rotate(255)" />
+  <rect x="-7" y="-6" width="14" height="12" rx="2" fill="#334155" stroke="#94a3b8" transform="translate(86.0 104.0) rotate(270)" />
+  <rect x="-7" y="-6" width="14" height="12" rx="2" fill="#334155" stroke="#94a3b8" transform="translate(88.9 82.3) rotate(285)" />
+  <rect x="-7" y="-6" width="14" height="12" rx="2" fill="#334155" stroke="#94a3b8" transform="translate(97.3 62.0) rotate(300)" />
+  <rect x="-7" y="-6" width="14" height="12" rx="2" fill="#334155" stroke="#94a3b8" transform="translate(110.6 44.6) rotate(315)" />
+  <rect x="-7" y="-6" width="14" height="12" rx="2" fill="#334155" stroke="#94a3b8" transform="translate(128.0 31.3) rotate(330)" />
+  <rect x="-7" y="-6" width="14" height="12" rx="2" fill="#334155" stroke="#94a3b8" transform="translate(148.3 22.9) rotate(345)" />
+  <rect x="-7" y="-6" width="14" height="12" rx="2" fill="#334155" stroke="#94a3b8" transform="translate(170.0 20.0) rotate(360)" />
+  <rect x="-7" y="-6" width="14" height="12" rx="2" fill="#334155" stroke="#94a3b8" transform="translate(191.7 22.9) rotate(375)" />
+  <rect x="-7" y="-6" width="14" height="12" rx="2" fill="#334155" stroke="#94a3b8" transform="translate(212.0 31.3) rotate(390)" />
+  <rect x="-7" y="-6" width="14" height="12" rx="2" fill="#334155" stroke="#94a3b8" transform="translate(229.4 44.6) rotate(405)" />
+  <rect x="-7" y="-6" width="14" height="12" rx="2" fill="#334155" stroke="#94a3b8" transform="translate(242.7 62.0) rotate(420)" />
+  <rect x="-7" y="-6" width="14" height="12" rx="2" fill="#334155" stroke="#94a3b8" transform="translate(251.1 82.3) rotate(435)" />
+  <line x1="196" y1="84" x2="240.4" y2="100.1" stroke="#a3e635" stroke-width="1.8" /><polygon points="246,102.2 239.7,95.7 237.0,103.1" fill="#a3e635" /><line x1="196" y1="84" x2="118.6" y2="55.9" stroke="#a3e635" stroke-width="1.8" /><polygon points="113,53.8 119.3,60.2 122.0,52.9" fill="#a3e635" />
+  <line x1="196" y1="84" x2="215.7" y2="157.7" stroke="#a3e635" stroke-width="1.8" /><polygon points="217.3,163.5 219.0,154.7 211.4,156.7" fill="#a3e635" /><line x1="196" y1="84" x2="182.8" y2="34.6" stroke="#a3e635" stroke-width="1.8" /><polygon points="181.2,28.8 179.5,37.6 187.1,35.6" fill="#a3e635" />
+  <line x1="196" y1="84" x2="117.3" y2="150.0" stroke="#a3e635" stroke-width="1.8" /><polygon points="112.7,153.9 121.4,151.7 116.4,145.7" fill="#a3e635" /><line x1="196" y1="84" x2="224.5" y2="60.1" stroke="#a3e635" stroke-width="1.8" /><polygon points="229.1,56.2 220.4,58.4 225.4,64.4" fill="#a3e635" />
+  <circle cx="196" cy="84" r="6" fill="#f43f5e" />
+  <text x="8" y="22" fill="#e2e8f0" font-size="11" font-weight="bold" font-family="Prompt" text-anchor="start">หัววัด</text>
+  <line x1="40" y1="26" x2="98" y2="54" stroke="#64748b" stroke-width="1" />
+  <text x="332" y="22" fill="#fb7185" font-size="11" font-weight="bold" font-family="Prompt" text-anchor="end">จุดตัด</text>
+  <line x1="302" y1="26" x2="203" y2="80" stroke="#fb7185" stroke-width="1" />
+</svg>
+<figcaption class="text-xs text-slate-300 text-center leading-relaxed">วาดใหม่ตามรูป 20.55 แนวของหัววัดแต่ละคู่ตัดกันที่ตำแหน่งเกิดการประลัย</figcaption>
+</figure>
+</div>
+
+<div class="rounded-xl border border-cyan-200 bg-cyan-50 p-3 text-sm text-slate-700 flex items-center justify-between gap-3 flex-wrap"
+  data-availability="available" data-link="sim03">
+  <span class="flex items-center gap-2">
+    <i class="fa-solid fa-circle-dot text-cyan-700" aria-hidden="true"></i>
+    <span>SIM03 หลักการของเครื่อง PET: เพิ่มการประลัยทีละครั้ง แล้วหาตำแหน่งจากแนวที่ตัดกัน</span>
+  </span>
+  <button type="button" onclick="openSimulation('sim03')"
+    class="min-h-[44px] px-4 py-2 bg-cyan-600 hover:bg-cyan-700 text-white text-sm font-bold rounded-lg transition cursor-pointer flex items-center gap-1.5">
+    <i class="fa-solid fa-flask" aria-hidden="true"></i> เปิดหน้า Simulations
+  </button>
+</div>
+
+<div class="bg-white rounded-2xl p-5 md:p-6 shadow-sm border border-slate-200 space-y-3">
+<h3 class="text-base font-bold text-slate-800 flex items-center gap-2">
+  <i class="fa-solid fa-crosshairs text-blue-600" aria-hidden="true"></i> การบำบัดด้วยโปรตอน
+</h3>
+<p class="text-sm text-slate-700 leading-relaxed">การบำบัดด้วยโปรตอน (proton therapy) ใช้เครื่องเร่งอนุภาคเร่งโปรตอนให้มีพลังงานสูง แล้วฉายไปที่เซลล์มะเร็ง</p>
+<figure class="rounded-xl bg-slate-950 border border-slate-800 p-3 md:p-4 space-y-2">
+<svg class="w-full max-w-xl mx-auto block" viewBox="0 0 340 205" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ภาพร่างกราฟปริมาณรังสีตามความลึก รังสีเอกซ์สูงใกล้ผิวแล้วลดลงแต่ยังผ่านไปหลังเซลล์มะเร็ง โปรตอนต่ำก่อนถึง สูงที่เซลล์มะเร็งลึก 15 ถึง 25 เซนติเมตร และเป็นศูนย์หลังเซลล์มะเร็ง">
+  <rect x="181" y="30" width="94" height="128" fill="#f43f5e" fill-opacity="0.25" />
+  <text x="228" y="24" fill="#fda4af" font-size="11" font-weight="bold" font-family="Prompt" text-anchor="middle">เซลล์มะเร็ง</text>
+  <line x1="40" y1="158" x2="328" y2="158" stroke="#94a3b8" stroke-width="2" />
+  <line x1="40" y1="30" x2="40" y2="158" stroke="#94a3b8" stroke-width="2" />
+  <path d="M40.0 103.1 L44.7 69.5 L49.4 45.0 L54.1 36.0 L58.8 39.0 L63.5 42.0 L68.2 44.8 L72.9 47.6 L77.6 50.3 L82.3 53.0 L87.0 55.6 L91.7 58.1 L96.4 60.6 L101.1 63.0 L105.8 65.3 L110.5 67.6 L115.2 69.9 L119.9 72.0 L124.6 74.2 L129.3 76.2 L134.0 78.2 L138.7 80.2 L143.4 82.1 L148.1 84.0 L152.8 85.8 L157.5 87.6 L162.2 89.4 L166.9 91.0 L171.6 92.7 L176.3 94.3 L181.0 95.9 L185.7 97.4 L190.4 98.9 L195.1 100.4 L199.8 101.8 L204.5 103.2 L209.2 104.5 L213.9 105.9 L218.6 107.1 L223.3 108.4 L228.0 109.6 L232.7 110.8 L237.4 112.0 L242.1 113.1 L246.8 114.2 L251.5 115.3 L256.2 116.4 L260.9 117.4 L265.6 118.4 L270.3 119.4 L275.0 120.3 L279.7 121.3 L284.4 122.2 L289.1 123.0 L293.8 123.9 L298.5 124.8 L303.2 125.6 L307.9 126.4 L312.6 127.2 L317.3 127.9 L322.0 128.7" stroke="#f87171" stroke-width="2.5" stroke-dasharray="7 4" />
+  <path d="M40.0 123.8 L44.7 123.8 L49.4 123.8 L54.1 123.8 L58.8 123.7 L63.5 123.6 L68.2 123.5 L72.9 123.3 L77.6 123.0 L82.3 122.6 L87.0 122.1 L91.7 121.6 L96.4 120.9 L101.1 120.1 L105.8 119.2 L110.5 118.1 L115.2 116.9 L119.9 115.5 L124.6 113.9 L129.3 112.2 L134.0 110.2 L138.7 108.1 L143.4 105.7 L148.1 103.1 L152.8 100.3 L157.5 97.3 L162.2 93.9 L166.9 90.4 L171.6 86.5 L176.3 82.4 L181.0 68.9 L185.7 55.5 L190.4 42.1 L195.1 42.1 L199.8 42.1 L204.5 42.1 L209.2 42.1 L213.9 42.1 L218.6 42.1 L223.3 42.1 L228.0 42.1 L232.7 42.1 L237.4 42.1 L242.1 42.1 L246.8 42.1 L251.5 42.1 L256.2 42.1 L260.9 42.1 L265.6 42.1 L270.3 42.1 L275.0 42.1 L279.7 100.1 L284.4 158.0" stroke="#38bdf8" stroke-width="2.5" />
+  <text x="40" y="173" fill="#cbd5e1" font-size="11" font-family="Fira Code" text-anchor="middle">0</text>
+  <text x="87" y="173" fill="#cbd5e1" font-size="11" font-family="Fira Code" text-anchor="middle">5</text>
+  <text x="134" y="173" fill="#cbd5e1" font-size="11" font-family="Fira Code" text-anchor="middle">10</text>
+  <text x="181" y="173" fill="#cbd5e1" font-size="11" font-family="Fira Code" text-anchor="middle">15</text>
+  <text x="228" y="173" fill="#cbd5e1" font-size="11" font-family="Fira Code" text-anchor="middle">20</text>
+  <text x="275" y="173" fill="#cbd5e1" font-size="11" font-family="Fira Code" text-anchor="middle">25</text>
+  <text x="322" y="173" fill="#cbd5e1" font-size="11" font-family="Fira Code" text-anchor="middle">30</text>
+  <text x="184" y="194" fill="#e2e8f0" font-size="11" font-family="Prompt" text-anchor="middle">ความลึก (เซนติเมตร)</text>
+  <text x="16" y="94" fill="#e2e8f0" font-size="11" font-family="Prompt" text-anchor="middle" transform="rotate(-90 16 94)">ปริมาณรังสี</text>
+  <text x="96" y="48" fill="#fca5a5" font-size="11" font-weight="bold" font-family="Prompt" text-anchor="start">รังสีเอกซ์</text>
+  <text x="66" y="142" fill="#7dd3fc" font-size="11" font-weight="bold" font-family="Prompt" text-anchor="start">โปรตอน</text>
+</svg>
+<figcaption class="text-xs text-slate-300 text-center leading-relaxed">ภาพร่างแสดงแนวโน้มตามรูป 20.57 เส้นประสีแดงคือรังสีเอกซ์ เส้นทึบสีฟ้าคือโปรตอน ไม่ใช่ข้อมูลจากการวัด</figcaption>
+</figure>
+<ul class="list-disc pl-5 space-y-1.5 text-sm text-slate-700 leading-relaxed">
+  <li>รังสีเอกซ์: เนื้อเยื่อดีทั้งก่อนถึงและหลังเซลล์มะเร็งได้รับรังสีมาก จึงต้องฉายจากหลายทิศทาง</li>
+  <li>โปรตอน: พลังงานส่วนใหญ่ถ่ายโอนให้เซลล์มะเร็ง เนื้อเยื่อดีก่อนถึงได้รับค่อนข้างน้อย และหลังเซลล์มะเร็งแทบไม่ได้รับ</li>
+</ul>
+<p class="text-sm text-slate-700 leading-relaxed">ข้อดีของโปรตอนคือ เนื้อเยื่อดีใกล้เซลล์มะเร็งได้รับผลข้างเคียงน้อยกว่า และเนื้อเยื่อดีได้รับปริมาณรังสีน้อยกว่าการรักษาด้วยรังสีเอกซ์</p>
+</div>
+
+<div class="bg-white rounded-2xl p-5 md:p-6 shadow-sm border border-slate-200 space-y-3">
+<h3 class="text-base font-bold text-slate-800 flex items-center gap-2">
+  <i class="fa-solid fa-industry text-amber-600" aria-hidden="true"></i> อุตสาหกรรมและความปลอดภัย
+</h3>
+<ul class="list-disc pl-5 space-y-1.5 text-sm text-slate-700 leading-relaxed">
+  <li><strong>ชิปคอมพิวเตอร์:</strong> เร่งไอออนให้มีพลังงานเหมาะสมแล้วฝังลงในสารกึ่งตัวนำ ได้ชิปที่มีประสิทธิภาพสูงขึ้นและราคาต่ำลง</li>
+  <li><strong>การเชื่อมโลหะ:</strong> ใช้ลำอิเล็กตรอนกับงานที่ต้องการความประณีตเป็นพิเศษ</li>
+  <li><strong>แสงซินโครตรอน</strong> (synchrotron light): คลื่นแม่เหล็กไฟฟ้าความเข้มสูงจากอิเล็กตรอนความเร็วใกล้แสงที่ถูกบังคับให้เลี้ยวโค้ง ใช้ศึกษาโครงสร้างของวัสดุ</li>
+  <li><strong>การตรวจกระเป๋าและตู้สินค้า:</strong> เร่งอิเล็กตรอนให้ชนเป้าโลหะเพื่อสร้างรังสีเอกซ์ วัสดุแต่ละชนิดดูดกลืนรังสีเอกซ์ต่างกัน จึงจำแนกได้ เช่น แสดงสารอินทรีย์เป็นสีส้ม และโลหะหรือแก้วเป็นสีฟ้า</li>
+</ul>
+<p class="text-sm text-slate-700 leading-relaxed">ประเทศไทยมีสถาบันวิจัยแสงซินโครตรอน ตั้งอยู่ที่มหาวิทยาลัยเทคโนโลยีสุรนารี จังหวัดนครราชสีมา แสงซินโครตรอนสว่างกว่าแสงอาทิตย์กว่าล้านเท่า และครอบคลุมตั้งแต่รังสีอินฟราเรดถึงรังสีเอกซ์</p>
+<div class="rounded-xl bg-amber-50 border border-amber-300 p-3 text-sm text-amber-900 flex items-start gap-2">
+  <i class="fa-solid fa-triangle-exclamation text-amber-600 mt-0.5" aria-hidden="true"></i>
+  <p class="leading-relaxed">หนังสือเรียนเขียนว่าสว่างกว่า "แสงปกติ" ประมาณหนึ่งล้านเท่า เว็บนี้ระบุสิ่งที่เทียบตามข้อมูลของสถาบันวิจัยแสงซินโครตรอน</p>
+</div>
+</div>
+
+<div class="bg-white rounded-2xl p-5 md:p-6 shadow-sm border border-slate-200 space-y-3">
+<h3 class="text-base font-bold text-slate-800 flex items-center gap-2">
+  <i class="fa-solid fa-globe text-emerald-600" aria-hidden="true"></i> เทคโนโลยีสารสนเทศ
+</h3>
+<ul class="list-disc pl-5 space-y-1.5 text-sm text-slate-700 leading-relaxed">
+  <li><strong>เวิลด์ไวด์เว็บ</strong> (World Wide Web): เริ่มจากแนวคิดของวิศวกรที่เซิร์น เพื่อให้นักฟิสิกส์ทั่วโลกแลกเปลี่ยนข้อมูลกันได้สะดวก</li>
+  <li><strong>จอสัมผัสแบบตัวเก็บประจุ</strong> (capacitive touch screen): เซิร์นพัฒนาเพื่อแทนแผงควบคุมเครื่องเร่งอนุภาคที่มีปุ่มจำนวนมาก เมื่อนิ้วแตะจอ ความจุของตัวเก็บประจุที่ตำแหน่งนั้นเปลี่ยนไป</li>
+</ul>
+<div class="rounded-xl bg-amber-50 border border-amber-300 p-3 text-sm text-amber-900 flex items-start gap-2">
+  <i class="fa-solid fa-triangle-exclamation text-amber-600 mt-0.5" aria-hidden="true"></i>
+  <p class="leading-relaxed">หนังสือเรียนระบุว่าจอสัมผัสแบบตัวเก็บประจุมีต้นกำเนิดที่เซิร์น เซิร์นเป็นผู้บุกเบิกการนำมาใช้งานจริงในช่วง พ.ศ. 2515–2519 แต่อี. เอ. จอห์นสัน ในประเทศอังกฤษตีพิมพ์แนวคิดนี้ก่อนแล้วใน พ.ศ. 2508</p>
+</div>
+</div>
+
+<div class="bg-white rounded-2xl p-5 md:p-6 shadow-sm border border-slate-200 space-y-3">
+<h3 class="text-base font-bold text-slate-800 flex items-center gap-2">
+  <i class="fa-solid fa-clipboard-question text-blue-600" aria-hidden="true"></i> คำถามตรวจสอบความเข้าใจ 20.5
+</h3>
+<ol class="space-y-3">
+  <li class="space-y-2">
+    <p class="text-sm text-slate-800 leading-relaxed"><strong>1.</strong> โปรตอนและนิวตรอนเป็นอนุภาคมูลฐานหรือไม่ จงอธิบาย</p>
+    <details class="rounded-xl border border-slate-200 bg-slate-50 p-3 text-sm text-slate-800">
+  <summary class="cursor-pointer font-semibold text-blue-700">ดูแนวคำตอบ</summary>
+  <p class="mt-2 leading-relaxed">ไม่เป็น เพราะทั้งสองประกอบด้วยควาร์ก โปรตอนมีควาร์กอัพ 2 อนุภาคและควาร์กดาวน์ 1 อนุภาค นิวตรอนมีควาร์กอัพ 1 อนุภาคและควาร์กดาวน์ 2 อนุภาค</p>
+</details>
+  </li>
+  <li class="space-y-2">
+    <p class="text-sm text-slate-800 leading-relaxed"><strong>2.</strong> หลักฐานที่ยืนยันการค้นพบปฏิอนุภาคของอิเล็กตรอนคืออะไร</p>
+    <details class="rounded-xl border border-slate-200 bg-slate-50 p-3 text-sm text-slate-800">
+  <summary class="cursor-pointer font-semibold text-blue-700">ดูแนวคำตอบ</summary>
+  <p class="mt-2 leading-relaxed">ภาพรอยทางของโพซิตรอนในเครื่องตรวจวัดอนุภาคแบบห้องหมอก ซึ่งเป็นแนวโค้ง</p>
+</details>
+  </li>
+  <li class="space-y-2">
+    <p class="text-sm text-slate-800 leading-relaxed"><strong>3.</strong> เพราะเหตุใดนักฟิสิกส์จึงทำนายว่ามีนิวทริโนอยู่ในธรรมชาติ</p>
+    <details class="rounded-xl border border-slate-200 bg-slate-50 p-3 text-sm text-slate-800">
+  <summary class="cursor-pointer font-semibold text-blue-700">ดูแนวคำตอบ</summary>
+  <p class="mt-2 leading-relaxed">เพราะในการสลายให้บีตามีพลังงานส่วนหนึ่งหายไป จึงทำนายว่ามีอนุภาคชนิดใหม่นำพลังงานส่วนนี้ออกไป</p>
+</details>
+  </li>
+  <li class="space-y-2">
+    <p class="text-sm text-slate-800 leading-relaxed"><strong>4.</strong> ในแบบจำลองมาตรฐาน มีการจัดกลุ่มอนุภาคมูลฐานออกเป็นกี่กลุ่ม อะไรบ้าง</p>
+    <details class="rounded-xl border border-slate-200 bg-slate-50 p-3 text-sm text-slate-800">
+  <summary class="cursor-pointer font-semibold text-blue-700">ดูแนวคำตอบ</summary>
+  <p class="mt-2 leading-relaxed">3 กลุ่ม ได้แก่ อนุภาคสสาร อนุภาคสื่อแรง และฮิกส์โบซอน</p>
+</details>
+  </li>
+  <li class="space-y-2">
+    <p class="text-sm text-slate-800 leading-relaxed"><strong>5.</strong> การยึดเหนี่ยวกันของควาร์กเกี่ยวข้องกับอนุภาคสื่อแรงชนิดใดและแรงพื้นฐานแรงใด</p>
+    <details class="rounded-xl border border-slate-200 bg-slate-50 p-3 text-sm text-slate-800">
+  <summary class="cursor-pointer font-semibold text-blue-700">ดูแนวคำตอบ</summary>
+  <p class="mt-2 leading-relaxed">เกี่ยวข้องกับกลูออน และแรงเข้ม</p>
+</details>
+  </li>
+  <li class="space-y-2">
+    <p class="text-sm text-slate-800 leading-relaxed"><strong>6.</strong> ในแบบจำลองมาตรฐาน การสลายให้บีตาทำให้ควาร์กมีการเปลี่ยนแปลงอย่างไร และเกี่ยวข้องกับอนุภาคสื่อแรงชนิดใด</p>
+    <details class="rounded-xl border border-slate-200 bg-slate-50 p-3 text-sm text-slate-800">
+  <summary class="cursor-pointer font-semibold text-blue-700">ดูแนวคำตอบ</summary>
+  <p class="mt-2 leading-relaxed">ควาร์กดาวน์เปลี่ยนเป็นควาร์กอัพ เกี่ยวข้องกับดับเบิลยูโบซอนลบ</p>
+</details>
+  </li>
+  <li class="space-y-2">
+    <p class="text-sm text-slate-800 leading-relaxed"><strong>7.</strong> จงยกตัวอย่างประโยชน์ที่ได้จากการค้นคว้าวิจัยด้านฟิสิกส์อนุภาคมาอย่างน้อย 2 ตัวอย่าง</p>
+    <details class="rounded-xl border border-slate-200 bg-slate-50 p-3 text-sm text-slate-800">
+  <summary class="cursor-pointer font-semibold text-blue-700">ดูแนวคำตอบ</summary>
+  <p class="mt-2 leading-relaxed">เช่น การใช้โปรตอนพลังงานสูงรักษาโรคมะเร็ง (การบำบัดด้วยโปรตอน) และการใช้เครื่องเร่งอนุภาคผลิตชิปคอมพิวเตอร์ให้มีคุณภาพดีขึ้น</p>
+</details>
+  </li>
+</ol>
+</div>
+
+<div class="bg-white rounded-2xl p-5 md:p-6 shadow-sm border border-slate-200 space-y-3">
+<h3 class="text-base font-bold text-slate-800 flex items-center gap-2">
+  <i class="fa-solid fa-list-check text-cyan-600" aria-hidden="true"></i> สรุปหัวข้อ 20.5
+</h3>
+<ul class="list-disc pl-5 space-y-1.5 text-sm text-slate-700 leading-relaxed">
+  <li>อนุภาคมูลฐานไม่ได้ประกอบขึ้นจากอนุภาคอื่นและไม่มีโครงสร้างภายใน เช่น ควาร์ก อิเล็กตรอน มิวออน กลูออน โฟตอน</li>
+  <li>โปรตอนและนิวตรอนประกอบด้วยควาร์ก ซึ่งยึดเหนี่ยวกันด้วยแรงเข้ม</li>
+  <li>แบบจำลองมาตรฐานแบ่งอนุภาคมูลฐานเป็นอนุภาคสสาร อนุภาคสื่อแรง และฮิกส์โบซอน</li>
+  <li>กลูออนเป็นสื่อของแรงเข้ม โฟตอนเป็นสื่อของแรงแม่เหล็กไฟฟ้า ดับเบิลยูโบซอนและซีโบซอนเป็นสื่อของแรงอ่อน</li>
+  <li>งานวิจัยฟิสิกส์อนุภาคนำไปใช้ทางการแพทย์ อุตสาหกรรม ความปลอดภัย และเทคโนโลยีสารสนเทศ</li>
+</ul>
+</div>
+
+<div class="rounded-2xl p-5 md:p-6 border border-indigo-300 bg-indigo-50 space-y-3">
+  <h3 class="text-base font-bold text-indigo-900 flex items-center gap-2">
+    <i class="fa-solid fa-link" aria-hidden="true"></i> เรียนครบแล้ว ลองฝึกทำโจทย์
+  </h3>
+  <p class="text-sm text-indigo-950 leading-relaxed">โจทย์ 20 ข้อครอบคลุม PART A–E ตรวจคำตอบทันทีพร้อมวิธีคิด ทำซ้ำได้ไม่จำกัดครั้ง</p>
+  <button type="button" onclick="showSection('practice')"
+    class="px-4 py-2 bg-indigo-700 hover:bg-indigo-800 text-white text-sm font-bold rounded-lg transition cursor-pointer inline-flex items-center gap-2">
+    ไปที่ฝึกทำโจทย์ <i class="fa-solid fa-pencil" aria-hidden="true"></i>
+  </button>
+</div>
+</div>
+
+<!-- References -->
+<details class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 text-sm text-slate-700">
+  <summary class="cursor-pointer font-bold text-slate-800">แหล่งอ้างอิงของเนื้อหา</summary>
+  <ul class="list-disc pl-5 mt-3 space-y-1.5">
+    <li>สถาบันส่งเสริมการสอนวิทยาศาสตร์และเทคโนโลยี (สสวท.), <em>หนังสือเรียนรายวิชาเพิ่มเติม ฟิสิกส์ ชั้นมัธยมศึกษาปีที่ 6 เล่ม 6</em>, บทที่ 20 หัวข้อ 20.5 หน้า 186–205 และคำถามท้ายบทที่ 20</li>
+    <li>สสวท., <em>คู่มือครูรายวิชาเพิ่มเติม ฟิสิกส์ ชั้นมัธยมศึกษาปีที่ 6 เล่ม 6</em>, หัวข้อ 20.5 หน้า 204–224</li>
+    <li>Particle Data Group, <em>Review of Particle Physics</em> (2026), Summary Tables: มวลของอนุภาคและขีดจำกัดบนของมวลนิวทริโน</li>
+    <li>P. A. M. Dirac, <em>Proc. R. Soc. A</em> <strong>133</strong>, 60 (1931): การทำนายอนุภาคที่ต่อมาเรียกว่าโพซิตรอน</li>
+    <li>CERN: <a href="https://home.cern/science/accelerators/large-hadron-collider/" target="_blank" rel="noopener noreferrer" class="text-cyan-700 underline hover:text-cyan-900 break-words">Large Hadron Collider</a>, <a href="https://home.cern/science/physics/standard-model" target="_blank" rel="noopener noreferrer" class="text-cyan-700 underline hover:text-cyan-900 break-words">The Standard Model</a> และ <a href="https://home.cern/science/physics/higgs-boson" target="_blank" rel="noopener noreferrer" class="text-cyan-700 underline hover:text-cyan-900 break-words">The Higgs boson</a></li>
+    <li>Caltech, <a href="https://www.pma.caltech.edu/news/50-years-quarks-43351" target="_blank" rel="noopener noreferrer" class="text-cyan-700 underline hover:text-cyan-900 break-words">50 Years of Quarks</a>: ปีที่เสนอแปดหนทางและควาร์ก และที่มาของชื่อควาร์ก</li>
+    <li>B. Stumpe และ C. Sutton, <a href="https://cerncourier.com/a/the-first-capacitative-touch-screens-at-cern/" target="_blank" rel="noopener noreferrer" class="text-cyan-700 underline hover:text-cyan-900 break-words">The first capacitative touch screens at CERN</a>, <em>CERN Courier</em> (2010)</li>
+    <li>E. A. Johnson, "Touch display—a novel input/output device for computers", <em>Electronics Letters</em> <strong>1</strong>, 219 (1965): จอสัมผัสแบบเก็บประจุ</li>
+    <li>W. Blümel และ U. Heinz, <a href="https://arxiv.org/abs/hep-ph/9409343" target="_blank" rel="noopener noreferrer" class="text-cyan-700 underline hover:text-cyan-900 break-words">Pion Multiplicity Distribution in Proton-Antiproton Annihilation at Rest</a>, <em>Z. Phys. C</em> <strong>67</strong>, 281 (1995): ไพออนจากการประลัยของโปรตอนกับแอนติโปรตอน</li>
+    <li><a href="https://www.slri.or.th/synchrotron_th/" target="_blank" rel="noopener noreferrer" class="text-cyan-700 underline hover:text-cyan-900 break-words">สถาบันวิจัยแสงซินโครตรอน</a>: ความสว่างและช่วงความยาวคลื่นของแสงซินโครตรอน</li>
+    <li>ภาพประกอบสร้างขึ้นใหม่โดยผู้พัฒนา ไม่ได้คัดลอกรูปจากหนังสือเรียน</li>
+  </ul>
+</details>
+    </section>
+
+    <!-- ========================================================================
+         SECTION 3: SIMULATIONS (sec-simulations) — SIM01, SIM02, SIM03 and the INFO01 infographic
+         ======================================================================== -->
+    <section id="sec-simulations" data-availability="available"
+      class="hidden space-y-6 animate-[fadeIn_0.3s_ease-out]">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 pb-4">
+        <div>
+          <h2 tabindex="-1" class="text-2xl font-bold text-slate-800 focus:outline-none">
+            🔬 Simulations: แบบจำลองเชิงโต้ตอบ
+          </h2>
+          <p class="text-sm text-slate-600">
+            <a href="#sim01" class="text-cyan-700 underline hover:text-cyan-900">SIM01 ประกอบอนุภาคจากควาร์ก</a> ·
+            <a href="#sim02" class="text-cyan-700 underline hover:text-cyan-900">SIM02 การสลายให้บีตาระดับควาร์ก</a> ·
+            <a href="#sim03" class="text-cyan-700 underline hover:text-cyan-900">SIM03 หลักการของเครื่อง PET</a> ·
+            <a href="#info01" class="text-cyan-700 underline hover:text-cyan-900">INFO01 แผนภาพแบบจำลองมาตรฐาน</a>
+          </p>
+        </div>
+        <button type="button" onclick="showSection('home')"
+          class="self-start sm:self-auto px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-sm font-semibold border border-slate-200 transition flex items-center gap-1.5 cursor-pointer">
+          <i class="fa-solid fa-chevron-left" aria-hidden="true"></i> กลับหน้าแรก
+        </button>
+      </div>
+
+<div id="sim01" data-sim="sim01"
+  class="bg-white rounded-2xl p-5 md:p-6 shadow-sm border border-slate-200 space-y-5 scroll-mt-40">
+  <div class="flex items-center justify-between flex-wrap gap-2">
+    <h3 id="sim01-title" tabindex="-1" class="text-lg font-bold text-cyan-700 flex items-center gap-2 focus:outline-none">
+      <i class="fa-solid fa-cubes" aria-hidden="true"></i> SIM01 · ประกอบอนุภาคจากควาร์ก
+    </h3>
+    <span class="text-xs text-slate-700 bg-slate-100 px-3 py-1 rounded-full border border-slate-200">ภารกิจ: สร้างโปรตอน</span>
+  </div>
+  <p class="text-sm text-slate-700 leading-relaxed">เลือกควาร์กหรือแอนติควาร์กในแต่ละช่อง แล้วดูผลรวมของประจุ ลองทำภารกิจ: เปลี่ยนนิวตรอนให้เป็นโปรตอน</p>
+
+  <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-4">
+<div id="sim01-mode-field" class="space-y-2">
+  <div id="sim01-mode-label" class="text-xs font-bold text-slate-700">แบบของอนุภาค</div>
+  <div id="sim01-mode" role="radiogroup" aria-labelledby="sim01-mode-label" class="flex flex-wrap gap-2"></div>
+</div>
+<div id="sim01-slot-0-field" class="space-y-2">
+  <div id="sim01-slot-0-label" class="text-xs font-bold text-slate-700">ช่องที่ 1</div>
+  <div id="sim01-slot-0" role="radiogroup" aria-labelledby="sim01-slot-0-label" class="flex flex-wrap gap-2"></div>
+</div>
+<div id="sim01-slot-1-field" class="space-y-2">
+  <div id="sim01-slot-1-label" class="text-xs font-bold text-slate-700">ช่องที่ 2</div>
+  <div id="sim01-slot-1" role="radiogroup" aria-labelledby="sim01-slot-1-label" class="flex flex-wrap gap-2"></div>
+</div>
+<div id="sim01-slot-2-field" class="space-y-2">
+  <div id="sim01-slot-2-label" class="text-xs font-bold text-slate-700">ช่องที่ 3</div>
+  <div id="sim01-slot-2" role="radiogroup" aria-labelledby="sim01-slot-2-label" class="flex flex-wrap gap-2"></div>
+</div>
+<div id="sim01-equation" class="overflow-x-auto text-slate-900"></div>
+<div class="flex flex-wrap gap-2">
+  <button type="button" id="sim01-reset" class="min-h-[44px] px-4 py-2 rounded-lg text-sm font-bold bg-white text-slate-700 border border-slate-300 hover:bg-slate-100 aria-pressed:bg-cyan-50 aria-pressed:text-cyan-900 aria-pressed:border-cyan-500 cursor-pointer flex items-center gap-1.5 disabled:cursor-not-allowed disabled:opacity-50">
+    <i class="fa-solid fa-rotate-left" aria-hidden="true"></i> กลับไปที่ค่าเริ่มต้น (Reset)
+  </button>
+</div>
+  </div>
+
+  <div class="bg-slate-950 rounded-xl overflow-hidden border border-slate-800">
+    <canvas id="sim01-canvas" role="img" aria-label="SIM01 · ประกอบอนุภาคจากควาร์ก" class="w-full h-[420px] md:h-[460px] block">
+      เบราว์เซอร์นี้ไม่รองรับภาพ canvas — ดูค่าและคำอธิบายด้านล่างแทน
+    </canvas>
+  </div>
+
+  <dl class="grid grid-cols-1 min-[380px]:grid-cols-2 lg:grid-cols-4 gap-3">
+  <div class="rounded-xl bg-amber-50 border border-amber-300 p-3 min-w-0">
+    <dt class="text-[11px] font-bold text-amber-800">อนุภาคที่ได้</dt>
+    <dd class="mt-0.5 text-sm md:text-base font-bold text-amber-950 break-words"><span data-value="name"></span></dd>
+  </div>
+  <div class="rounded-xl bg-cyan-50 border border-cyan-300 p-3 min-w-0">
+    <dt class="text-[11px] font-bold text-cyan-800">ประจุรวม</dt>
+    <dd class="mt-0.5 text-sm md:text-base font-bold text-cyan-950 break-words"><span data-value="charge"></span></dd>
+  </div>
+  <div class="rounded-xl bg-white border border-slate-200 p-3 min-w-0">
+    <dt class="text-[11px] font-bold text-slate-500">ประกอบด้วย</dt>
+    <dd class="mt-0.5 text-sm md:text-base font-bold text-slate-900 break-words"><span data-value="content"></span></dd>
+  </div>
+  <div class="rounded-xl bg-pink-50 border border-pink-300 p-3 min-w-0">
+    <dt class="text-[11px] font-bold text-pink-800">ภารกิจสร้างโปรตอน</dt>
+    <dd class="mt-0.5 text-sm md:text-base font-bold text-pink-950 break-words"><span data-value="mission"></span></dd>
+  </div>
+</dl>
+
+  <div class="rounded-r-lg border-l-4 border-cyan-500 bg-slate-50 px-3 py-2">
+    <div class="text-[11px] font-bold text-slate-500">ตอนนี้เห็นอะไร</div>
+    <p id="sim01-description" role="status" class="text-sm text-slate-800 leading-relaxed"></p>
+  </div>
+
+  <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm text-slate-700 space-y-2">
+    <h4 class="font-bold text-slate-800">อ่านภาพนี้อย่างไร</h4>
+    <ul class="list-disc pl-5 space-y-1.5 leading-relaxed">
+      <li>วงกลมเล็กแต่ละวงคือควาร์กหนึ่งตัว ตัวเลขใต้วงคือประจุ</li>
+      <li>วงที่มีขอบประและมีขีดเหนือตัวอักษรคือแอนติควาร์ก ซึ่งมีประจุตรงข้ามกับควาร์กชนิดเดียวกัน</li>
+      <li>เส้นประสีเขียวแทนการแลกเปลี่ยนกลูออนที่ยึดควาร์กไว้ด้วยกัน</li>
+    </ul>
+  </div>
+
+  <details class="rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm text-slate-700">
+    <summary class="cursor-pointer font-bold text-slate-800">แบบจำลองนี้ใช้อะไร และมีข้อจำกัดอะไร</summary>
+    <ul class="list-disc pl-5 mt-3 space-y-1.5 leading-relaxed">
+      <li>ใช้ประจุ +2/3 <i>e</i> ของควาร์กอัพ และ −1/3 <i>e</i> ของควาร์กดาวน์และควาร์กสเตรนจ์</li>
+      <li>บอกชื่อเฉพาะอนุภาคที่หนังสือเรียนกล่าวถึง คือ โปรตอน นิวตรอน แอนติโปรตอน แอนตินิวตรอน ไพออนบวก และไพออนลบ ชุดอื่นแสดงเฉพาะประจุ</li>
+      <li>ภาพไม่ตรงสเกล และตำแหน่งของควาร์กในภาพไม่มีความหมาย</li>
+    </ul>
+  </details>
+  <button type="button" onclick="openLearnPart('part-d')"
+    class="self-start text-cyan-700 hover:text-cyan-900 font-semibold text-xs flex items-center gap-1 cursor-pointer">
+    ไปที่ PART D <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+  </button>
+</div>
+
+<div id="sim02" data-sim="sim02"
+  class="bg-white rounded-2xl p-5 md:p-6 shadow-sm border border-slate-200 space-y-5 scroll-mt-40">
+  <div class="flex items-center justify-between flex-wrap gap-2">
+    <h3 id="sim02-title" tabindex="-1" class="text-lg font-bold text-cyan-700 flex items-center gap-2 focus:outline-none">
+      <i class="fa-solid fa-shuffle" aria-hidden="true"></i> SIM02 · การสลายให้บีตาระดับควาร์ก
+    </h3>
+    <span class="text-xs text-slate-700 bg-slate-100 px-3 py-1 rounded-full border border-slate-200">แรงอ่อน</span>
+  </div>
+  <p class="text-sm text-slate-700 leading-relaxed">เดินทีละขั้นเพื่อดูว่านิวตรอนเปลี่ยนเป็นโปรตอนได้อย่างไร แล้วสลับไปดูเหตุการณ์เดียวกันในนิวเคลียสของคาร์บอน-14 สังเกตประจุรวมทุกขั้น</p>
+
+  <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-4">
+<div id="sim02-view-field" class="space-y-2">
+  <div id="sim02-view-label" class="text-xs font-bold text-slate-700">ระดับที่ดู</div>
+  <div id="sim02-view" role="radiogroup" aria-labelledby="sim02-view-label" class="flex flex-wrap gap-2"></div>
+</div>
+<div id="sim02-equation" class="overflow-x-auto text-slate-900"></div>
+<div class="flex flex-wrap gap-2">
+  <button type="button" id="sim02-previous" class="min-h-[44px] px-4 py-2 rounded-lg text-sm font-bold bg-white text-slate-700 border border-slate-300 hover:bg-slate-100 aria-pressed:bg-cyan-50 aria-pressed:text-cyan-900 aria-pressed:border-cyan-500 cursor-pointer flex items-center gap-1.5 disabled:cursor-not-allowed disabled:opacity-50">
+    <i class="fa-solid fa-backward-step" aria-hidden="true"></i> ขั้นก่อนหน้า
+  </button>
+  <button type="button" id="sim02-next" class="min-h-[44px] px-4 py-2 rounded-lg text-sm font-bold bg-white text-slate-700 border border-slate-300 hover:bg-slate-100 aria-pressed:bg-cyan-50 aria-pressed:text-cyan-900 aria-pressed:border-cyan-500 cursor-pointer flex items-center gap-1.5 disabled:cursor-not-allowed disabled:opacity-50">
+    <i class="fa-solid fa-forward-step" aria-hidden="true"></i> ขั้นถัดไป
+  </button>
+  <button type="button" id="sim02-reset" class="min-h-[44px] px-4 py-2 rounded-lg text-sm font-bold bg-white text-slate-700 border border-slate-300 hover:bg-slate-100 aria-pressed:bg-cyan-50 aria-pressed:text-cyan-900 aria-pressed:border-cyan-500 cursor-pointer flex items-center gap-1.5 disabled:cursor-not-allowed disabled:opacity-50">
+    <i class="fa-solid fa-rotate-left" aria-hidden="true"></i> กลับไปที่ค่าเริ่มต้น (Reset)
+  </button>
+</div>
+  </div>
+
+  <div class="bg-slate-950 rounded-xl overflow-hidden border border-slate-800">
+    <canvas id="sim02-canvas" role="img" aria-label="SIM02 · การสลายให้บีตาระดับควาร์ก" class="w-full h-[420px] md:h-[460px] block">
+      เบราว์เซอร์นี้ไม่รองรับภาพ canvas — ดูค่าและคำอธิบายด้านล่างแทน
+    </canvas>
+  </div>
+
+  <dl class="grid grid-cols-1 min-[380px]:grid-cols-2 lg:grid-cols-4 gap-3">
+  <div class="rounded-xl bg-white border border-slate-200 p-3 min-w-0">
+    <dt class="text-[11px] font-bold text-slate-500">ขั้นที่</dt>
+    <dd class="mt-0.5 text-sm md:text-base font-bold text-slate-900 break-words"><span data-value="step"></span></dd>
+  </div>
+  <div class="rounded-xl bg-amber-50 border border-amber-300 p-3 min-w-0">
+    <dt class="text-[11px] font-bold text-amber-800">อนุภาคหรือนิวเคลียส</dt>
+    <dd class="mt-0.5 text-sm md:text-base font-bold text-amber-950 break-words"><span data-value="name"></span></dd>
+  </div>
+  <div class="rounded-xl bg-white border border-slate-200 p-3 min-w-0">
+    <dt class="text-[11px] font-bold text-slate-500">ประกอบด้วย</dt>
+    <dd class="mt-0.5 text-sm md:text-base font-bold text-slate-900 break-words"><span data-value="content"></span></dd>
+  </div>
+  <div class="rounded-xl bg-pink-50 border border-pink-300 p-3 min-w-0">
+    <dt class="text-[11px] font-bold text-pink-800">อนุภาคที่ออกมา</dt>
+    <dd class="mt-0.5 text-sm md:text-base font-bold text-pink-950 break-words"><span data-value="others"></span></dd>
+  </div>
+  <div class="rounded-xl bg-cyan-50 border border-cyan-300 p-3 min-w-0">
+    <dt class="text-[11px] font-bold text-cyan-800">ประจุรวม</dt>
+    <dd class="mt-0.5 text-sm md:text-base font-bold text-cyan-950 break-words"><span data-value="total"></span></dd>
+  </div>
+</dl>
+
+  <div class="rounded-r-lg border-l-4 border-cyan-500 bg-slate-50 px-3 py-2">
+    <div class="text-[11px] font-bold text-slate-500">ตอนนี้เห็นอะไร</div>
+    <p id="sim02-description" role="status" class="text-sm text-slate-800 leading-relaxed"></p>
+  </div>
+
+  <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm text-slate-700 space-y-2">
+    <h4 class="font-bold text-slate-800">อ่านภาพนี้อย่างไร</h4>
+    <ul class="list-disc pl-5 space-y-1.5 leading-relaxed">
+      <li><strong>ระดับควาร์ก:</strong> วงที่มีขอบขาวหนาคือควาร์กที่เปลี่ยนจากดาวน์ (d) เป็นอัพ (u)</li>
+      <li><strong>ระดับนิวเคลียส:</strong> p คือโปรตอน n คือนิวตรอน นิวตรอนหนึ่งตัวเปลี่ยนเป็นโปรตอน เลขมวลจึงเท่าเดิมแต่เลขอะตอมเพิ่มขึ้น 1</li>
+      <li>ประจุรวมก่อนและหลังเท่ากันทุกขั้น</li>
+    </ul>
+  </div>
+
+  <details class="rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm text-slate-700">
+    <summary class="cursor-pointer font-bold text-slate-800">แบบจำลองนี้ใช้อะไร และมีข้อจำกัดอะไร</summary>
+    <ul class="list-disc pl-5 mt-3 space-y-1.5 leading-relaxed">
+      <li>แสดงเฉพาะการสลายให้บีตาลบตามรูป 20.52 ของหนังสือเรียน</li>
+      <li>ของจริงดับเบิลยูโบซอนลบสลายเร็วมาก ภาพนี้แยกเป็นขั้นเพื่อให้ตามได้ทัน</li>
+      <li>ระดับนิวเคลียสนับเฉพาะประจุของนิวเคลียส ไม่รวมอิเล็กตรอนรอบอะตอม</li>
+      <li>ภาพไม่ตรงสเกล</li>
+    </ul>
+  </details>
+  <button type="button" onclick="openLearnPart('part-d')"
+    class="self-start text-cyan-700 hover:text-cyan-900 font-semibold text-xs flex items-center gap-1 cursor-pointer">
+    ไปที่ PART D <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+  </button>
+</div>
+
+<div id="sim03" data-sim="sim03"
+  class="bg-white rounded-2xl p-5 md:p-6 shadow-sm border border-slate-200 space-y-5 scroll-mt-40">
+  <div class="flex items-center justify-between flex-wrap gap-2">
+    <h3 id="sim03-title" tabindex="-1" class="text-lg font-bold text-cyan-700 flex items-center gap-2 focus:outline-none">
+      <i class="fa-solid fa-circle-dot" aria-hidden="true"></i> SIM03 · หลักการของเครื่อง PET
+    </h3>
+    <span class="text-xs text-slate-700 bg-slate-100 px-3 py-1 rounded-full border border-slate-200">การประลัย</span>
+  </div>
+  <p class="text-sm text-slate-700 leading-relaxed">เพิ่มการประลัยทีละครั้ง แต่ละครั้งให้แนวเชื่อมหัววัดหนึ่งคู่ เมื่อเห็นจุดตัดแล้ว ให้เลื่อนเครื่องหมายสีเหลืองไปที่ตำแหน่งที่คิดว่าเกิดการประลัย แล้วกดเฉลย</p>
+
+  <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-4">
+<div class="flex flex-wrap gap-2">
+  <button type="button" id="sim03-add" class="min-h-[44px] px-4 py-2 rounded-lg text-sm font-bold bg-white text-slate-700 border border-slate-300 hover:bg-slate-100 aria-pressed:bg-cyan-50 aria-pressed:text-cyan-900 aria-pressed:border-cyan-500 cursor-pointer flex items-center gap-1.5 disabled:cursor-not-allowed disabled:opacity-50">
+    <i class="fa-solid fa-plus" aria-hidden="true"></i> เพิ่ม 1 ครั้ง
+  </button>
+  <button type="button" id="sim03-add-ten" class="min-h-[44px] px-4 py-2 rounded-lg text-sm font-bold bg-white text-slate-700 border border-slate-300 hover:bg-slate-100 aria-pressed:bg-cyan-50 aria-pressed:text-cyan-900 aria-pressed:border-cyan-500 cursor-pointer flex items-center gap-1.5 disabled:cursor-not-allowed disabled:opacity-50">
+    <i class="fa-solid fa-forward" aria-hidden="true"></i> เพิ่ม 10 ครั้ง
+  </button>
+</div>
+<p class="text-xs text-slate-700">เลื่อนเครื่องหมายด้วยแถบเลื่อน หรือแตะบนภาพ (ค่าเป็นร้อยละของรัศมีวงแหวน)</p>
+<div class="space-y-1">
+  <div class="flex items-center justify-between gap-2 flex-wrap">
+    <label for="sim03-x" class="text-xs font-bold text-slate-700">ซ้าย – ขวา</label>
+    <span id="sim03-x-label" class="text-sm font-bold text-slate-900">0</span>
+  </div>
+  <input type="range" id="sim03-x" min="-95" max="95" step="1" value="0" class="w-full h-11 accent-cyan-600 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50" />
+</div>
+<div class="space-y-1">
+  <div class="flex items-center justify-between gap-2 flex-wrap">
+    <label for="sim03-y" class="text-xs font-bold text-slate-700">ล่าง – บน</label>
+    <span id="sim03-y-label" class="text-sm font-bold text-slate-900">0</span>
+  </div>
+  <input type="range" id="sim03-y" min="-95" max="95" step="1" value="0" class="w-full h-11 accent-cyan-600 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50" />
+</div>
+<div class="flex flex-wrap gap-2">
+  <button type="button" id="sim03-reveal" class="min-h-[44px] px-4 py-2 rounded-lg text-sm font-bold bg-white text-slate-700 border border-slate-300 hover:bg-slate-100 aria-pressed:bg-cyan-50 aria-pressed:text-cyan-900 aria-pressed:border-cyan-500 cursor-pointer flex items-center gap-1.5 disabled:cursor-not-allowed disabled:opacity-50">
+    <i class="fa-solid fa-eye" aria-hidden="true"></i> เฉลยตำแหน่ง
+  </button>
+  <button type="button" id="sim03-new" class="min-h-[44px] px-4 py-2 rounded-lg text-sm font-bold bg-white text-slate-700 border border-slate-300 hover:bg-slate-100 aria-pressed:bg-cyan-50 aria-pressed:text-cyan-900 aria-pressed:border-cyan-500 cursor-pointer flex items-center gap-1.5 disabled:cursor-not-allowed disabled:opacity-50">
+    <i class="fa-solid fa-shuffle" aria-hidden="true"></i> จุดใหม่
+  </button>
+  <button type="button" id="sim03-reset" class="min-h-[44px] px-4 py-2 rounded-lg text-sm font-bold bg-white text-slate-700 border border-slate-300 hover:bg-slate-100 aria-pressed:bg-cyan-50 aria-pressed:text-cyan-900 aria-pressed:border-cyan-500 cursor-pointer flex items-center gap-1.5 disabled:cursor-not-allowed disabled:opacity-50">
+    <i class="fa-solid fa-rotate-left" aria-hidden="true"></i> กลับไปที่ค่าเริ่มต้น (Reset)
+  </button>
+</div>
+  </div>
+
+  <div class="bg-slate-950 rounded-xl overflow-hidden border border-slate-800">
+    <canvas id="sim03-canvas" role="img" aria-label="SIM03 · หลักการของเครื่อง PET" class="w-full h-[420px] md:h-[460px] block cursor-pointer">
+      เบราว์เซอร์นี้ไม่รองรับภาพ canvas — ดูค่าและคำอธิบายด้านล่างแทน
+    </canvas>
+  </div>
+
+  <dl class="grid grid-cols-1 min-[380px]:grid-cols-2 lg:grid-cols-4 gap-3">
+  <div class="rounded-xl bg-pink-50 border border-pink-300 p-3 min-w-0">
+    <dt class="text-[11px] font-bold text-pink-800">การประลัยที่ตรวจวัดได้</dt>
+    <dd class="mt-0.5 text-sm md:text-base font-bold text-pink-950 break-words"><span data-value="count"></span></dd>
+  </div>
+  <div class="rounded-xl bg-white border border-slate-200 p-3 min-w-0">
+    <dt class="text-[11px] font-bold text-slate-500">โฟตอนที่ถึงหัววัด</dt>
+    <dd class="mt-0.5 text-sm md:text-base font-bold text-slate-900 break-words"><span data-value="photons"></span></dd>
+  </div>
+  <div class="rounded-xl bg-cyan-50 border border-cyan-300 p-3 min-w-0">
+    <dt class="text-[11px] font-bold text-cyan-800">ระยะห่างจากตำแหน่งจริง</dt>
+    <dd class="mt-0.5 text-sm md:text-base font-bold text-cyan-950 break-words"><span data-value="error"></span></dd>
+  </div>
+  <div class="rounded-xl bg-amber-50 border border-amber-300 p-3 min-w-0">
+    <dt class="text-[11px] font-bold text-amber-800">ผล</dt>
+    <dd class="mt-0.5 text-sm md:text-base font-bold text-amber-950 break-words"><span data-value="result"></span></dd>
+  </div>
+</dl>
+
+  <div class="rounded-r-lg border-l-4 border-cyan-500 bg-slate-50 px-3 py-2">
+    <div class="text-[11px] font-bold text-slate-500">ตอนนี้เห็นอะไร</div>
+    <p id="sim03-description" role="status" class="text-sm text-slate-800 leading-relaxed"></p>
+  </div>
+
+  <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm text-slate-700 space-y-2">
+    <h4 class="font-bold text-slate-800">อ่านภาพนี้อย่างไร</h4>
+    <ul class="list-disc pl-5 space-y-1.5 leading-relaxed">
+      <li>จุดรอบวงคือหัววัด หัววัดสีเขียวคือหัววัดที่ได้รับโฟตอน</li>
+      <li>มี 1 แนว บอกได้เพียงว่าการประลัยเกิดที่ใดที่หนึ่งบนแนวนั้น มีตั้งแต่ 2 แนวขึ้นไปจึงมีจุดตัด</li>
+      <li>ในเครื่องจริง บริเวณที่มีแนวผ่านมากคือบริเวณที่เซลล์ดูดกลืนกลูโคสมาก เช่น เซลล์มะเร็ง</li>
+    </ul>
+  </div>
+
+  <details class="rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm text-slate-700">
+    <summary class="cursor-pointer font-bold text-slate-800">แบบจำลองนี้ใช้อะไร และมีข้อจำกัดอะไร</summary>
+    <ul class="list-disc pl-5 mt-3 space-y-1.5 leading-relaxed">
+      <li>เป็นแบบจำลอง 2 มิติเพื่อแสดงหลักการ ไม่ใช่ภาพทางการแพทย์</li>
+      <li>การประลัยทุกครั้งเกิดที่จุดเดียว และทิศของโฟตอนสุ่มจากชุดตัวเลขที่กำหนดไว้ ของจริงเกิดหลายตำแหน่ง และโพซิตรอนเคลื่อนที่ไปเล็กน้อยก่อนประลัย</li>
+      <li>ถือว่าตรงตำแหน่งเมื่อเครื่องหมายห่างจากตำแหน่งจริงไม่เกินร้อยละ 8 ของรัศมีวงแหวน</li>
+    </ul>
+  </details>
+  <button type="button" onclick="openLearnPart('part-e')"
+    class="self-start text-cyan-700 hover:text-cyan-900 font-semibold text-xs flex items-center gap-1 cursor-pointer">
+    ไปที่ PART E <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+  </button>
+</div>
+
+<div id="info01" data-sim="info01"
+  class="bg-white rounded-2xl p-5 md:p-6 shadow-sm border border-slate-200 space-y-5 scroll-mt-40">
+  <div class="flex items-center justify-between flex-wrap gap-2">
+    <h3 id="info01-title" tabindex="-1" class="text-lg font-bold text-cyan-700 flex items-center gap-2 focus:outline-none">
+      <i class="fa-solid fa-table-cells" aria-hidden="true"></i> INFO01 · แผนภาพแบบจำลองมาตรฐาน
+    </h3>
+    <span class="text-xs text-slate-700 bg-slate-100 px-3 py-1 rounded-full border border-slate-200">อนุภาคมูลฐาน 17 ชนิด</span>
+  </div>
+  <p class="text-sm text-slate-700 leading-relaxed">เลือกอนุภาคมูลฐาน 1 ชนิดเพื่อดูกลุ่ม ประจุ มวล และแรงที่เกี่ยวข้อง แล้วเทียบมวลกับอนุภาคอื่นในกราฟ</p>
+
+  <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-4">
+<div id="info01-quark-field" class="space-y-2">
+  <div id="info01-quark-label" class="text-xs font-bold text-slate-700">อนุภาคสสาร: ควาร์ก</div>
+  <div id="info01-quark" role="radiogroup" aria-labelledby="info01-quark-label" class="flex flex-wrap gap-2"></div>
+</div>
+<div id="info01-lepton-field" class="space-y-2">
+  <div id="info01-lepton-label" class="text-xs font-bold text-slate-700">อนุภาคสสาร: เลปตอน</div>
+  <div id="info01-lepton" role="radiogroup" aria-labelledby="info01-lepton-label" class="flex flex-wrap gap-2"></div>
+</div>
+<div id="info01-carrier-field" class="space-y-2">
+  <div id="info01-carrier-label" class="text-xs font-bold text-slate-700">อนุภาคสื่อแรง</div>
+  <div id="info01-carrier" role="radiogroup" aria-labelledby="info01-carrier-label" class="flex flex-wrap gap-2"></div>
+</div>
+<div id="info01-higgs-field" class="space-y-2">
+  <div id="info01-higgs-label" class="text-xs font-bold text-slate-700">ฮิกส์โบซอน</div>
+  <div id="info01-higgs" role="radiogroup" aria-labelledby="info01-higgs-label" class="flex flex-wrap gap-2"></div>
+</div>
+<div class="flex flex-wrap gap-2">
+  <button type="button" id="info01-reset" class="min-h-[44px] px-4 py-2 rounded-lg text-sm font-bold bg-white text-slate-700 border border-slate-300 hover:bg-slate-100 aria-pressed:bg-cyan-50 aria-pressed:text-cyan-900 aria-pressed:border-cyan-500 cursor-pointer flex items-center gap-1.5 disabled:cursor-not-allowed disabled:opacity-50">
+    <i class="fa-solid fa-rotate-left" aria-hidden="true"></i> กลับไปที่ค่าเริ่มต้น (Reset)
+  </button>
+</div>
+  </div>
+
+  <div class="bg-slate-950 rounded-xl overflow-hidden border border-slate-800">
+    <canvas id="info01-canvas" role="img" aria-label="INFO01 · แผนภาพแบบจำลองมาตรฐาน" class="w-full h-[420px] md:h-[460px] block">
+      เบราว์เซอร์นี้ไม่รองรับภาพ canvas — ดูค่าและคำอธิบายด้านล่างแทน
+    </canvas>
+  </div>
+
+  <dl class="grid grid-cols-1 min-[380px]:grid-cols-2 lg:grid-cols-4 gap-3">
+  <div class="rounded-xl bg-amber-50 border border-amber-300 p-3 min-w-0">
+    <dt class="text-[11px] font-bold text-amber-800">อนุภาค</dt>
+    <dd class="mt-0.5 text-sm md:text-base font-bold text-amber-950 break-words"><span data-value="name"></span></dd>
+  </div>
+  <div class="rounded-xl bg-white border border-slate-200 p-3 min-w-0">
+    <dt class="text-[11px] font-bold text-slate-500">กลุ่ม</dt>
+    <dd class="mt-0.5 text-sm md:text-base font-bold text-slate-900 break-words"><span data-value="group"></span></dd>
+  </div>
+  <div class="rounded-xl bg-cyan-50 border border-cyan-300 p-3 min-w-0">
+    <dt class="text-[11px] font-bold text-cyan-800">ประจุ</dt>
+    <dd class="mt-0.5 text-sm md:text-base font-bold text-cyan-950 break-words"><span data-value="charge"></span></dd>
+  </div>
+  <div class="rounded-xl bg-pink-50 border border-pink-300 p-3 min-w-0">
+    <dt class="text-[11px] font-bold text-pink-800">มวล</dt>
+    <dd class="mt-0.5 text-sm md:text-base font-bold text-pink-950 break-words"><span data-value="mass"></span></dd>
+  </div>
+  <div class="rounded-xl bg-white border border-slate-200 p-3 min-w-0">
+    <dt class="text-[11px] font-bold text-slate-500">มวลในหน่วยกิโลกรัม</dt>
+    <dd class="mt-0.5 text-sm md:text-base font-bold text-slate-900 break-words"><span data-value="massKg"></span></dd>
+  </div>
+  <div class="rounded-xl bg-white border border-slate-200 p-3 min-w-0">
+    <dt class="text-[11px] font-bold text-slate-500">มวลเทียบกับอิเล็กตรอน</dt>
+    <dd class="mt-0.5 text-sm md:text-base font-bold text-slate-900 break-words"><span data-value="ratio"></span></dd>
+  </div>
+  <div class="rounded-xl bg-white border border-slate-200 p-3 min-w-0">
+    <dt class="text-[11px] font-bold text-slate-500">แรงที่รับรู้หรือหน้าที่</dt>
+    <dd class="mt-0.5 text-sm md:text-base font-bold text-slate-900 break-words"><span data-value="forces"></span></dd>
+  </div>
+  <div class="rounded-xl bg-white border border-slate-200 p-3 min-w-0">
+    <dt class="text-[11px] font-bold text-slate-500">ที่มาของมวล</dt>
+    <dd class="mt-0.5 text-sm md:text-base font-bold text-slate-900 break-words"><span data-value="source"></span></dd>
+  </div>
+</dl>
+
+  <div class="rounded-r-lg border-l-4 border-cyan-500 bg-slate-50 px-3 py-2">
+    <div class="text-[11px] font-bold text-slate-500">ตอนนี้เห็นอะไร</div>
+    <p id="info01-description" role="status" class="text-sm text-slate-800 leading-relaxed"></p>
+  </div>
+
+  <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm text-slate-700 space-y-2">
+    <h4 class="font-bold text-slate-800">อ่านภาพนี้อย่างไร</h4>
+    <ul class="list-disc pl-5 space-y-1.5 leading-relaxed">
+      <li>แกนนอนเป็นสเกลลอการิทึม แต่ละช่องมากกว่าช่องก่อน 10 เท่า แท่งที่ยาวกว่าเล็กน้อยจึงหมายถึงมวลมากกว่าหลายเท่า</li>
+      <li>นิวทริโนไม่มีแท่ง เพราะทราบเพียงว่ามวลน้อยกว่าขีดจำกัดบน ยังวัดค่าไม่ได้</li>
+      <li>กลูออนและโฟตอนไม่มีมวล จึงไม่มีแท่ง</li>
+    </ul>
+  </div>
+
+  <details class="rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm text-slate-700">
+    <summary class="cursor-pointer font-bold text-slate-800">แบบจำลองนี้ใช้อะไร และมีข้อจำกัดอะไร</summary>
+    <ul class="list-disc pl-5 mt-3 space-y-1.5 leading-relaxed">
+      <li>มวลมาจาก Particle Data Group ฉบับ พ.ศ. 2569 (ค.ศ. 2026) ปัดเศษแล้ว ส่วนกลุ่มและประจุมาจากหนังสือเรียน</li>
+      <li>ควาร์กไม่เคยพบอยู่เดี่ยว ๆ มวลของควาร์กจึงหาโดยอ้อม และขึ้นกับวิธีนิยาม</li>
+      <li>ขีดจำกัดบน 0.45 eV/<i>c</i>² มาจากการวัดมวลของอิเล็กตรอนนิวทริโน</li>
+      <li>ไม่แสดงแรงโน้มถ่วง เพราะแบบจำลองมาตรฐานไม่ได้รวมแรงนี้ไว้</li>
+    </ul>
+  </details>
+  <button type="button" onclick="openLearnPart('part-c')"
+    class="self-start text-cyan-700 hover:text-cyan-900 font-semibold text-xs flex items-center gap-1 cursor-pointer">
+    ไปที่ PART C <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+  </button>
+</div>
+
+<div class="flex flex-wrap gap-3">
+  <button type="button" onclick="openLearnPart('part-a')"
+    class="min-h-[44px] px-4 py-2 bg-cyan-600 hover:bg-cyan-700 text-white text-sm font-bold rounded-lg transition cursor-pointer flex items-center gap-1.5">
+    <i class="fa-solid fa-book-open" aria-hidden="true"></i> อ่านบทเรียน
+  </button>
+  <button type="button" onclick="showSection('home')"
+    class="min-h-[44px] px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-bold rounded-lg border border-slate-200 transition cursor-pointer flex items-center gap-1.5">
+    <i class="fa-solid fa-chevron-left" aria-hidden="true"></i> กลับหน้าแรก
+  </button>
+</div>
+    </section>
+
+    <!-- ========================================================================
+         SECTION 4: PRACTICE (sec-practice) — PRA01 · 20 questions, Standard and Random modes
+         ======================================================================== -->
+    <section id="sec-practice" data-availability="available"
+      class="hidden max-w-4xl mx-auto space-y-6 animate-[fadeIn_0.3s_ease-out]">
+      <div class="bg-white p-5 md:p-8 rounded-3xl border border-slate-200 shadow-sm space-y-6">
+        <div class="flex items-start gap-3">
+          <div class="w-12 h-12 shrink-0 bg-blue-100 text-blue-700 rounded-xl flex items-center justify-center text-xl">
+            <i class="fa-solid fa-pencil" aria-hidden="true"></i>
+          </div>
+          <div class="space-y-1">
+            <h2 tabindex="-1" class="text-xl md:text-2xl font-extrabold text-slate-900 focus:outline-none">
+              ฝึกทำโจทย์ (PRA01)
+            </h2>
+            <p class="text-sm text-slate-700 leading-relaxed">
+              โจทย์ 20 ข้อ ครอบคลุมเนื้อหา PART A–E ตรวจคำตอบให้ทันที พร้อมคำอธิบายและวิธีคิดหลังตอบ
+              ทำซ้ำได้ไม่จำกัดครั้งและไม่บันทึกคะแนน
+            </p>
+          </div>
+        </div>
+
+        <div id="practice-ready" class="space-y-6">
+        <!-- Setup: choose the mode -->
+        <div id="practice-setup" class="space-y-5">
+          <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4 space-y-2">
+            <div class="text-sm font-bold text-slate-800">โจทย์ 20 ข้อ แบ่งเป็น 3 หมวด</div>
+            <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1">
+              <li><strong>หมวด 1</strong> แนวคิดเรื่องอนุภาคมูลฐานและแบบจำลองมาตรฐาน (ปรนัย 10 ข้อ)</li>
+              <li><strong>หมวด 2</strong> การคำนวณพลังงาน มวล และความยาวคลื่นของอนุภาค (ตัวเลข 5 ข้อ)</li>
+              <li><strong>หมวด 3</strong> การประยุกต์และการวิเคราะห์ (5 ข้อ)</li>
+            </ul>
+            <p class="text-xs text-slate-700">
+              คำตอบที่เป็นตัวเลขตรวจด้วยความคลาดเคลื่อนที่ยอมรับได้ ±3% ใส่เฉพาะตัวเลข (หน่วยกำหนดไว้ข้างช่องตอบ)
+            </p>
+          </div>
+
+          <fieldset class="space-y-2">
+            <legend class="text-sm font-bold text-slate-800 mb-1">เลือกโหมด</legend>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <label
+                class="flex items-start gap-3 rounded-2xl border-2 border-slate-300 bg-white p-4 cursor-pointer min-h-[44px] has-[:checked]:border-blue-600 has-[:checked]:bg-blue-50 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-blue-600">
+                <input type="radio" name="practice-mode" value="standard" checked class="mt-1 w-5 h-5 accent-blue-600" />
+                <span class="space-y-1">
+                  <span class="block text-sm font-bold text-slate-900">โหมดมาตรฐาน</span>
+                  <span class="block text-xs text-slate-700">ใช้ตัวเลขเดียวกับตัวอย่างในตำราและบทเรียน</span>
+                </span>
+              </label>
+              <label
+                class="flex items-start gap-3 rounded-2xl border-2 border-slate-300 bg-white p-4 cursor-pointer min-h-[44px] has-[:checked]:border-blue-600 has-[:checked]:bg-blue-50 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-blue-600">
+                <input type="radio" name="practice-mode" value="random" class="mt-1 w-5 h-5 accent-blue-600" />
+                <span class="space-y-1">
+                  <span class="block text-sm font-bold text-slate-900">โหมดสุ่มตัวเลข</span>
+                  <span class="block text-xs text-slate-700">เปลี่ยนตัวเลขตามเลขที่ของผู้เรียน คำตอบและวิธีคิดคำนวณใหม่ให้ถูกต้องเสมอ</span>
+                </span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div id="practice-number-field" class="hidden space-y-1 max-w-xs">
+            <label for="practice-number" class="block text-sm font-bold text-slate-800">เลขที่ (1–40)</label>
+            <input id="practice-number" type="text" inputmode="numeric" autocomplete="off" maxlength="3"
+              aria-describedby="practice-number-error"
+              class="w-full min-h-[44px] rounded-lg border-2 border-slate-300 px-3 py-2 text-base text-slate-900 focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-200" />
+            <p id="practice-number-error" role="alert" class="hidden text-sm font-semibold text-rose-800"></p>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-3">
+            <button type="button" id="practice-start"
+              class="min-h-[44px] px-6 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold shadow cursor-pointer flex items-center justify-center gap-1.5">
+              <i class="fa-solid fa-play" aria-hidden="true"></i> เริ่มทำโจทย์
+            </button>
+            <button type="button" onclick="showSection('learn')"
+              class="min-h-[44px] px-6 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-bold cursor-pointer flex items-center justify-center gap-1.5">
+              <i class="fa-solid fa-book-open" aria-hidden="true"></i> ทบทวนบทเรียน
+            </button>
+            <button type="button" onclick="showSection('home')"
+              class="min-h-[44px] px-6 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-bold cursor-pointer flex items-center justify-center gap-1.5">
+              <i class="fa-solid fa-chevron-left" aria-hidden="true"></i> กลับหน้าแรก
+            </button>
+          </div>
+        </div>
+
+        <!-- Workspace: the 20 questions -->
+        <div id="practice-workspace" class="hidden space-y-4">
+          <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 rounded-2xl bg-slate-50 border border-slate-200 p-4">
+            <div class="space-y-1">
+              <div id="practice-score" class="text-base font-extrabold text-slate-900"></div>
+              <div id="practice-mode-label" class="text-xs text-slate-700"></div>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" id="practice-new-set"
+                class="hidden min-h-[44px] px-4 py-2 rounded-lg bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 text-sm font-bold cursor-pointer flex items-center gap-1.5">
+                <i class="fa-solid fa-shuffle" aria-hidden="true"></i> สุ่มชุดใหม่
+              </button>
+              <button type="button" id="practice-change"
+                class="min-h-[44px] px-4 py-2 rounded-lg bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 text-sm font-bold cursor-pointer flex items-center gap-1.5">
+                <i class="fa-solid fa-sliders" aria-hidden="true"></i> เปลี่ยนโหมด
+              </button>
+            </div>
+          </div>
+          <div id="practice-navigator" class="space-y-3"></div>
+          <div id="practice-question"></div>
+          <div id="practice-status" role="status" aria-live="polite" class="sr-only"></div>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         SECTION 5: EXAM (sec-exam) — EXAM01 · 5 questions, 10 points, 15 minutes, pass 60%
+         ======================================================================== -->
+    <section id="sec-exam" data-availability="available"
+      class="hidden max-w-4xl mx-auto space-y-6 animate-[fadeIn_0.3s_ease-out]">
+      <div class="bg-white p-5 md:p-8 rounded-3xl border border-slate-200 shadow-sm space-y-6">
+        <div class="flex items-start gap-3">
+          <div class="w-12 h-12 shrink-0 bg-indigo-100 text-indigo-700 rounded-xl flex items-center justify-center text-xl">
+            <i class="fa-solid fa-stopwatch" aria-hidden="true"></i>
+          </div>
+          <div class="space-y-1">
+            <h2 tabindex="-1" class="text-xl md:text-2xl font-extrabold text-slate-900 focus:outline-none">
+              สอบเก็บคะแนน (EXAM01)
+            </h2>
+            <p class="text-sm text-slate-700 leading-relaxed">
+              ข้อสอบจับเวลาหัวข้อ 20.5 ฟิสิกส์อนุภาค ตรวจและตัดคะแนนอัตโนมัติเมื่อส่ง
+            </p>
+          </div>
+        </div>
+
+        <div id="exam-ready" class="space-y-6">
+        <!-- START VIEW: warning panel, identity details, back and start buttons -->
+        <div id="exam-start-view" class="space-y-5">
+          <div id="exam-storage-warning" role="alert"
+            class="hidden rounded-xl bg-amber-50 border border-amber-400 p-3 text-sm text-amber-950">
+            <i class="fa-solid fa-triangle-exclamation mr-1" aria-hidden="true"></i>
+            เบราว์เซอร์นี้ไม่อนุญาตให้บันทึกข้อมูล (เช่น โหมดส่วนตัวหรือพื้นที่เต็ม) ข้อสอบยังทำได้
+            แต่จะกลับมาทำต่อหลังรีเฟรชหรือเก็บผลไว้ไม่ได้
+          </div>
+
+          <div id="exam-recovery" class="hidden rounded-2xl bg-blue-50 border-2 border-blue-500 p-4 space-y-3">
+            <div class="font-bold text-blue-950 flex items-center gap-2">
+              <i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i> มีข้อสอบที่ทำค้างไว้
+            </div>
+            <p id="exam-recovery-text" class="text-sm text-blue-950"></p>
+            <button type="button" id="exam-resume"
+              class="min-h-[44px] px-5 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold cursor-pointer flex items-center gap-1.5">
+              <i class="fa-solid fa-play" aria-hidden="true"></i> ทำข้อสอบต่อ
+            </button>
+          </div>
+
+          <!-- Warning panel (shown before the identity form) -->
+          <div class="rounded-2xl bg-amber-50 border-2 border-amber-400 p-4 md:p-5 space-y-3">
+            <div class="font-extrabold text-amber-950 flex items-center gap-2">
+              <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> อ่านก่อนเริ่มสอบ
+            </div>
+            <ul class="list-disc pl-5 text-sm text-amber-950 space-y-1.5">
+              <li>
+                ข้อสอบ <strong data-exam-rule="questionCount"></strong> ข้อ ข้อละ <strong data-exam-rule="pointsPerQuestion"></strong>
+                คะแนน รวม <strong data-exam-rule="totalScore"></strong> คะแนน
+                (แนวคิด <strong data-exam-rule="conceptQuestions"></strong> ข้อ = <strong data-exam-rule="conceptPercent"></strong>%
+                · การคำนวณ <strong data-exam-rule="calculationQuestions"></strong> ข้อ = <strong data-exam-rule="calculationPercent"></strong>%)
+              </li>
+              <li>
+                เวลา <strong data-exam-rule="durationMinutes"></strong> นาที เริ่มนับเมื่อกด “เริ่มสอบ” เท่านั้น
+                เวลาเดินต่อแม้รีเฟรชหรือปิดหน้านี้ และจะไม่ได้เวลาเพิ่ม หมดเวลาแล้วระบบส่งให้อัตโนมัติ
+              </li>
+              <li>
+                เกณฑ์ผ่าน <strong data-exam-rule="passingScore"></strong> คะแนน (<strong data-exam-rule="passingPercent"></strong>%)
+                ข้อละ 2 คะแนน ไม่มีคะแนนบางส่วน ข้อที่ไม่ได้ตอบได้ 0 คะแนน
+              </li>
+              <li>
+                คำตอบตัวเลขตรวจด้วยความคลาดเคลื่อนที่ยอมรับได้ ±<strong data-exam-rule="tolerancePercent"></strong>%
+                ใส่เฉพาะตัวเลข (หน่วยกำหนดไว้ข้างช่องตอบ) ส่งแล้วแก้ไขไม่ได้
+              </li>
+              <li>
+                ชื่อ ชั้น เลขที่ และผลคะแนนเก็บไว้ในเบราว์เซอร์เครื่องนี้เท่านั้น (Local Storage) ไม่ส่งออกจากเครื่อง
+                ผลนี้ใช้ฝึกซ้อม จึงไม่ใช่คะแนนทางการ และผู้ที่แก้ข้อมูลในเบราว์เซอร์ได้อาจเปลี่ยนผลได้
+              </li>
+            </ul>
+          </div>
+
+          <!-- Identity details (plain fields; no form element) -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="space-y-1 md:col-span-3">
+              <label for="exam-name" class="block text-sm font-bold text-slate-800">ชื่อ-นามสกุล</label>
+              <input id="exam-name" type="text" autocomplete="off" maxlength="60" aria-describedby="exam-name-error"
+                aria-invalid="false"
+                class="w-full min-h-[44px] rounded-lg border-2 border-slate-300 px-3 py-2 text-base text-slate-900 focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-200 aria-[invalid=true]:border-rose-600" />
+              <p id="exam-name-error" role="alert" class="hidden text-sm font-semibold text-rose-800"></p>
+            </div>
+            <div class="space-y-1 md:col-span-2">
+              <label for="exam-class" class="block text-sm font-bold text-slate-800">ชั้น/ห้อง (เช่น ม.6/1)</label>
+              <input id="exam-class" type="text" autocomplete="off" maxlength="20" aria-describedby="exam-class-error"
+                aria-invalid="false"
+                class="w-full min-h-[44px] rounded-lg border-2 border-slate-300 px-3 py-2 text-base text-slate-900 focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-200 aria-[invalid=true]:border-rose-600" />
+              <p id="exam-class-error" role="alert" class="hidden text-sm font-semibold text-rose-800"></p>
+            </div>
+            <div class="space-y-1">
+              <label for="exam-number" class="block text-sm font-bold text-slate-800">เลขที่ (1–40)</label>
+              <input id="exam-number" type="text" inputmode="numeric" autocomplete="off" maxlength="3"
+                aria-describedby="exam-number-error" aria-invalid="false"
+                class="w-full min-h-[44px] rounded-lg border-2 border-slate-300 px-3 py-2 text-base text-slate-900 focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-200 aria-[invalid=true]:border-rose-600" />
+              <p id="exam-number-error" role="alert" class="hidden text-sm font-semibold text-rose-800"></p>
+            </div>
+          </div>
+          <p id="exam-start-error" role="alert" class="hidden text-sm font-semibold text-rose-800"></p>
+
+          <div class="flex flex-col sm:flex-row gap-3">
+            <button type="button" onclick="showSection('home')"
+              class="min-h-[44px] px-6 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-bold cursor-pointer flex items-center justify-center gap-1.5">
+              <i class="fa-solid fa-chevron-left" aria-hidden="true"></i> กลับหน้าแรก
+            </button>
+            <button type="button" id="exam-start"
+              class="min-h-[44px] px-6 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold shadow cursor-pointer flex items-center justify-center gap-1.5">
+              <i class="fa-solid fa-play" aria-hidden="true"></i> เริ่มสอบ
+            </button>
+          </div>
+
+          <div id="exam-last-result" class="hidden rounded-2xl bg-slate-50 border border-slate-200 p-4 space-y-2">
+            <p id="exam-last-result-text" class="text-sm text-slate-800"></p>
+            <button type="button" id="exam-clear-result"
+              class="min-h-[44px] px-4 py-2 rounded-lg bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 text-sm font-bold cursor-pointer flex items-center gap-1.5">
+              <i class="fa-solid fa-trash-can" aria-hidden="true"></i> ลบผลที่บันทึกไว้
+            </button>
+          </div>
+        </div>
+
+        <!-- RUNNING VIEW -->
+        <div id="exam-running-view" class="hidden space-y-4">
+          <div class="sticky top-0 z-20 -mx-1 px-1 py-2 bg-white/95 backdrop-blur space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div id="exam-timer-box"
+                class="flex items-center gap-2 rounded-xl border-2 border-slate-300 bg-slate-50 px-4 py-2">
+                <i class="fa-solid fa-stopwatch text-slate-700" aria-hidden="true"></i>
+                <span class="text-xs font-bold text-slate-700">เวลาที่เหลือ</span>
+                <span id="exam-timer" role="timer" class="text-2xl font-extrabold font-mono text-slate-900">15:00</span>
+              </div>
+              <div class="text-right space-y-0.5">
+                <div id="exam-progress" class="text-sm font-bold text-slate-900"></div>
+                <div id="exam-code" class="text-xs text-slate-700"></div>
+              </div>
+            </div>
+            <p id="exam-timer-urgent" class="hidden text-sm font-extrabold text-rose-800">
+              <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> เหลือเวลาไม่ถึง 1 นาที
+              หมดเวลาแล้วระบบจะส่งข้อสอบให้อัตโนมัติ
+            </p>
+          </div>
+          <div id="exam-running-storage-warning" role="alert"
+            class="hidden rounded-xl bg-amber-50 border border-amber-400 p-3 text-sm text-amber-950">
+            <i class="fa-solid fa-triangle-exclamation mr-1" aria-hidden="true"></i>
+            บันทึกคำตอบในเบราว์เซอร์ไม่สำเร็จ คำตอบที่ทำอยู่ยังไม่หาย แต่หากรีเฟรชหน้านี้ คำตอบอาจสูญหาย
+          </div>
+          <div id="exam-navigator" class="flex flex-wrap gap-2"></div>
+          <div id="exam-question"></div>
+
+          <div class="border-t border-slate-200 pt-4 space-y-3">
+            <button type="button" id="exam-submit"
+              class="min-h-[44px] px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shadow cursor-pointer flex items-center justify-center gap-1.5">
+              <i class="fa-solid fa-paper-plane" aria-hidden="true"></i> ส่งข้อสอบ
+            </button>
+            <div id="exam-confirm" class="hidden rounded-2xl bg-amber-50 border-2 border-amber-400 p-4 space-y-3">
+              <p id="exam-confirm-text" class="text-sm font-bold text-amber-950"></p>
+              <div class="flex flex-col sm:flex-row gap-3">
+                <button type="button" id="exam-confirm-yes"
+                  class="min-h-[44px] px-5 py-2 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-sm font-bold cursor-pointer">
+                  ยืนยันส่งข้อสอบ
+                </button>
+                <button type="button" id="exam-confirm-no"
+                  class="min-h-[44px] px-5 py-2 rounded-lg bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 text-sm font-bold cursor-pointer">
+                  กลับไปทำต่อ
+                </button>
+              </div>
+            </div>
+          </div>
+          <div id="exam-status" role="status" aria-live="polite" class="sr-only"></div>
+        </div>
+
+        <!-- RESULT VIEW -->
+        <div id="exam-result-view" class="hidden space-y-5">
+          <h3 id="exam-result-heading" tabindex="-1" class="text-lg font-extrabold text-slate-900 focus:outline-none">
+            ผลการสอบ
+          </h3>
+          <p id="exam-result-notice" role="status"
+            class="hidden rounded-xl bg-amber-50 border border-amber-400 p-3 text-sm font-semibold text-amber-950"></p>
+          <div id="exam-result-summary"></div>
+          <div class="space-y-2">
+            <h4 class="text-base font-extrabold text-slate-900">เฉลยและวิธีคิดรายข้อ</h4>
+            <ol id="exam-result-review" class="space-y-4"></ol>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-3">
+            <button type="button" id="exam-again"
+              class="min-h-[44px] px-6 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold shadow cursor-pointer flex items-center justify-center gap-1.5">
+              <i class="fa-solid fa-rotate-right" aria-hidden="true"></i> กลับไปหน้าเริ่มสอบ
+            </button>
+            <button type="button" onclick="showSection('practice')"
+              class="min-h-[44px] px-6 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-bold cursor-pointer flex items-center justify-center gap-1.5">
+              <i class="fa-solid fa-pencil" aria-hidden="true"></i> ฝึกทำโจทย์เพิ่ม
+            </button>
+            <button type="button" onclick="showSection('home')"
+              class="min-h-[44px] px-6 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-bold cursor-pointer flex items-center justify-center gap-1.5">
+              <i class="fa-solid fa-chevron-left" aria-hidden="true"></i> กลับหน้าแรก
+            </button>
+          </div>
+        </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==========================================================================
+       FOOTER
+       ========================================================================== -->
+  <footer class="bg-[#070b14] text-slate-400 py-10 border-t border-slate-800/80 mt-12 text-center">
+    <div class="max-w-5xl mx-auto px-4 flex flex-col items-center space-y-2">
+      <div class="font-bold text-slate-100 text-xs sm:text-sm md:text-base tracking-wide">
+        รายวิชา ฟิสิกส์ 6 รหัสวิชา ว33206 โรงเรียนห้องสอนศึกษา ในพระอุปถัมภ์ฯ
+      </div>
+      <p class="text-[11px] sm:text-xs md:text-sm text-slate-400">
+        บทที่ 20 ฟิสิกส์นิวเคลียร์และฟิสิกส์อนุภาค (20.5 ฟิสิกส์อนุภาค) ตามหลักสูตรแกนกลางการศึกษาขั้นพื้นฐาน
+        (ฉบับปรับปรุง พ.ศ. 2560) สสวท.
+      </p>
+      <div class="flex items-center justify-center flex-wrap gap-2 text-xs text-slate-400 pt-1">
+        <span class="text-cyan-400 font-mono font-bold">&lt;/&gt;</span>
+        <span class="font-mono text-slate-300">DEV: Nopphorn Somboonchai</span>
+        <span class="text-slate-600">·</span>
+        <span class="inline-flex items-center gap-1.5 text-cyan-400">
+          <svg class="w-4 h-4 inline-block text-cyan-400" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path
+              d="M12 2L3.5 6.87v9.74L12 21.5l8.5-4.89V6.87L12 2zm0 2.24l6.5 3.73v7.46L12 19.16l-6.5-3.73V7.97L12 4.24z" />
+          </svg>
+          <span class="text-slate-300 font-sans">Physics Standard v1.13.0</span>
+        </span>
+      </div>
+      <p class="text-[10px] sm:text-[11px] text-slate-500 pt-0.5">
+        © 2026 Interactive Physics Learning Portal. สงวนลิขสิทธิ์เพื่อการศึกษา
+      </p>
+    </div>
+  </footer>
+
+  <!-- Production esbuild Bundle -->
+  <script src="./dist/bundle.js"></script>
+</body>
+
+</html>
