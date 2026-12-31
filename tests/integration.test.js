@@ -20,8 +20,9 @@ import { fileURLToPath } from 'node:url';
 import { run, assert } from './helpers/harness.js';
 import { APP_CONFIG, ASSESSMENT_SETTINGS, STORAGE_NAMESPACE } from '../src/shared/config.js';
 import { SECTION_IDS, LEARN_TAB_IDS } from '../src/adapters/ui/tab-navigator.js';
-import { WORKED_EXAMPLE_IDS } from '../src/application/worked-examples.js';
-import { PRACTICE_TEMPLATE_IDS } from '../src/application/assessment-bank.js';
+import { WORKED_EXAMPLE_IDS, buildWorkedExample } from '../src/application/worked-examples.js';
+import { PRACTICE_TEMPLATE_IDS, buildQuestion } from '../src/application/assessment-bank.js';
+import { gradeAnswer } from '../src/application/assessment-rules.js';
 import { ELEMENTARY_PARTICLES, FORCES } from '../src/physics/particle-data.js';
 import { chargeText } from '../src/application/charge-format.js';
 
@@ -421,6 +422,20 @@ await run('index.html — learning content (PART A–E)', {
   'every worked-example placeholder maps to a registered example and each example is used once'() {
     const used = [...html.matchAll(/data-worked-example="([^"]+)"/g)].map((m) => m[1]);
     assert.deepEqual(used, [...WORKED_EXAMPLE_IDS], 'the cards in the order of the lesson');
+  },
+  'no worked example or table of the lesson prints the answer of a question written for this site'() {
+    const printed = [
+      ...['de-broglie', 'muon-mass'].map((id) => buildWorkedExample(id).answer).map((a) => a.wavelength ?? a.massKg),
+      ...[...html.matchAll(/ประมาณ (\d+) เท่า/g)].map((m) => Number(m[1]))
+    ];
+    assert.ok(printed.length >= 5, String(printed));
+    const contexts = [{ mode: 'standard' }];
+    for (let studentNumber = 1; studentNumber <= 40; studentNumber += 1) for (const seed of [1, 2, 3]) contexts.push({ mode: 'random', studentNumber, seed });
+    for (const context of contexts) {
+      for (const id of ['N3', 'N4', 'N5', 'A4']) {
+        for (const value of printed) assert.notEqual(gradeAnswer(buildQuestion(id, context), String(value)).status, 'correct', `${id} ${JSON.stringify(context)}: ${value}`);
+      }
+    }
   },
   'the four learning objectives and the 6 hours of the teacher manual are on the home page'() {
     const home = sectionMarkup('sec-home');

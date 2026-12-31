@@ -118,7 +118,8 @@ const nameOf = (id) => (id === 'pion' ? 'ไพออนบวก' : getParticle
 
 /**
  * The questions in practice order: 10 concept, 5 calculation, 5 application (decision R4-D02).
- * N3, N4, N5, A4 and A5 were written for this site from the content of the textbook.
+ * N3, N4, N5, A4 and A5 were written for this site from the content of the textbook. Their numbers and
+ * particles are not the ones of a worked example or of the muon and pion table in the lesson.
  */
 const TEMPLATES = Object.freeze([
   // ============================== Category 1 — concept ==============================
@@ -332,14 +333,14 @@ const TEMPLATES = Object.freeze([
       const pairs = pairsForEnergy('e', energy);
       return {
         stemTh:
-          `การประลัยของอิเล็กตรอนกับโพซิตรอนให้พลังงานรวม ${math(`${TEN(energy, 2)}\\ \\text{J}`)} มีอิเล็กตรอนและโพซิตรอนประลัยไปกี่คู่ โดยไม่พิจารณาพลังงานจลน์เริ่มต้น ` +
+          `การประลัยของอิเล็กตรอนกับโพซิตรอนให้พลังงานรวม ${math(`${TEN(energy)}\\ \\text{J}`)} มีอิเล็กตรอนและโพซิตรอนประลัยไปกี่คู่ โดยไม่พิจารณาพลังงานจลน์เริ่มต้น ` +
           `กำหนดมวลของอิเล็กตรอน ${math('0.511\\ \\text{MeV}/c^2')} และ ${EV_GIVEN} (${THREE_FIGURES})`,
         expected: pairs,
         solution: {
-          given: [`E = ${TEN(energy, 2)}\\ \\text{J}`, 'm = 0.511\\ \\text{MeV}/c^2'],
+          given: [`E = ${TEN(energy)}\\ \\text{J}`, 'm = 0.511\\ \\text{MeV}/c^2'],
           steps: [
             { labelTh: 'พลังงานจากการประลัย 1 คู่', latex: `E_1 = 2mc^2 = ${pairMeV.toFixed(3)}\\ \\text{MeV} = ${TEN(pairJ, 4)}\\ \\text{J}` },
-            { labelTh: 'จำนวนคู่', latex: `N = \\dfrac{E}{E_1} = \\dfrac{${TEN(energy, 2)}}{${TEN(pairJ, 4)}} = ${TEN(pairs)}` }
+            { labelTh: 'จำนวนคู่', latex: `N = \\dfrac{E}{E_1} = \\dfrac{${TEN(energy)}}{${TEN(pairJ, 4)}} = ${TEN(pairs)}` }
           ],
           answerLatex: `N = ${TEN(pairs)}`,
           notes: []
@@ -349,8 +350,8 @@ const TEMPLATES = Object.freeze([
   }),
   numericTemplate({
     id: 'N4', category: 'calculation', part: 'C',
-    standard: Object.freeze({ particle: 'mu' }),
-    grid: Object.freeze({ particle: ['pion', 'proton', 'tau', 'b', 'W', 'Z', 'H'] }),
+    standard: Object.freeze({ particle: 'pion' }),
+    grid: Object.freeze({ particle: ['proton', 'tau', 'b', 'W', 'Z', 'H'] }),
     provenanceTh: ({ mode }) => `สร้างจากข้อสังเกตเรื่องหน่วยมวลใน${BOOK} หน้า 194${mode === 'random' ? ' โดยเปลี่ยนชนิดของอนุภาค' : ''}`,
     unitLabel: 'กิโลกรัม (kg)',
     build: ({ particle }) => {
@@ -385,14 +386,14 @@ const TEMPLATES = Object.freeze([
       const wavelength = deBroglieWavelength(momentum);
       return {
         stemTh:
-          `อิเล็กตรอนในเครื่องเร่งอนุภาคมีโมเมนตัม ${math(`${TEN(momentum, 2)}\\ \\text{kg}\\cdot\\text{m/s}`)} มีความยาวคลื่นเดอบรอยล์กี่เมตร ` +
+          `อิเล็กตรอนในเครื่องเร่งอนุภาคมีโมเมนตัม ${math(`${TEN(momentum)}\\ \\text{kg}\\cdot\\text{m/s}`)} มีความยาวคลื่นเดอบรอยล์กี่เมตร ` +
           `กำหนด ${math(`h = ${TEN(PLANCK_CONSTANT, 4)}\\ \\text{J}\\cdot\\text{s}`)} (${THREE_FIGURES})`,
         expected: wavelength,
         solution: {
-          given: [`p = ${TEN(momentum, 2)}\\ \\text{kg}\\cdot\\text{m/s}`, `h = ${TEN(PLANCK_CONSTANT, 4)}\\ \\text{J}\\cdot\\text{s}`],
+          given: [`p = ${TEN(momentum)}\\ \\text{kg}\\cdot\\text{m/s}`, `h = ${TEN(PLANCK_CONSTANT, 4)}\\ \\text{J}\\cdot\\text{s}`],
           steps: [
             { labelTh: 'สมการความยาวคลื่นเดอบรอยล์', latex: '\\lambda = \\dfrac{h}{p}' },
-            { labelTh: 'แทนค่า', latex: `\\lambda = \\dfrac{${TEN(PLANCK_CONSTANT, 4)}}{${TEN(momentum, 2)}} = ${TEN(wavelength)}\\ \\text{m}` }
+            { labelTh: 'แทนค่า', latex: `\\lambda = \\dfrac{${TEN(PLANCK_CONSTANT, 4)}}{${TEN(momentum)}} = ${TEN(wavelength)}\\ \\text{m}` }
           ],
           answerLatex: `\\lambda = ${TEN(wavelength)}\\ \\text{m}`,
           notes: [{ kind: 'info', textTh: 'โมเมนตัมยิ่งสูง ความยาวคลื่นยิ่งสั้น จึงใช้ศึกษาสิ่งที่เล็กลงได้' }]
@@ -446,9 +447,9 @@ const TEMPLATES = Object.freeze([
   }),
   numericTemplate({
     id: 'A4', category: 'application', part: 'B',
-    standard: Object.freeze({ particle: 'mu' }),
-    grid: Object.freeze({ particle: ['pion', 'proton', 'tau', 's', 'c'] }),
-    provenanceTh: ({ mode }) => `สร้างจากเนื้อหา${BOOK} หน้า 189 (ยุกะวะทำนายมีซอนมวลประมาณ 200 เท่าของอิเล็กตรอน)${mode === 'random' ? ' โดยเปลี่ยนชนิดของอนุภาค' : ''}`,
+    standard: Object.freeze({ particle: 'proton' }),
+    grid: Object.freeze({ particle: ['tau', 's', 'c'] }),
+    provenanceTh: ({ mode }) => `สร้างจากเนื้อหา${BOOK} หน้า 189 (มีซอนที่ยุกะวะทำนายมีมวลอยู่ระหว่างอิเล็กตรอนกับโปรตอน)${mode === 'random' ? ' โดยเปลี่ยนชนิดของอนุภาค' : ''}`,
     unitLabel: 'เท่า',
     build: ({ particle }) => {
       const ratio = massOf(particle) / massOf('e');
@@ -465,8 +466,8 @@ const TEMPLATES = Object.freeze([
             { labelTh: 'แทนค่า', latex: `\\dfrac{m}{m_{\\text{e}}} = \\dfrac{${mass}}{0.511} = ${TEN(ratio)}` }
           ],
           answerLatex: `\\dfrac{m}{m_{\\text{e}}} = ${TEN(ratio)}`,
-          notes: particle === 'mu'
-            ? [{ kind: 'info', textTh: 'ค่านี้ใกล้กับที่ยุกะวะทำนายไว้สำหรับมีซอน (ประมาณ 200 เท่า) แต่สมบัติอื่นของมิวออนไม่ตรงกับทฤษฎี' }]
+          notes: particle === 'proton'
+            ? [{ kind: 'info', textTh: 'ยุกะวะทำนายว่ามีซอนมีมวลประมาณ 200 เท่าของอิเล็กตรอน จึงอยู่ระหว่างอิเล็กตรอนกับโปรตอน' }]
             : []
         }
       };

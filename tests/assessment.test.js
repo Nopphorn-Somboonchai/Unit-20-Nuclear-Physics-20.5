@@ -342,7 +342,7 @@ await run('Question bank — 20 questions, 3 categories, PART A–E (PRA01)', {
     }
   },
   'standard answers match values worked out by hand'() {
-    const answers = { N1: 1.637e-13, N2: 1876.5, N3: 6.108e9, N4: 1.8835e-28, N5: 6.626e-16, A4: 206.77, A5: 1000 };
+    const answers = { N1: 1.637e-13, N2: 1876.5, N3: 6.108e9, N4: 2.4877e-28, N5: 6.626e-16, A4: 1836.15, A5: 1000 };
     for (const [id, value] of Object.entries(answers)) assertClose(buildQuestion(id, { mode: 'standard' }).expected, value, 5e-4, id);
   },
   'the answers printed in the teacher manual are accepted'() {
@@ -394,6 +394,11 @@ await run('Question bank — Random Mode, recomputed from the text of the questi
         const value = Number(`${last[1] ?? last[4] ?? 1}e${last[2] ?? last[3] ?? 0}`);
         assert.equal(gradeAnswer(question, String(value)).status, 'correct', `${id}: ${question.solution.answerLatex}`);
       }
+    }
+  },
+  'a question that asks for 3 significant figures gives its energy or momentum to 3 figures'() {
+    for (const context of [{ mode: 'standard' }, ...RANDOM_CONTEXTS]) {
+      for (const id of ['N3', 'N5']) assert.match(buildQuestion(id, context).stemTh, /\\\(\d\.\d\d \\times 10\^\{-?\d+\}\\ \\text\{(J|kg)\}/, id);
     }
   },
   'the textbook answer is never an accepted answer in Random Mode'() {
@@ -475,10 +480,10 @@ await run('Rules — checking answers and scoring', {
     assert.equal(gradeAnswer(q, String(e * 0.9701)).status, 'correct');
     assert.equal(gradeAnswer(q, String(e * 1.0301)).status, 'incorrect');
     assert.equal(gradeAnswer(q, String(e * 0.9699)).status, 'incorrect');
-    for (const text of ['1.88e-28', '1.88×10^-28', '1.88×10⁻²⁸', '18.8e-29']) assert.equal(gradeAnswer(q, text).status, 'correct', text);
-    assert.equal(gradeAnswer(q, '1.88e-27').status, 'incorrect', 'wrong power of ten');
-    assert.equal(gradeAnswer(q, '-1.88e-28').status, 'incorrect', 'wrong sign');
-    assert.equal(gradeAnswer(buildQuestion('A4', { mode: 'standard' }), '105.658/0.511').status, 'correct', 'a fraction');
+    for (const text of ['2.49e-28', '2.49×10^-28', '2.49×10⁻²⁸', '24.9e-29']) assert.equal(gradeAnswer(q, text).status, 'correct', text);
+    assert.equal(gradeAnswer(q, '2.49e-27').status, 'incorrect', 'wrong power of ten');
+    assert.equal(gradeAnswer(q, '-2.49e-28').status, 'incorrect', 'wrong sign');
+    assert.equal(gradeAnswer(buildQuestion('A4', { mode: 'standard' }), '938.272/0.511').status, 'correct', 'a fraction');
     for (const text of ['1000', '1e3', '10^3', '10³']) assert.equal(gradeAnswer(buildQuestion('A5', { mode: 'standard' }), text).status, 'correct', text);
   },
   'numeric: unreadable text is "invalid" with a help message and is not an answer yet'() {

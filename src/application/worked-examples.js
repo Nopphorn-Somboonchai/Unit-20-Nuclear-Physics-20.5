@@ -67,16 +67,16 @@ function buildProton() {
 }
 
 function buildDeBroglie() {
-  const momentum = 1e-18;
+  const momentum = 3e-18;
   const protonSize = 1e-15;
   const wavelength = deBroglieWavelength(momentum);
   return {
     titleTh: 'ความยาวคลื่นของอิเล็กตรอนพลังงานสูง',
-    problemTh: 'อิเล็กตรอนในเครื่องเร่งอนุภาคมีโมเมนตัม 1.0 × 10⁻¹⁸ กิโลกรัมเมตรต่อวินาที มีความยาวคลื่นเดอบรอยล์เท่าใด',
-    given: [`p = ${quantityLatex(momentum, 2, '\\text{kg}\\cdot\\text{m/s}')}`, `h = ${quantityLatex(PLANCK_CONSTANT, 4, '\\text{J}\\cdot\\text{s}')}`],
+    problemTh: 'อิเล็กตรอนในเครื่องเร่งอนุภาคมีโมเมนตัม 3.00 × 10⁻¹⁸ กิโลกรัมเมตรต่อวินาที มีความยาวคลื่นเดอบรอยล์เท่าใด',
+    given: [`p = ${quantityLatex(momentum, 3, '\\text{kg}\\cdot\\text{m/s}')}`, `h = ${quantityLatex(PLANCK_CONSTANT, 4, '\\text{J}\\cdot\\text{s}')}`],
     steps: [
       { labelTh: 'สมการความยาวคลื่นเดอบรอยล์', latex: '\\lambda = \\dfrac{h}{p}' },
-      { labelTh: 'แทนค่า', latex: `\\lambda = \\dfrac{${quantityLatex(PLANCK_CONSTANT, 4)}}{${quantityLatex(momentum, 2)}} = ${quantityLatex(wavelength, 3, '\\text{m}')}` }
+      { labelTh: 'แทนค่า', latex: `\\lambda = \\dfrac{${quantityLatex(PLANCK_CONSTANT, 4)}}{${quantityLatex(momentum, 3)}} = ${quantityLatex(wavelength, 3, '\\text{m}')}` }
     ],
     answer: { wavelength, latex: `\\lambda \\approx ${quantityLatex(wavelength, 3, '\\text{m}')}` },
     notes: [{ kind: 'info', textTh: `ความยาวคลื่นนี้สั้นกว่าขนาดของโปรตอน (ระดับ ${formatSignificant(protonSize, 1)} เมตร) อิเล็กตรอนจึงใช้ศึกษาสิ่งที่อยู่ภายในโปรตอนได้` }]
